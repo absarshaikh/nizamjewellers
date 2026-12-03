@@ -187,8 +187,8 @@ export class ProductCatalogService {
           ? {
               ...base,
               ...p,
-              name: (fromCatalogAsset ? p.name : base.name) || p.name,
-              desc: (fromCatalogAsset ? p.desc : base.desc) || p.desc,
+              name: (fromCatalogAsset ? p.name || base.name : base.name || p.name),
+              desc: (fromCatalogAsset ? p.desc || base.desc : base.desc || p.desc),
               tag: p.tag ?? base.tag,
               image: fromCatalogAsset
                 ? p.image || base.image

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T18:39:50.560Z",
+  "generatedAt": "2026-12-03T19:05:38.069Z",
   "categories": [
     {
       "id": "ring",
@@ -73,7 +73,7 @@
       "id": "nnb35",
       "categoryId": "bracelet",
       "name": "Aab-e-Rawan Bracelet",
-      "desc": "Like an aab-e-rawan (flowing stream) of moonlight sculpted in 14K gold — forty-three luminous stones in an unbroken qataar. 4.00 carats of tajalli; effortless nazakat and timeless latafat. Metal: 14K gold · Gross weight: 1.845 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 1.845 g\nTotal Diamond Weight: 4.00 carats\n\nLike an aab-e-rawan (flowing stream) of moonlight sculpted in 14K gold, the Aab-e-Rawan Bracelet traces an unbroken qataar (row) of forty-three luminous stones around the wrist. Alive with 4.00 carats of pure tajalli (radiance), its fluid, articulated silhouette drapes the skin in effortless nazakat (delicacy) and timeless latafat (grace).",
       "image": "assets/catalog/images/bracelets/nnb35.png",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb35-pres-gold.png",
@@ -103,7 +103,7 @@
       "id": "nnb54",
       "categoryId": "bracelet",
       "name": "Qasr-e-Ziya Bracelet",
-      "desc": "A qasr of pure ziya in 14K gold — vertical baguettes, twin pavé borders, and an intricate jaali gallery. 8.39 ct total (3.98 baguette + 4.41 round). Imperial azmat and dilkashi. Gross weight: 19.240 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 19.240 g\nBaguette Diamonds: 3.98 carats\nRound Diamonds: 4.41 carats\nTotal Diamond Weight: 8.39 carats\n\nLike a qasr (palace) of pure ziya (radiance) sculpted in 14K gold, the Qasr-e-Ziya Bracelet links articulated columns of vertical baguettes between twin borders of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 8.39 carats of luminous fire, its architectural silhouette drapes the wrist in imperial azmat (majesty) and effortless dilkashi (allure).",
       "image": "assets/catalog/images/bracelets/nnb54.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb54-pres-gold.png",
@@ -133,7 +133,7 @@
       "id": "nnb56",
       "categoryId": "bracelet",
       "name": "Mauj-e-Almas Bracelet",
-      "desc": "Six fluid rows of articulated brilliance like a rippling mauj of almas in 14K gold. 16.77 carats (354 stones) of breathtaking tajalli; opulent hashmat and unmistakable kashish. Gross weight: 31.760 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 31.760 g\nTotal Diamond Weight: 16.77 carats (354 pieces)\n\nLike a rippling mauj (wave) of almas (diamonds) woven like zarbaft (brocade) in 14K gold, the Mauj-e-Almas Bracelet drapes the wrist in six fluid rows of articulated brilliance. Alive with 16.77 carats of breathtaking tajalli (radiance), its opulent silhouette exudes imperial hashmat (grandeur) and unmistakable kashish (magnetism).",
       "image": "assets/catalog/images/bracelets/nnb56.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb56-pres-gold.png",
@@ -163,7 +163,7 @@
       "id": "nnb58",
       "categoryId": "bracelet",
       "name": "Diwan-e-Khas Bracelet",
-      "desc": "Royal sutoon of vertical baguettes between pavé brilliance over a jaali gallery in 14K gold. 11.44 ct total (7.24 baguette + 4.20 round). Imperial shaukat and timeless jamal. Gross weight: 21.410 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 21.410 g\nBaguette Diamonds: 7.24 carats\nRound Diamonds: 4.20 carats\nTotal Diamond Weight: 11.44 carats\n\nLike the grand colonnades of a royal diwan-e-khas (hall of private audience) sculpted in 14K gold, the Diwan-e-Khas Bracelet aligns repeating sutoon (pillars) of vertical baguettes between twin rows of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 11.44 carats of luminous tabish (splendour), its architectural silhouette drapes the wrist in imperial shaukat (majesty) and timeless jamal (beauty).",
       "image": "assets/catalog/images/bracelets/nnb58.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb58-pres-gold.png",
@@ -193,7 +193,7 @@
       "id": "nnb59",
       "categoryId": "bracelet",
       "name": "Tulu-e-Mahtab Bracelet",
-      "desc": "Moonrise glow in 14K gold — baguette stations, pavé borders, jaali gallery. 9.92 ct (GH/SI). Regal tamkanat and effortless zeenat. Gross weight: 20.210 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 20.210 g\nBaguette Diamonds: 4.98 carats (133 pieces)\nRound Diamonds: 4.94 carats (164 pieces)\nTotal Diamond Weight: 9.92 carats (297 pieces)\nDiamond Colour & Clarity: GH / SI\n\nLike the serene glow of tulu-e-mahtab (moonrise) captured in 14K gold, the Tulu-e-Mahtab Bracelet aligns articulated stations of vertical baguettes between twin borders of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 9.92 carats of luminous ab-o-tab (lustre), its refined architectural silhouette drapes the wrist in regal tamkanat (poise) and effortless zeenat (elegance).",
       "image": "assets/catalog/images/bracelets/nnb59.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb59-pres-gold.png",
@@ -223,7 +223,7 @@
       "id": "nnb66",
       "categoryId": "bracelet",
       "name": "Gul-o-Mehrab Bracelet",
-      "desc": "Chahar-gul links alternate with bowed baguette stations over naqsh tracery in 14K gold. 8.45 ct (242 stones). Articulated regal rif'at and nadarat. Gross weight: 25.280 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 25.280 g\nBaguette Diamonds: 2.78 carats (82 pieces)\nRound Diamonds: 5.67 carats (160 pieces)\nTotal Diamond Weight: 8.45 carats (242 pieces)\n\nLike a rhythmic gul-o-mehrab (blossom and arch) sculpted in 14K gold, the Gul-o-Mehrab Bracelet alternates four-diamond chahar-gul (floral) links with gracefully bowed baguette stations framed in pavé over a geometric naqsh (tracery) gallery. Alive with 8.45 carats of luminous tabani (brilliance), its articulated silhouette drapes the wrist in regal rif'at (nobility) and timeless nadarat (exquisiteness).",
       "image": "assets/catalog/images/bracelets/nnb66.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb66-pres-gold.png",
@@ -252,7 +252,7 @@
       "id": "nnb71",
       "categoryId": "bracelet",
       "name": "Shamsa-e-Zar Bracelet",
-      "desc": "Cushion baguette clusters in twin halos of pavé over a zarnigar gallery in 14K gold. 7.20 ct of warm aftab. Royal raunaq and timeless husn. Gross weight: 17.530 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 17.530 g\nBaguette Diamonds: 1.74 carats\nRound Diamonds: 5.46 carats\nTotal Diamond Weight: 7.20 carats\n\nLike a radiant shamsa-e-zar (golden sunburst medallion) sculpted in 14K gold, the Shamsa-e-Zar Bracelet links cushion-shaped baguette clusters framed within twin hala (halos) of pavé brilliance over an intricate zarnigar (gold-worked) gallery. Alive with 7.20 carats of warm aftab (sunlight), its luminous silhouette drapes the wrist in regal raunaq (splendour) and timeless husn (beauty).",
       "image": "assets/catalog/images/bracelets/nnb71-pres-wtgold.png",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb71-pres-gold.jpg",
@@ -279,7 +279,7 @@
       "id": "nnb86",
       "categoryId": "bracelet",
       "name": "Hala-e-Badr Bracelet",
-      "desc": "Fourteen solitaire stations in cushion pavé with kaukab accents over a rosette gallery in 14K gold. 11.99 ct of luminous zau. Imperial dabdaba and anaqat. Gross weight: 22.153 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 22.153 g\nTotal Diamond Weight: 11.99 carats\n\nLike a celestial hala-e-badr (halo of the full moon) sculpted in 14K gold, the Hala-e-Badr Bracelet links fourteen solitaire stations framed in cushion pavé with kaukab (star-like) diamond accents over an intricate rosette gallery. Alive with 11.99 carats of luminous zau (radiance), its articulated silhouette drapes the wrist in imperial dabdaba (majesty) and timeless anaqat (elegance).",
       "image": "assets/catalog/images/bracelets/nnb86.jpg",
       "metals": {
         "gold": "assets/catalog/images/bracelets/nnb86-pres-gold.png",
@@ -309,7 +309,7 @@
       "id": "nnbk31",
       "categoryId": "bangle",
       "name": "Noor-e-Taj Bangle",
-      "desc": "Channel-set baguettes between twin rows of round brilliants in 14K gold — 4.80 ct (2.58 baguette + 2.22 round). Sculpted, tapered band; shahi nazakat with modern andaaz. Gross weight: 24.540 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 24.540 g\nBaguette Diamonds: 2.58 carats\nRound Diamonds: 2.22 carats\nTotal Diamond Weight: 4.80 carats\n\nA timeless expression of shahi nazakat, the Noor-e-Taj Bangle pairs a central row of channel-set baguette diamonds with two luminous rows of round brilliants in 14K gold. Adorned with 4.80 carats of Brilliant Round, its sculpted, tapered band blends royal grandeur with effortless modern andaaz.",
       "image": "assets/catalog/images/bangles/nnbk31.jpg",
       "metals": {
         "gold": "assets/catalog/images/bangles/nnbk31-pres-gold.png",
@@ -339,7 +339,7 @@
       "id": "nnbk39",
       "categoryId": "bangle",
       "name": "Noor-e-Zeenat Bangle",
-      "desc": "Sleek hinged kada with baguette centre rail and round brilliants — 3.30 ct (149 stones), jaali inner gallery. Understated nafasat and regal grace. Gross weight: 14.150 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 14.150 g\nBaguette Diamonds: 1.70 carats (63 pieces)\nRound Diamonds: 1.60 carats (86 pieces)\nTotal Diamond Weight: 3.30 carats (149 pieces)\n\nCrafted with understated nafasat, the Noor-e-Zeenat Bangle features a sleek 14K gold silhouette with a central row of channel-set baguette diamonds framed by two rows of round brilliants. Adorned with diamonds totaling 3.30 carats and finished with an intricate jaali inner gallery, this hinged kada brings timeless regal grace to modern styling.",
       "image": "assets/catalog/images/bangles/nnbk39.jpg",
       "metals": {
         "gold": "assets/catalog/images/bangles/nnbk39-pres-gold.png",
@@ -369,7 +369,7 @@
       "id": "nnbk41",
       "categoryId": "bangle",
       "name": "Mehrab-e-Zarrin Kada",
-      "desc": "Pavé lattice in scalloped two-tone 14K gold — 5.38 ct diamonds on a tapered band. Heritage dastkari with effortless royal shaan. Gross weight: 26.120 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 26.120 g\nTotal Diamond Weight: 5.38 carats\n\nBlending heritage dastkari with contemporary grandeur, the Mehrab-e-Zarrin Kada showcases an intricate lattice of pavé-set diamonds framed by a scalloped yellow-gold border in 14K two-tone gold. Adorned with 5.38 carats of luminous diamonds and finished with a sleek, tapered band, this statement piece exudes effortless royal shaan.",
       "image": "assets/catalog/images/bangles/nnbk41.jpg",
       "metals": {
         "gold": "assets/catalog/images/bangles/nnbk41-pres-gold.jpg",
@@ -393,7 +393,7 @@
       "id": "nnbk55",
       "categoryId": "bangle",
       "name": "Noor-e-Aaina Bangle",
-      "desc": "Baguette river between twin round rows in 14K white gold — 4.32 ct. Poetic ada and nafasat like mahtab on a royal mirror. Gross weight: 22.240 g.",
+      "desc": "Metal: 14K Gold\nGross Weight: 22.240 g\nBaguette Diamonds: 2.00 carats\nRound Diamonds: 2.32 carats\nTotal Diamond Weight: 4.32 carats\n\nLike mahtab (moonlight) resting on a royal mirror, the Noor-e-Aaina Bangle traces a luminous river of baguette diamonds between twin rows of round brilliants in 14K White gold. Alive with 4.32 carats of pure noor, its sleek silhouette drapes the wrist in poetic ada and timeless nafasat (refinement).",
       "image": "assets/catalog/images/bangles/nnbk55.jpg",
       "metals": {
         "gold": "assets/catalog/images/bangles/nnbk55-pres-gold.png",
