@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, AfterViewInit, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, OnInit, ViewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductCardComponent } from '../product-card/product-card.component';
+import { CatalogProduct, ProductCategory } from '../../data/product-catalog.model';
 import { PRODUCT_CATEGORIES } from '../../data/products.data';
+import { ProductCatalogService } from '../../services/product-catalog.service';
 
 declare var bootstrap: any;
 @Component({
@@ -16,12 +18,43 @@ declare var bootstrap: any;
 export class HeroComponent implements OnInit, AfterViewInit {
   @ViewChild('videoRef') videoRef!: ElementRef<HTMLVideoElement>;
 
-  products = PRODUCT_CATEGORIES;
+  private readonly catalog = inject(ProductCatalogService);
+
+  products: ProductCategory[] = [...PRODUCT_CATEGORIES];
 
   ngOnInit(): void {
+    this.catalog.load().subscribe((file) => {
+      const categories =
+        file.categories?.length > 0 ? file.categories : PRODUCT_CATEGORIES;
+      this.products = this.categoryCardsWithCatalogImages(
+        categories,
+        file.products ?? [],
+      );
+    });
+
     this.updateView();
     window.addEventListener('resize', () => this.updateView());
     setInterval(() => this.next(), 3000);
+  }
+
+  /** Bracelet & bangle cards use a real catalogue photo, not a placeholder path. */
+  private categoryCardsWithCatalogImages(
+    categories: ProductCategory[],
+    catalogProducts: CatalogProduct[],
+  ): ProductCategory[] {
+    return categories.map((cat) => {
+      if (cat.id !== 'bracelet' && cat.id !== 'bangle') {
+        return cat;
+      }
+      const pool = catalogProducts.filter(
+        (p) => p.categoryId === cat.id && p.image,
+      );
+      if (!pool.length) {
+        return cat;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      return { ...cat, image: pick.image };
+    });
   }
 
   ngAfterViewInit(): void {
