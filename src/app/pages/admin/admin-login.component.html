@@ -1,0 +1,29 @@
+<section class="login-page">
+  <form class="login-card" (ngSubmit)="submit()">
+    <p class="eyebrow">Nizam Jewellers</p>
+    <h1>Admin sign in</h1>
+    <p class="hint">Add and update product images from this panel.</p>
+
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
+    </label>
+
+    <label>
+      Password
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        autocomplete="current-password"
+      />
+    </label>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+</section>

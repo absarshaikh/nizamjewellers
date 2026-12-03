@@ -30,44 +30,51 @@
 
       <a
         routerLink="/"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/')">
         Home
       </a>
 
       <a
         routerLink="/products"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/products')">
         Products
       </a>
 
       <a
         routerLink="/custom-design"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/custom-design')">
         Custom Design
       </a>
 
       <a
         routerLink="/try-diamond"
         class="nav-link nav-link--highlight"
+        [class.nav-link--active]="navLinkActive('/try-diamond')"
         title="Card calibration — true diamond size on screen">
         Diamond size
       </a>
 
       <a
         routerLink="/faq"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/faq')">
         FAQ
       </a>
 
       <a
         routerLink="/about"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/about')">
         About
       </a>
 
       <a
         routerLink="/contact"
-        class="nav-link">
+        class="nav-link"
+        [class.nav-link--active]="navLinkActive('/contact')">
         Contact
       </a>
 
@@ -106,7 +113,8 @@
          <a
            routerLink="/"
            (click)="closeMobileMenu()"
-           class="mobile-link">
+           class="mobile-link"
+           [class.mobile-link--active]="navLinkActive('/')">
            Home
          </a>
        </div>
@@ -116,7 +124,8 @@
          <a
            routerLink="/products"
            (click)="closeMobileMenu()"
-           class="mobile-link">
+           class="mobile-link"
+           [class.mobile-link--active]="navLinkActive('/products')">
            Products
          </a>
        </div>
@@ -126,7 +135,8 @@
          <a
            routerLink="/custom-design"
            (click)="closeMobileMenu()"
-           class="mobile-link">
+           class="mobile-link"
+           [class.mobile-link--active]="navLinkActive('/custom-design')">
            Custom Design
          </a>
        </div>
@@ -136,7 +146,8 @@
          <a
            routerLink="/try-diamond"
            (click)="closeMobileMenu()"
-           class="mobile-link">
+           class="mobile-link"
+           [class.mobile-link--active]="navLinkActive('/try-diamond')">
            Diamond size
          </a>
        </div>
@@ -146,7 +157,8 @@
          <a
            routerLink="/faq"
            (click)="closeMobileMenu()"
-           class="mobile-link">
+           class="mobile-link"
+           [class.mobile-link--active]="navLinkActive('/faq')">
            FAQ
          </a>
        </div>
@@ -156,7 +168,8 @@
                 <a
                   routerLink="/about"
                   (click)="closeMobileMenu()"
-                  class="mobile-link">
+                  class="mobile-link"
+                  [class.mobile-link--active]="navLinkActive('/about')">
                   About
                 </a>
               </div>
@@ -166,7 +179,8 @@
                 <a
                   routerLink="/contact"
                   (click)="closeMobileMenu()"
-                  class="mobile-link">
+                  class="mobile-link"
+                  [class.mobile-link--active]="navLinkActive('/contact')">
                   Contact
                 </a>
               </div>

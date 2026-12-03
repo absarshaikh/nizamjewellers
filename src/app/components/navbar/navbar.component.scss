@@ -59,6 +59,17 @@
   color: #f0d878;
 }
 
+.nav-link--active {
+  color: #d4af37;
+  font-weight: 600;
+}
+
+.nav-link--highlight.nav-link--active {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: rgba(212, 175, 55, 0.85);
+  color: #f0d878;
+}
+
 
 /* MOBILE LINKS */
 
@@ -85,4 +96,10 @@
 
 .mobile-link:last-child {
   border-bottom: none;
+}
+
+.mobile-link--active {
+  color: #d4af37;
+  padding-left: 10px;
+  font-weight: 600;
 }

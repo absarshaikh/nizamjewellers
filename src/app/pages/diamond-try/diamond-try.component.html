@@ -6,7 +6,7 @@
   </nav>
 
   <header class="page-header">
-    <p class="type-eyebrow">Round brilliant</p>
+    <p class="type-eyebrow">Diamond cuts</p>
     <h1 class="title" *ngIf="step === 'calibrate'">Screen calibration</h1>
     <h1 class="title" *ngIf="step === 'try-on'">Diamond weight &amp; size</h1>
     <p class="subtitle" *ngIf="step === 'calibrate'">
@@ -14,7 +14,7 @@
       on your display — like a jeweller’s size chart.
     </p>
     <p class="subtitle calibrated" *ngIf="step === 'try-on'">
-      Sizes below follow standard round diamond diameter charts. On-hand preview is calibrated to your screen.
+      Sizes follow standard round diamond diameter charts. The stone on the plane is shown at true mm scale after card calibration.
       <button type="button" class="link-btn" (click)="openCalibration()">Recalibrate card</button>
     </p>
   </header>
@@ -55,7 +55,8 @@
             class="slider"
           />
           <p class="scale-readout" *ngIf="measuredCardPx > 0">
-            Scale {{ cardScale * 100 | number:'1.0-0' }}% · {{ measuredCardPx | number:'1.0-0' }} px
+            Outline {{ measuredCardPx | number:'1.0-0' }} px ≈ {{ cardShortEdgeMm }} mm
+            · {{ pxPerMm | number:'1.2-2' }} px/mm
           </p>
         </div>
         <button type="button" class="btn-primary" (click)="confirmCalibration()">
@@ -95,7 +96,7 @@
           </tbody>
         </table>
       </div>
-      <p class="chart-foot">Tap a carat weight to preview on the hand.</p>
+      <p class="chart-foot">Tap a carat weight to preview on the scale plane.</p>
     </aside>
 
     <div class="preview-panel">
@@ -104,32 +105,27 @@
           <span class="live-mm">{{ mm | number:'1.1-1' }} mm</span>
           <span class="live-ct">{{ size | number:'1.2-2' }} ct</span>
         </div>
-        <p class="live-label">Selected round brilliant</p>
+        <p class="live-label">{{ selectedCut.label }} · round size reference</p>
       </div>
 
-      <div class="hand-stage">
-        <div
-          class="hand-container"
-          [style.width.px]="handDisplayWidthPx > 0 ? handDisplayWidthPx : null"
-        >
-          <img
-            #handImage
-            src="assets/images/hand.png"
-            class="hand"
-            alt="Hand reference for diamond size"
-            (load)="onHandImageLoad()"
-          />
+      <div class="preview-stage preview-stage--velvet" #previewStage>
+        <div class="preview-stage__surface velvet-surface">
           <div
-            class="diamond-mount"
-            [class.diamond-mount--oval]="shape === 'oval'"
-            [class.diamond-mount--square]="shape === 'square'"
-            [style.top.%]="ringTopPercent"
-            [style.left.%]="ringLeftPercent"
+            class="diamond-mount diamond-mount--plane"
             [style.width.px]="diamondWidthPx"
             [style.height.px]="diamondHeightPx"
           >
-            <img [src]="diamondSrc" class="diamond-art" alt="" />
+            <img
+              [src]="cutSrc(selectedCut)"
+              class="diamond-cut-art"
+              [attr.alt]="selectedCut.label + ' diamond on velvet'"
+            />
           </div>
+          <div class="scale-ref" *ngIf="pxPerMm > 0">
+            <span class="scale-ref__line" [style.width.px]="scaleRefWidthPx()"></span>
+            <span class="scale-ref__label">{{ scaleRefMm }} mm reference — check with your scale</span>
+          </div>
+          <p class="preview-stage__hint">Face-up size on velvet display (top view)</p>
         </div>
       </div>
 
@@ -147,16 +143,20 @@
             class="slider"
           />
         </div>
-        <div class="shape-selector">
-          <span class="shape-label">Shape</span>
-          <div class="shape-buttons">
+        <div class="cut-selector">
+          <span class="shape-label">Diamond cut</span>
+          <div class="cut-grid">
             <button
               type="button"
-              *ngFor="let s of shapes"
-              [class.active]="shape === s"
-              (click)="setShape(s)"
+              class="cut-pick"
+              *ngFor="let cut of diamondCuts"
+              [class.active]="selectedCut.id === cut.id"
+              (click)="setCut(cut)"
             >
-              {{ s }}
+              <span class="cut-pick__thumb velvet-surface velvet-surface--mini">
+                <img [src]="cutSrc(cut)" alt="" loading="lazy" />
+              </span>
+              <span class="cut-pick__label">{{ cut.label }}</span>
             </button>
           </div>
         </div>
@@ -179,11 +179,11 @@
         (click)="pickCarat(ct)"
       >
         <span
-          class="gem-disc"
-          [style.width.px]="diameterPxForCarat(ct)"
-          [style.height.px]="diameterPxForCarat(ct)"
+          class="gem-disc velvet-surface velvet-surface--gem"
+          [style.width.px]="diameterPxForCarat(ct) * selectedCut.widthFactor"
+          [style.height.px]="diameterPxForCarat(ct) * selectedCut.heightFactor"
         >
-          <img src="assets/images/diamond-round.png" alt="" />
+          <img [src]="cutSrc(selectedCut)" alt="" />
         </span>
         <span class="gem-ct">{{ ct | number:'1.1-1' }} Ct</span>
         <span class="gem-mm">{{ mmForCarat(ct) | number:'1.1-1' }} mm</span>
@@ -191,7 +191,22 @@
     </div>
   </section>
 
+  <section class="cuts-chart-panel" *ngIf="step === 'try-on'" aria-label="Diamond cut reference chart">
+    <h2>All diamond cuts</h2>
+    <p class="cuts-chart-panel__lead">
+      Reference chart for fancy shapes. Carat / mm scale uses the round-brilliant diameter table; length and width vary by cut.
+    </p>
+    <div class="cuts-chart-panel__velvet velvet-surface">
+      <img
+        class="cuts-chart-panel__img"
+        [src]="cutsChartSrc"
+        alt="Chart of diamond cuts: Single, Brilliant, Portuguese, Trilliant, Heart, Radiant, Peruzzi, Princess, French, Cushion, Lozenge, Oval, Emerald, Pear, Marquise"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
   <p class="disclaimer" *ngIf="step === 'try-on'">
-    Round brilliant reference only. Fancy shapes and cut quality change face-up size. For final selection, visit Nizam Jewellers or enquire on WhatsApp.
+    Size chart is a round-brilliant diameter reference. Cut proportions change face-up size. For final selection, visit Nizam Jewellers or enquire on WhatsApp.
   </p>
 </section>

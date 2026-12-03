@@ -143,6 +143,29 @@
   }
 }
 
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+
+  .field-label {
+    margin-bottom: 0;
+  }
+}
+
+.char-counter {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+
+  &--met {
+    color: #c6a15b;
+  }
+}
+
 .field textarea {
   resize: vertical;
   min-height: 7rem;

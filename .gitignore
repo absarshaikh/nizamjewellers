@@ -40,3 +40,11 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# API
+/server/node_modules
+/server/.env
+/server/prisma/*.db
+/server/prisma/*.db-journal
+/server/uploads/*
+!/server/uploads/.gitkeep

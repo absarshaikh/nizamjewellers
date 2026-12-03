@@ -1,0 +1,44 @@
+<section>
+  <header class="head">
+    <div>
+      <h1>Products</h1>
+      <p>Upload listing and metal-colour images. They appear on the store after save.</p>
+    </div>
+    <a class="btn" routerLink="/admin/products/new">Add product</a>
+  </header>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p *ngIf="loading">Loading…</p>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of products">
+          <td>
+            <img [src]="item.image" [alt]="item.name" />
+          </td>
+          <td>
+            <strong>{{ item.name }}</strong>
+            <span class="id">{{ item.id }}</span>
+          </td>
+          <td>{{ categoryLabel(item.categoryId) }}</td>
+          <td class="actions">
+            <a [routerLink]="['/admin/products', item.id]">Edit</a>
+            <button type="button" (click)="remove(item)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="!products.length">
+          <td colspan="4">No products yet. Add the first piece.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

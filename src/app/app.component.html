@@ -1,4 +1,10 @@
-<app-navbar></app-navbar>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
-<app-contact-float></app-contact-float>
+<ng-container *ngIf="!isAdmin; else adminOutlet">
+  <app-navbar></app-navbar>
+  <router-outlet></router-outlet>
+  <app-footer></app-footer>
+  <app-contact-float></app-contact-float>
+</ng-container>
+
+<ng-template #adminOutlet>
+  <router-outlet></router-outlet>
+</ng-template>

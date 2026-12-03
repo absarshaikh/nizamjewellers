@@ -1,63 +1,450 @@
 {
   "version": 1,
-  "generatedAt": "2026-03-21T00:00:00.000Z",
+  "generatedAt": "2026-12-03T18:39:50.560Z",
   "categories": [
     {
       "id": "ring",
-      "name": "Elegant Ring",
-      "desc": "Diamond-studded premium ring",
+      "name": "Ring",
+      "desc": "",
       "image": "assets/images/product/ring.jpg"
     },
     {
       "id": "bracelet",
-      "name": "Luxury Bracelet",
-      "desc": "Modern gold bracelet design",
-      "image": "assets/images/product/bracelet.jpg"
+      "name": "Bracelet",
+      "desc": "Diamond bracelets in 14K gold — articulated brilliance from the Nizam workshop collection.",
+      "image": "assets/catalog/images/bracelets/nnb35.jpg"
     },
     {
-      "id": "locket",
-      "name": "Classic Locket",
-      "desc": "Timeless gold locket piece",
+      "id": "pendent",
+      "name": "Pendants",
+      "desc": "",
       "image": "assets/images/product/locket.jpg"
     },
     {
       "id": "bangle",
-      "name": "Designer Bangle",
-      "desc": "Traditional meets modern style",
-      "image": "assets/images/product/bangle.jpg"
+      "name": "Bangle",
+      "desc": "Hinged kadas and bangles — channel-set stones, jaali galleries, and royal silhouettes.",
+      "image": "assets/catalog/images/bangles/nnbk31.jpg"
     },
     {
-      "id": "chain",
-      "name": "Gold Chain",
-      "desc": "Minimal and elegant chain",
+      "id": "necklace",
+      "name": "Necklace",
+      "desc": "",
       "image": "assets/images/product/chain.jpg"
+    },
+    {
+      "id": "earring",
+      "name": "Earring",
+      "desc": "",
+      "image": "assets/images/product/earring.jpg"
     }
   ],
   "products": [
+    {
+      "id": "earring-drop",
+      "categoryId": "earring",
+      "name": "Gold Drop Earrings",
+      "desc": "Graceful drop design with a polished, lightweight finish.",
+      "image": "assets/images/product/earring.jpg"
+    },
+    {
+      "id": "earring-stud",
+      "categoryId": "earring",
+      "name": "Classic Diamond Studs",
+      "desc": "Secure posts with brilliant-centre stones for everyday elegance.",
+      "image": "assets/images/product/earring.jpg",
+      "tag": "New"
+    },
+    {
+      "id": "necklace-minimal",
+      "categoryId": "necklace",
+      "name": "Minimal Link Necklace",
+      "desc": "Lightweight necklace for daily wear or layering.",
+      "image": "assets/images/product/chain.jpg"
+    },
+    {
+      "id": "necklace-statement",
+      "categoryId": "necklace",
+      "name": "Statement Gold Necklace",
+      "desc": "Heavier links with a confident, premium look.",
+      "image": "assets/images/product/chain.jpg"
+    },
+    {
+      "id": "nnb35",
+      "categoryId": "bracelet",
+      "name": "Aab-e-Rawan Bracelet",
+      "desc": "Like an aab-e-rawan (flowing stream) of moonlight sculpted in 14K gold — forty-three luminous stones in an unbroken qataar. 4.00 carats of tajalli; effortless nazakat and timeless latafat. Metal: 14K gold · Gross weight: 1.845 g.",
+      "image": "assets/catalog/images/bracelets/nnb35.png",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb35-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb35-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb35-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb35-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb35-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb35-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb35-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb35-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb35-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb35-pres-wtgold.png",
+          "side": "assets/catalog/images/bracelets/nnb35-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb35-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB35"
+    },
+    {
+      "id": "nnb54",
+      "categoryId": "bracelet",
+      "name": "Qasr-e-Ziya Bracelet",
+      "desc": "A qasr of pure ziya in 14K gold — vertical baguettes, twin pavé borders, and an intricate jaali gallery. 8.39 ct total (3.98 baguette + 4.41 round). Imperial azmat and dilkashi. Gross weight: 19.240 g.",
+      "image": "assets/catalog/images/bracelets/nnb54.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb54-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb54-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb54-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb54-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb54-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb54-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb54-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb54-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb54-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb54-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb54-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb54-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB54"
+    },
+    {
+      "id": "nnb56",
+      "categoryId": "bracelet",
+      "name": "Mauj-e-Almas Bracelet",
+      "desc": "Six fluid rows of articulated brilliance like a rippling mauj of almas in 14K gold. 16.77 carats (354 stones) of breathtaking tajalli; opulent hashmat and unmistakable kashish. Gross weight: 31.760 g.",
+      "image": "assets/catalog/images/bracelets/nnb56.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb56-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb56-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb56-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb56-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb56-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb56-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb56-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb56-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb56-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb56-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb56-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb56-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB56"
+    },
+    {
+      "id": "nnb58",
+      "categoryId": "bracelet",
+      "name": "Diwan-e-Khas Bracelet",
+      "desc": "Royal sutoon of vertical baguettes between pavé brilliance over a jaali gallery in 14K gold. 11.44 ct total (7.24 baguette + 4.20 round). Imperial shaukat and timeless jamal. Gross weight: 21.410 g.",
+      "image": "assets/catalog/images/bracelets/nnb58.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb58-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb58-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb58-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb58-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb58-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb58-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb58-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb58-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb58-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb58-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb58-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb58-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB58"
+    },
+    {
+      "id": "nnb59",
+      "categoryId": "bracelet",
+      "name": "Tulu-e-Mahtab Bracelet",
+      "desc": "Moonrise glow in 14K gold — baguette stations, pavé borders, jaali gallery. 9.92 ct (GH/SI). Regal tamkanat and effortless zeenat. Gross weight: 20.210 g.",
+      "image": "assets/catalog/images/bracelets/nnb59.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb59-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb59-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb59-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb59-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb59-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb59-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb59-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb59-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb59-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb59-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb59-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb59-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB59"
+    },
+    {
+      "id": "nnb66",
+      "categoryId": "bracelet",
+      "name": "Gul-o-Mehrab Bracelet",
+      "desc": "Chahar-gul links alternate with bowed baguette stations over naqsh tracery in 14K gold. 8.45 ct (242 stones). Articulated regal rif'at and nadarat. Gross weight: 25.280 g.",
+      "image": "assets/catalog/images/bracelets/nnb66.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb66-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb66-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb66-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb66-pres-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb66-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb66-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb66-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb66-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb66-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb66-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb66-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB66"
+    },
+    {
+      "id": "nnb71",
+      "categoryId": "bracelet",
+      "name": "Shamsa-e-Zar Bracelet",
+      "desc": "Cushion baguette clusters in twin halos of pavé over a zarnigar gallery in 14K gold. 7.20 ct of warm aftab. Royal raunaq and timeless husn. Gross weight: 17.530 g.",
+      "image": "assets/catalog/images/bracelets/nnb71-pres-wtgold.png",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb71-pres-gold.jpg",
+        "rsgold": "assets/catalog/images/bracelets/nnb71-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb71-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb71-pres-gold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb71-top-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb71-pres-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb71-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb71-pres-wtgold.png",
+          "top": "assets/catalog/images/bracelets/nnb71-top-wtgold.png"
+        }
+      },
+      "tag": "NNB71"
+    },
+    {
+      "id": "nnb86",
+      "categoryId": "bracelet",
+      "name": "Hala-e-Badr Bracelet",
+      "desc": "Fourteen solitaire stations in cushion pavé with kaukab accents over a rosette gallery in 14K gold. 11.99 ct of luminous zau. Imperial dabdaba and anaqat. Gross weight: 22.153 g.",
+      "image": "assets/catalog/images/bracelets/nnb86.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bracelets/nnb86-pres-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb86-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb86-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bracelets/nnb86-pres-gold.png",
+          "side": "assets/catalog/images/bracelets/nnb86-side-gold.png",
+          "top": "assets/catalog/images/bracelets/nnb86-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bracelets/nnb86-pres-rsgold.png",
+          "side": "assets/catalog/images/bracelets/nnb86-side-rsgold.png",
+          "top": "assets/catalog/images/bracelets/nnb86-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bracelets/nnb86-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bracelets/nnb86-side-wtgold.jpg",
+          "top": "assets/catalog/images/bracelets/nnb86-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNB86"
+    },
+    {
+      "id": "nnbk31",
+      "categoryId": "bangle",
+      "name": "Noor-e-Taj Bangle",
+      "desc": "Channel-set baguettes between twin rows of round brilliants in 14K gold — 4.80 ct (2.58 baguette + 2.22 round). Sculpted, tapered band; shahi nazakat with modern andaaz. Gross weight: 24.540 g.",
+      "image": "assets/catalog/images/bangles/nnbk31.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bangles/nnbk31-pres-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk31-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk31-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bangles/nnbk31-pres-gold.png",
+          "side": "assets/catalog/images/bangles/nnbk31-side-gold.png",
+          "top": "assets/catalog/images/bangles/nnbk31-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bangles/nnbk31-pres-rsgold.png",
+          "side": "assets/catalog/images/bangles/nnbk31-side-rsgold.png",
+          "top": "assets/catalog/images/bangles/nnbk31-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bangles/nnbk31-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bangles/nnbk31-side-wtgold.jpg",
+          "top": "assets/catalog/images/bangles/nnbk31-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNBK31"
+    },
+    {
+      "id": "nnbk39",
+      "categoryId": "bangle",
+      "name": "Noor-e-Zeenat Bangle",
+      "desc": "Sleek hinged kada with baguette centre rail and round brilliants — 3.30 ct (149 stones), jaali inner gallery. Understated nafasat and regal grace. Gross weight: 14.150 g.",
+      "image": "assets/catalog/images/bangles/nnbk39.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bangles/nnbk39-pres-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk39-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk39-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bangles/nnbk39-pres-gold.png",
+          "side": "assets/catalog/images/bangles/nnbk39-side-gold.png",
+          "top": "assets/catalog/images/bangles/nnbk39-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bangles/nnbk39-pres-rsgold.png",
+          "side": "assets/catalog/images/bangles/nnbk39-side-rsgold.png",
+          "top": "assets/catalog/images/bangles/nnbk39-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bangles/nnbk39-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bangles/nnbk39-side-wtgold.jpg",
+          "top": "assets/catalog/images/bangles/nnbk39-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNBK39"
+    },
+    {
+      "id": "nnbk41",
+      "categoryId": "bangle",
+      "name": "Mehrab-e-Zarrin Kada",
+      "desc": "Pavé lattice in scalloped two-tone 14K gold — 5.38 ct diamonds on a tapered band. Heritage dastkari with effortless royal shaan. Gross weight: 26.120 g.",
+      "image": "assets/catalog/images/bangles/nnbk41.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bangles/nnbk41-pres-gold.jpg",
+        "rsgold": "assets/catalog/images/bangles/nnbk41-rsgold.jpg",
+        "wtgold": "assets/catalog/images/bangles/nnbk41-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bangles/nnbk41-pres-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bangles/nnbk41-pres-rsgold.jpg"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bangles/nnbk41-pres-wtgold.jpg"
+        }
+      },
+      "tag": "NNBK41"
+    },
+    {
+      "id": "nnbk55",
+      "categoryId": "bangle",
+      "name": "Noor-e-Aaina Bangle",
+      "desc": "Baguette river between twin round rows in 14K white gold — 4.32 ct. Poetic ada and nafasat like mahtab on a royal mirror. Gross weight: 22.240 g.",
+      "image": "assets/catalog/images/bangles/nnbk55.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/bangles/nnbk55-pres-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk55-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk55-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/bangles/nnbk55-pres-gold.png",
+          "top": "assets/catalog/images/bangles/nnbk55-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/bangles/nnbk55-pres-rsgold.png",
+          "top": "assets/catalog/images/bangles/nnbk55-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/bangles/nnbk55-pres-wtgold.jpg",
+          "side": "assets/catalog/images/bangles/nnbk55-side-wtgold.jpg",
+          "top": "assets/catalog/images/bangles/nnbk55-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNBK55"
+    },
+    {
+      "id": "pendent-heart",
+      "categoryId": "pendent",
+      "name": "Heart Pendant",
+      "desc": "Personalised keepsake with a polished frame.",
+      "image": "assets/images/product/locket.jpg"
+    },
+    {
+      "id": "pendent-oval",
+      "categoryId": "pendent",
+      "name": "Oval Heritage Pendant",
+      "desc": "Vintage-inspired silhouette with secure clasp.",
+      "image": "assets/images/product/locket.jpg"
+    },
     {
       "id": "ring-classic",
       "categoryId": "ring",
       "name": "Classic Solitaire Ring",
       "desc": "Timeless solitaire with brilliant centre stone.",
       "image": "assets/images/product/ring.jpg",
-      "tag": "Bestseller",
-      "metals": {
-        "gold": "assets/images/product/ring-gold.png",
-        "wtgold": "assets/images/product/ring-wtgold.png",
-        "rsgold": "assets/images/product/ring-rsgold.png"
-      }
+      "tag": "Bestseller"
     },
     {
       "id": "ring-halo",
       "categoryId": "ring",
       "name": "Halo Diamond Ring",
       "desc": "Micro-set halo for extra sparkle and presence.",
-      "image": "assets/images/product/ring.jpg",
-      "metals": {
-        "gold": "assets/images/product/ring-gold.png",
-        "wtgold": "assets/images/product/ring-wtgold.png",
-        "rsgold": "assets/images/product/ring-rsgold.png"
-      }
+      "image": "assets/images/product/ring.jpg"
     }
   ]
 }

@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id       String    @id
+  name     String
+  desc     String
+  image    String
+  products Product[]
+}
+
+model Product {
+  id         String   @id
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  name       String
+  desc       String
+  image      String
+  tag        String?
+  gold       String?
+  wtgold     String?
+  rsgold     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

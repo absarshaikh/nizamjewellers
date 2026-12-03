@@ -5,10 +5,26 @@ export interface ProductCategory {
   image: string;
 }
 
+export type ProductMetalKey = 'gold' | 'wtgold' | 'rsgold';
+
+export type ProductView = 'pres' | 'side' | 'top';
+
 export interface ProductMetalImages {
   gold?: string;
   wtgold?: string;
   rsgold?: string;
+}
+
+/** Per metal: front (pres), side, top — same shape the API can return as `views`. */
+export type ProductViewsByMetal = Partial<
+  Record<ProductMetalKey, Partial<Record<ProductView, string>>>
+>;
+
+/** Optional flat gallery (API-friendly); normalized to `views` in the app. */
+export interface ProductGalleryItem {
+  metal: ProductMetalKey;
+  view: ProductView;
+  url: string;
 }
 
 export interface CatalogProduct {
@@ -20,6 +36,8 @@ export interface CatalogProduct {
   image: string;
   tag?: string;
   metals?: ProductMetalImages;
+  views?: ProductViewsByMetal;
+  gallery?: ProductGalleryItem[];
 }
 
 export interface ProductCatalogFile {

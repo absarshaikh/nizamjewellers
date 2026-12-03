@@ -1,13 +1,22 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, map, of, shareReplay, tap } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
 import {
   CatalogProduct,
   ProductCatalogFile,
   ProductCategory,
+  ProductMetalKey,
 } from '../data/product-catalog.model';
-
-const CATALOG_URL = 'assets/catalog/products.json';
+import { CATALOG_API_CONFIG } from '../config/catalog-api.config';
+import {
+  PRODUCT_CATALOG,
+  PRODUCT_CATEGORIES,
+} from '../data/products.data';
+import {
+  ProductGallerySlide,
+  gallerySlidesForColor,
+  normalizeProductViews,
+} from '../data/product-views';
 
 @Injectable({ providedIn: 'root' })
 export class ProductCatalogService {
@@ -16,15 +25,21 @@ export class ProductCatalogService {
 
   load(): Observable<ProductCatalogFile> {
     if (!this.catalog$) {
-      this.catalog$ = this.http.get<ProductCatalogFile>(CATALOG_URL).pipe(
-        catchError(() => of(this.fallbackCatalog())),
-        tap((c) => {
-          if (!c.products?.length) {
-            console.warn(
-              'Product catalog empty — add images under assets/catalog/images and run npm run catalog:generate',
-            );
-          }
-        }),
+      const remote$ = CATALOG_API_CONFIG.preferApi
+        ? this.http
+            .get<ProductCatalogFile>(CATALOG_API_CONFIG.catalog)
+            .pipe(catchError(() => of(null)))
+        : of(null);
+
+      const local$ = this.http
+        .get<ProductCatalogFile>(CATALOG_API_CONFIG.staticCatalog)
+        .pipe(catchError(() => of(null)));
+
+      this.catalog$ = forkJoin({ remote: remote$, local: local$ }).pipe(
+        map(({ remote, local }) =>
+          this.mergeWithStaticCatalog(this.unifyCatalogSources(remote, local)),
+        ),
+        catchError(() => of(this.mergeWithStaticCatalog())),
         shareReplay(1),
       );
     }
@@ -48,17 +63,18 @@ export class ProductCatalogService {
   getCategoryLabel(categoryId: string): string {
     const labels: Record<string, string> = {
       all: 'All',
-      ring: 'Rings',
-      bracelet: 'Bracelets',
-      locket: 'Lockets',
-      bangle: 'Bangles',
-      chain: 'Chains',
+      ring: 'Ring',
+      bracelet: 'Bracelet',
+      pendent: 'Pendants',
+      bangle: 'Bangle',
+      necklace: 'Necklace',
+      earring: 'Earring',
     };
     return labels[categoryId] ?? 'Products';
   }
 
   getBaseProductId(catalogId: string, product?: CatalogProduct): string {
-    return product?.categoryId ?? catalogId.split('-')[0] ?? catalogId;
+    return product?.id ?? catalogId;
   }
 
   metalImage(
@@ -81,11 +97,150 @@ export class ProductCatalogService {
     return `assets/images/product/${fallbackBaseId}-${key}.png`;
   }
 
-  private fallbackCatalog(): ProductCatalogFile {
+  getGallerySlides(
+    product: CatalogProduct,
+    color: string,
+    fallbackBaseId: string,
+  ): ProductGallerySlide[] {
+    return gallerySlidesForColor(product, color, (metal) => {
+      const legacyColor =
+        metal === 'gold'
+          ? 'Yellow Gold'
+          : metal === 'rsgold'
+            ? 'Rose Gold'
+            : 'White Gold';
+      return this.metalImage(product, legacyColor, fallbackBaseId);
+    });
+  }
+
+  /**
+   * Remote API may omit or stale bracelet/bangle rows — bundled JSON is canonical
+   * for those categories (images, views, copy).
+   */
+  private unifyCatalogSources(
+    remote: ProductCatalogFile | null,
+    local: ProductCatalogFile | null,
+  ): ProductCatalogFile | undefined {
+    if (!remote && !local) {
+      return undefined;
+    }
+
+    const byId = new Map<string, CatalogProduct>();
+
+    for (const p of remote?.products ?? []) {
+      if (p.categoryId !== 'bracelet' && p.categoryId !== 'bangle') {
+        byId.set(p.id, p);
+      }
+    }
+
+    for (const p of local?.products ?? []) {
+      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
+        byId.set(p.id, p);
+        continue;
+      }
+      if (!byId.has(p.id)) {
+        byId.set(p.id, p);
+      }
+    }
+
+    if (!remote?.products?.length) {
+      for (const p of local?.products ?? []) {
+        byId.set(p.id, p);
+      }
+    }
+
+    const categories =
+      local?.categories?.length && remote?.categories?.length
+        ? local.categories
+        : (local?.categories?.length
+            ? local.categories
+            : remote?.categories) ?? [];
+
     return {
-      version: 1,
-      categories: [],
-      products: [],
+      version: local?.version ?? remote?.version ?? 1,
+      generatedAt: local?.generatedAt ?? remote?.generatedAt,
+      categories,
+      products: [...byId.values()],
     };
+  }
+
+  /** Static seed in code + unified JSON/API payload. */
+  private mergeWithStaticCatalog(
+    file?: ProductCatalogFile,
+  ): ProductCatalogFile {
+    const byId = new Map<string, CatalogProduct>();
+    for (const p of PRODUCT_CATALOG) {
+      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
+        continue;
+      }
+      byId.set(p.id, { ...p });
+    }
+    for (const raw of file?.products ?? []) {
+      const p = this.normalizeCatalogProduct(raw);
+      const base = byId.get(p.id);
+      const fromCatalogAsset =
+        p.categoryId === 'bracelet' || p.categoryId === 'bangle';
+
+      byId.set(
+        p.id,
+        base
+          ? {
+              ...base,
+              ...p,
+              name: (fromCatalogAsset ? p.name : base.name) || p.name,
+              desc: (fromCatalogAsset ? p.desc : base.desc) || p.desc,
+              tag: p.tag ?? base.tag,
+              image: fromCatalogAsset
+                ? p.image || base.image
+                : p.image || base.image,
+              metals: fromCatalogAsset
+                ? { ...p.metals, ...base.metals }
+                : { ...base.metals, ...p.metals },
+              views: fromCatalogAsset
+                ? p.views ?? this.mergeViews(base.views, p.views)
+                : this.mergeViews(base.views, p.views),
+              gallery: p.gallery ?? base.gallery,
+            }
+          : p,
+      );
+    }
+
+    return {
+      version: file?.version ?? 1,
+      generatedAt: file?.generatedAt,
+      categories: file?.categories?.length
+        ? file.categories
+        : [...PRODUCT_CATEGORIES],
+      products: [...byId.values()].map((p) => this.normalizeCatalogProduct(p)),
+    };
+  }
+
+  private normalizeCatalogProduct(product: CatalogProduct): CatalogProduct {
+    const views = normalizeProductViews(product);
+    const normalized: CatalogProduct = { ...product };
+    if (views) {
+      normalized.views = views;
+      delete normalized.gallery;
+    }
+    return normalized;
+  }
+
+  private mergeViews(
+    a?: CatalogProduct['views'],
+    b?: CatalogProduct['views'],
+  ): CatalogProduct['views'] | undefined {
+    if (!a && !b) return undefined;
+
+    const metalKeys: ProductMetalKey[] = ['gold', 'wtgold', 'rsgold'];
+    const merged: NonNullable<CatalogProduct['views']> = {};
+
+    for (const metal of metalKeys) {
+      const layer = { ...a?.[metal], ...b?.[metal] };
+      if (Object.keys(layer).length > 0) {
+        merged[metal] = layer;
+      }
+    }
+
+    return Object.keys(merged).length > 0 ? merged : undefined;
   }
 }

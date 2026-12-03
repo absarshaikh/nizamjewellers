@@ -41,9 +41,16 @@ export class FaqComponent {
     // DIAMONDS
     {
       category: 'Diamonds',
-      question: 'Are your diamonds GIA certified?',
+      question: 'Are your diamonds certified?',
       answer:
-        'Diamonds supplied with a GIA grading report are accompanied by their corresponding GIA documentation. Certification availability depends on the individual diamond.'
+        'Yes. We use both certified diamonds and non-certified diamonds, depending on the stone and your requirements.',
+    },
+
+    {
+      category: 'Diamonds',
+      question: 'What is the difference between certified and non-certified diamonds?',
+      answer:
+        'Certified diamonds are evaluated by an independent gemological laboratory (such as IGI or GIA) and come with an official certificate documenting their 4Cs (Cut, Color, Clarity, and Carat weight). Non-certified diamonds are rigorously graded in-house by our master jewellers. We recommend certified stones for centre diamonds when you want full documentation; premium in-house graded diamonds are often used for small accent stones (for example in micro-set halos) for a high-end finish without extra laboratory fees on tiny stones.',
     },
 
     {
@@ -94,7 +101,21 @@ export class FaqComponent {
       category: 'Custom Design',
       question: 'Can I customise an existing design?',
       answer:
-        'Yes. Depending on the design, elements such as diamond size, shape, metal colour, and other specifications may be customised.'
+        'Yes. Depending on the design, elements such as diamond size, shape, metal colour, and other specifications may be customised.',
+    },
+
+    {
+      category: 'Custom Design',
+      question: 'What is your return policy for bespoke (made-from-scratch) jewellery?',
+      answer:
+        'Because bespoke pieces are made entirely from scratch to your vision, we do not accept standard returns. We stand behind our craftsmanship: if there is a manufacturing defect, or the finished piece does not match the design we agreed on, we take full responsibility. We will bring the piece back to our workshop and make it right within 15 days.',
+    },
+
+    {
+      category: 'Custom Design',
+      question: 'Can I return customised jewellery?',
+      answer:
+        'For customised jewellery (existing designs that you have modified—such as changing gold karatage or diamond type), returns apply only in the case of a manufacturing defect. If you find a structural or manufacturing flaw, notify us and we will repair or resolve the issue within a 15-day window.',
     },
 
     // DELIVERY

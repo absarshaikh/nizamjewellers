@@ -56,6 +56,12 @@ body {
   line-height: var(--leading-normal);
 }
 
+body.admin-mode {
+  padding-top: 0;
+  background: #f4f1ea;
+  color: #1a1a1a;
+}
+
 a {
   cursor: pointer;
   color: inherit;

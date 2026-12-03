@@ -14,22 +14,39 @@ src/assets/catalog/images/rings/
   ...
 ```
 
-2. Generate JSON:
+2. For Nizam bracelet/bangle packs in Downloads, refresh images:
+
+```bash
+npm run catalog:import-bracelet-bangle
+```
+
+3. Generate JSON:
 
 ```bash
 npm run catalog:generate
 ```
 
-3. Refresh the app. Listing and detail pages read `products.json`.
+4. Refresh the app. Listing and detail pages read `products.json`.
 
 ## Naming rules
 
 | Part | Example |
 |------|---------|
-| Category folder | `rings`, `bracelets`, `lockets`, `bangles`, `chains` |
+| Category folder | `rings`, `bracelets`, `pendants`, `bangles`, `necklaces`, `earrings` (legacy: `lockets`, `chains`) |
 | Product id | `ring-001`, `solitaire-halo` |
-| Metal variants | `{id}-gold.png`, `{id}-wtgold.png`, `{id}-rsgold.png` |
-| Listing image | `{id}.jpg` or first `-gold` file |
+| Metal variants | `{id}-gold.png`, `{id}-wtgold.png`, `{id}-rsgold.png` (front / pres) |
+| View variants | `{id}-pres-gold`, `{id}-side-wtgold`, `{id}-top-rsgold` (carousel) |
+| Listing image | `{id}.jpg` or first pres / white-gold file |
+
+## API shape (same as `products.json`)
+
+Each product can include:
+
+- `metals`: `{ gold, wtgold, rsgold }` — front view per colour
+- `views`: `{ gold: { pres, side, top }, wtgold: { … } }` — detail carousel
+- Or flat `gallery`: `[{ metal, view, url }]` — normalized automatically in the app
+
+Change the catalog URL in `src/app/config/catalog-api.config.ts` when your backend is live.
 
 ## Optional: edit JSON by hand
 

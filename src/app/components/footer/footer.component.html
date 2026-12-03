@@ -1,23 +1,72 @@
 <footer class="footer" id="site-footer">
-  <div class="footer-main">
-    <div class="footer-aside footer-aside--trust">
+  <div class="footer-top">
+    <div class="footer-brand">
       <h2 class="logo NizamJw">Nizam Jewellers</h2>
       <p class="brand-tagline">
         Crafted in-house with over 20 years of expertise.
       </p>
-      <div class="trust-badges" aria-label="Certifications and partners">
-        <div class="trust-badge">
-          <img src="assets/images/gia.png" alt="GIA Certified Diamonds" class="trust-logo">
-          <span>GIA Certified</span>
+    </div>
+    <p class="footer-motto">Crafted with excellence</p>
+  </div>
+
+  <hr class="footer-rule footer-rule--wide" aria-hidden="true" />
+
+  <div class="footer-main">
+    <section class="footer-col footer-col--trust" aria-labelledby="footer-trust-heading">
+      <h3 id="footer-trust-heading" class="footer-col__title">Trust &amp; credentials</h3>
+      <div class="footer-trust-panel" lang="en-IN">
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/bis-trust.png"
+            [attr.alt]="contact.bisDisplayTagline"
+            class="footer-trust-row__logo footer-trust-row__logo--bis"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">{{ contact.bisDisplayTagline }}</strong>
+            <span class="footer-trust-row__sub">{{ contact.bisRegisteredName }}</span>
+            <span class="footer-trust-row__sub footer-trust-row__sub--gold">
+              Reg. {{ contact.bisHallmarkLicense }}
+            </span>
+            <a
+              class="footer-trust-row__link"
+              [href]="contact.bisCertificatePdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View certificate
+            </a>
+          </div>
         </div>
-        <div class="trust-badge">
-          <img src="assets/images/sequel.png" alt="Sequel Logistics" class="trust-logo">
-          <span>Secure Delivery</span>
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/gia-trust.png"
+            alt="GIA Certified Diamonds"
+            class="footer-trust-row__logo footer-trust-row__logo--gia"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">GIA Certified</strong>
+            <span class="footer-trust-row__sub">Diamond certification</span>
+          </div>
+        </div>
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/sequel-trust.png"
+            alt="Sequel — global precious logistics"
+            class="footer-trust-row__logo footer-trust-row__logo--sequel"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">Sequel Logistics</strong>
+            <span class="footer-trust-row__sub">Secure delivery partner</span>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="footer-map-col">
+    <section class="footer-col footer-col--map" aria-labelledby="footer-visit-heading">
+      <h3 id="footer-visit-heading" class="footer-col__title">Visit us</h3>
       <div class="footer-map-square">
         <iframe
           class="footer-map"
@@ -28,77 +77,90 @@
           allowfullscreen
         ></iframe>
       </div>
-    </div>
-
-    <div class="footer-aside footer-aside--links">
-      <div class="footer-contact">
-        <h3>Visit &amp; contact</h3>
-        <p class="contact-address">
-          {{ contact.addressLine1 }}, {{ contact.city }}
-        </p>
-        @if (contact.emailDisplay) {
-          <ul class="contact-meta">
-            <li>
-              <span class="contact-meta__label">Email</span>
-              <span class="contact-meta__value">{{ contact.emailDisplay }}</span>
-            </li>
-          </ul>
-        }
-        <ul class="contact-hours">
-          @for (row of contact.hours; track row.days) {
-            <li>
-              <span class="contact-meta__label">{{ row.days }}</span>
-              <span class="contact-meta__value">{{ row.time }}</span>
-            </li>
-          }
-        </ul>
-      </div>
-
-      <nav class="footer-links" aria-label="Footer navigation">
-        <h3>Explore</h3>
-        <ul>
-          <li><a routerLink="/">Home</a></li>
-          <li><a routerLink="/products">Products</a></li>
-          <li><a routerLink="/custom-design">Custom Design</a></li>
-          <li><a routerLink="/try-diamond">Diamond size (calibrate)</a></li>
-          <li><a routerLink="/about">About Us</a></li>
-          <li><a routerLink="/faq">FAQ</a></li>
-          <li><a routerLink="/contact">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <nav class="footer-social" aria-label="Social media">
+      <p class="footer-visit-address">
+        {{ contact.addressLine1 }}, {{ contact.region }}
+      </p>
       <a
-        [href]="whatsAppHref"
-        class="social-link social-link--whatsapp"
+        class="footer-directions"
+        [href]="contact.mapsDirectionsUrl"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp"
       >
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        Get directions
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
-      <a
-        [href]="instagramHref"
-        class="social-link social-link--instagram"
-        [attr.target]="socialLinkOpensNewTab('instagram') ? '_blank' : null"
-        [attr.rel]="socialLinkOpensNewTab('instagram') ? 'noopener noreferrer' : null"
-        aria-label="Instagram"
-      >
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-      </a>
-      <a
-        [href]="facebookHref"
-        class="social-link social-link--facebook"
-        [attr.target]="socialLinkOpensNewTab('facebook') ? '_blank' : null"
-        [attr.rel]="socialLinkOpensNewTab('facebook') ? 'noopener noreferrer' : null"
-        aria-label="Facebook"
-      >
-        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-      </a>
+    </section>
+
+    <section class="footer-col footer-col--hours" aria-labelledby="footer-hours-heading">
+      <h3 id="footer-hours-heading" class="footer-col__title">Visit &amp; contact</h3>
+      @if (contact.emailDisplay) {
+        <p class="footer-visit-email">{{ contact.emailDisplay }}</p>
+      }
+      <ul class="footer-hours">
+        @for (row of contact.hours; track row.days) {
+          <li class="footer-hours__row">
+            <i class="fa-solid fa-calendar-days footer-hours__icon" aria-hidden="true"></i>
+            <span class="footer-hours__days">{{ row.days }}</span>
+            <span class="footer-hours__time">{{ row.time }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <nav class="footer-col footer-col--explore" aria-labelledby="footer-explore-heading">
+      <h3 id="footer-explore-heading" class="footer-col__title">Explore</h3>
+      <ul class="footer-explore">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/products">Products</a></li>
+        <li><a routerLink="/custom-design">Custom Design</a></li>
+        <li><a routerLink="/try-diamond">Diamond size (calibrate)</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/faq">FAQ</a></li>
+        <li><a routerLink="/contact">Contact Us</a></li>
+      </ul>
     </nav>
-    <p class="footer-copy">© 2026 Nizam Jewellers. Crafted with precision.</p>
+  </div>
+
+  <hr class="footer-rule footer-rule--wide" aria-hidden="true" />
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Nizam Jewellers. All rights reserved.</p>
+    <div class="footer-bottom-mark" aria-hidden="true">
+      <span class="footer-bottom-mark__line"></span>
+      <i class="fa-solid fa-gem footer-bottom-mark__gem"></i>
+      <span class="footer-bottom-mark__line"></span>
+    </div>
+    <div class="footer-bottom-social">
+      <span class="footer-bottom-social__label">Follow us</span>
+      <nav class="footer-social" aria-label="Social media">
+        <a
+          [href]="whatsAppHref"
+          class="social-link social-link--whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+        >
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a
+          [href]="instagramHref"
+          class="social-link social-link--instagram"
+          [attr.target]="socialLinkOpensNewTab('instagram') ? '_blank' : null"
+          [attr.rel]="socialLinkOpensNewTab('instagram') ? 'noopener noreferrer' : null"
+          aria-label="Instagram"
+        >
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a
+          [href]="facebookHref"
+          class="social-link social-link--facebook"
+          [attr.target]="socialLinkOpensNewTab('facebook') ? '_blank' : null"
+          [attr.rel]="socialLinkOpensNewTab('facebook') ? 'noopener noreferrer' : null"
+          aria-label="Facebook"
+        >
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
   </div>
 </footer>

@@ -31,6 +31,8 @@ export class CustomDesignComponent {
   submitted = false;
   formError = '';
 
+  readonly minDescriptionLength = 20;
+
   readonly pieceTypes = [
     'Ring',
     'Necklace',
@@ -41,12 +43,11 @@ export class CustomDesignComponent {
     'Other',
   ];
 
-  readonly metals = ['Yellow Gold', 'White Gold', 'Rose Gold', 'Silver', 'Platinum'];
-  readonly purities = ['9K', '14K', '18K', '22K', 'Not sure'];
+  readonly metals = ['Yellow Gold', 'White Gold', 'Rose Gold', 'Two tone'];
+  readonly purities = ['9K', '14K', '18K'];
   readonly diamondTypes = [
     'Natural diamond',
     'Lab-grown diamond',
-    'No stone',
     'Gemstone / other',
   ];
   readonly budgets = [
@@ -70,6 +71,10 @@ export class CustomDesignComponent {
     '1–2 months',
     'Urgent (please call)',
   ];
+
+  get descriptionCharCount(): number {
+    return this.form.description.length;
+  }
 
   form: CustomDesignForm = {
     fullName: '',
@@ -123,8 +128,8 @@ export class CustomDesignComponent {
       this.formError = 'Choose what you would like to make.';
       return;
     }
-    if (desc.length < 20) {
-      this.formError = 'Add a short design description (at least 20 characters).';
+    if (desc.length < this.minDescriptionLength) {
+      this.formError = `Add a short design description (at least ${this.minDescriptionLength} characters).`;
       return;
     }
 

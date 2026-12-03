@@ -10,6 +10,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
+  DIAMOND_CUTS,
+  DIAMOND_CUTS_CHART_SRC,
+  DiamondCut,
+  cutImageSrc,
+} from './diamond-cuts.data';
+import {
   caratToDiameterMm,
   HAND_COMPARE_CARATS,
   MIN_CARAT,
@@ -19,10 +25,9 @@ import {
 /** Short edge (horizontal on screen when card is held vertical) */
 const CARD_WIDTH_MM = 53.98;
 const CARD_LENGTH_MM = 85.6;
-const CALIBRATION_STORAGE_KEY = 'nizam-diamond-calibration-v2';
-const HAND_SPAN_MM = 82;
-const RING_TOP_PERCENT = 26;
-const RING_LEFT_PERCENT = 66;
+/** v4: pxPerMm = measured px ÷ ISO short edge (53.98 mm), not × cardScale */
+const CALIBRATION_STORAGE_KEY = 'nizam-diamond-calibration-v4';
+const SCALE_REF_MM = 10;
 
 type Step = 'calibrate' | 'try-on';
 
@@ -39,8 +44,11 @@ interface SavedCalibration {
   styleUrls: ['./diamond-try.component.scss'],
 })
 export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('handImage') handImageRef?: ElementRef<HTMLImageElement>;
+  @ViewChild('previewStage') previewStageRef?: ElementRef<HTMLElement>;
   @ViewChild('cardOutline') cardOutlineRef?: ElementRef<HTMLElement>;
+
+  readonly scaleRefMm = SCALE_REF_MM;
+  readonly cardShortEdgeMm = CARD_WIDTH_MM;
 
   readonly sizeChartRows = ROUND_DIAMOND_SIZES.map((s) => ({
     mm: s.mm,
@@ -48,6 +56,8 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
   }));
   readonly compareCarats = HAND_COMPARE_CARATS;
   readonly minCarat = MIN_CARAT;
+  readonly diamondCuts = DIAMOND_CUTS;
+  readonly cutsChartSrc = DIAMOND_CUTS_CHART_SRC;
 
   step: Step = 'calibrate';
 
@@ -56,10 +66,7 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
   diamondWidthPx = 0;
   diamondHeightPx = 0;
 
-  shape = 'round';
-  shapes = ['round', 'square', 'oval'];
-
-  diamondSrc = 'assets/images/diamond-round.png';
+  selectedCut: DiamondCut = DIAMOND_CUTS[1];
 
   pxPerMm = 0;
 
@@ -68,10 +75,6 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
   cardScaleMax = 2.75;
 
   measuredCardPx = 0;
-  handDisplayWidthPx = 0;
-
-  readonly ringTopPercent = RING_TOP_PERCENT;
-  readonly ringLeftPercent = RING_LEFT_PERCENT;
 
   get cardWidthMm(): number {
     return CARD_WIDTH_MM * this.cardScale;
@@ -95,7 +98,6 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
     if (saved) {
       this.pxPerMm = saved.pxPerMm;
       this.cardScale = saved.scale;
-      this.syncHandScale();
       this.step = 'try-on';
       this.updateSize();
       return;
@@ -106,14 +108,19 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    const hand = this.handImageRef?.nativeElement;
-    if (hand) {
-      this.resizeObserver = new ResizeObserver(() => this.applyDiamondPixels());
-      this.resizeObserver.observe(hand);
-    }
-
+    this.attachPreviewObserver();
     window.addEventListener('resize', this.onWindowResize);
     this.scheduleMeasureCard();
+  }
+
+  private attachPreviewObserver(): void {
+    const stage = this.previewStageRef?.nativeElement;
+    if (!stage) {
+      return;
+    }
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = new ResizeObserver(() => this.applyDiamondPixels());
+    this.resizeObserver.observe(stage);
   }
 
   ngOnDestroy(): void {
@@ -164,9 +171,11 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
       JSON.stringify({ pxPerMm: this.pxPerMm, scale: this.cardScale }),
     );
     this.step = 'try-on';
-    this.syncHandScale();
     this.updateSize();
-    setTimeout(() => this.applyDiamondPixels(), 0);
+    setTimeout(() => {
+      this.attachPreviewObserver();
+      this.applyDiamondPixels();
+    }, 0);
   }
 
   openCalibration(): void {
@@ -174,28 +183,26 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
     setTimeout(() => this.scheduleMeasureCard(), 50);
   }
 
+  scaleRefWidthPx(): number {
+    return this.pxPerMm > 0 ? this.scaleRefMm * this.pxPerMm : 0;
+  }
+
   updateSize(): void {
     this.mm = caratToDiameterMm(this.size);
     this.applyDiamondPixels();
   }
 
-  setShape(s: string): void {
-    this.shape = s;
-    this.diamondSrc = `assets/images/diamond-${s}.png`;
+  setCut(cut: DiamondCut): void {
+    this.selectedCut = cut;
     this.applyDiamondPixels();
+  }
+
+  cutSrc(cut: DiamondCut): string {
+    return cutImageSrc(cut.id);
   }
 
   private scheduleMeasureCard(): void {
     requestAnimationFrame(() => this.measureCardOutline());
-  }
-
-  onHandImageLoad(): void {
-    this.syncHandScale();
-    if (this.step === 'calibrate') {
-      this.scheduleMeasureCard();
-    } else {
-      this.applyDiamondPixels();
-    }
   }
 
   private measureCardOutline(): void {
@@ -210,24 +217,14 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     this.measuredCardPx = width;
-    const trueWidthMm = CARD_WIDTH_MM * this.cardScale;
-    this.pxPerMm = width / trueWidthMm;
-    this.syncHandScale();
+    // Outline is matched to the real card short edge (53.98 mm); slider only resizes the guide.
+    this.pxPerMm = width / CARD_WIDTH_MM;
     this.applyDiamondPixels();
-  }
-
-  private syncHandScale(): void {
-    if (this.pxPerMm <= 0) {
-      return;
-    }
-    this.handDisplayWidthPx = HAND_SPAN_MM * this.pxPerMm;
   }
 
   private loadCalibration(): SavedCalibration | null {
     try {
-      const raw =
-        localStorage.getItem(CALIBRATION_STORAGE_KEY) ??
-        localStorage.getItem('nizam-diamond-calibration-v3');
+      const raw = localStorage.getItem(CALIBRATION_STORAGE_KEY);
       if (!raw) {
         return null;
       }
@@ -251,21 +248,8 @@ export class DiamondTryComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const diameterPx = this.mm * this.pxPerMm;
-
-    if (this.shape === 'oval') {
-      this.diamondWidthPx = diameterPx * 0.72;
-      this.diamondHeightPx = diameterPx * 1.28;
-      return;
-    }
-
-    if (this.shape === 'square') {
-      this.diamondWidthPx = diameterPx;
-      this.diamondHeightPx = diameterPx;
-      return;
-    }
-
-    this.diamondWidthPx = diameterPx;
-    this.diamondHeightPx = diameterPx;
+    const refPx = this.mm * this.pxPerMm;
+    this.diamondWidthPx = refPx * this.selectedCut.widthFactor;
+    this.diamondHeightPx = refPx * this.selectedCut.heightFactor;
   }
 }

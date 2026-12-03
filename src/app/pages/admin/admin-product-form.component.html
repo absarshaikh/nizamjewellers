@@ -1,0 +1,58 @@
+<section>
+  <p class="back"><a routerLink="/admin">← All products</a></p>
+  <h1>{{ isEdit ? 'Edit product' : 'Add product' }}</h1>
+
+  <form class="form" (ngSubmit)="submit()">
+    <label>
+      Name
+      <input name="name" [(ngModel)]="name" required />
+    </label>
+
+    <label>
+      Category
+      <select name="categoryId" [(ngModel)]="categoryId">
+        <option *ngFor="let c of categories" [value]="c.id">{{ c.label }}</option>
+      </select>
+    </label>
+
+    <label>
+      Description
+      <textarea name="desc" rows="3" [(ngModel)]="desc"></textarea>
+    </label>
+
+    <label>
+      Tag (optional)
+      <input name="tag" [(ngModel)]="tag" placeholder="Bestseller, New…" />
+    </label>
+
+    <fieldset>
+      <legend>Listing image</legend>
+      <img *ngIf="existingImage" [src]="existingImage" alt="Listing" />
+      <input type="file" accept="image/*" (change)="onFile('image', $event)" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Yellow gold</legend>
+      <img *ngIf="existingGold" [src]="existingGold" alt="Yellow gold" />
+      <input type="file" accept="image/*" (change)="onFile('gold', $event)" />
+    </fieldset>
+
+    <fieldset>
+      <legend>White gold</legend>
+      <img *ngIf="existingWtgold" [src]="existingWtgold" alt="White gold" />
+      <input type="file" accept="image/*" (change)="onFile('wtgold', $event)" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Rose gold</legend>
+      <img *ngIf="existingRsgold" [src]="existingRsgold" alt="Rose gold" />
+      <input type="file" accept="image/*" (change)="onFile('rsgold', $event)" />
+    </fieldset>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <button type="submit" [disabled]="saving">
+      {{ saving ? 'Saving…' : 'Save product' }}
+    </button>
+  </form>
+</section>

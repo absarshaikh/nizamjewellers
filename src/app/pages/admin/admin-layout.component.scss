@@ -1,0 +1,73 @@
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: #f4f1ea;
+  color: #1a1a1a;
+}
+
+.admin-side {
+  background: #0a192f;
+  color: #e6f1ff;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #d4af37;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+nav a {
+  color: rgba(230, 241, 255, 0.8);
+  text-decoration: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+nav a.active,
+nav a:hover {
+  background: rgba(212, 175, 55, 0.16);
+  color: #d4af37;
+}
+
+.logout {
+  margin-top: auto;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: transparent;
+  color: #d4af37;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.admin-main {
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 800px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .logout {
+    margin-top: 0;
+  }
+}

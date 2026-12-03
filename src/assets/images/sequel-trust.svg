@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 72" role="img" aria-labelledby="sequel-title">
+  <title id="sequel-title">Sequel — global precious logistics</title>
+  <g fill="#c62828">
+    <path d="M12 24V16h10v8h4v-8h10v8h4v-8h10v8h4v-8h10v8h4V52H12V24z" />
+  </g>
+  <text
+    x="78"
+    y="40"
+    font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
+    font-size="28"
+    font-weight="600"
+    fill="#f1f5f9"
+  >
+    Sequel
+  </text>
+  <text
+    x="79"
+    y="56"
+    font-family="Segoe UI, Helvetica Neue, Arial, sans-serif"
+    font-size="10.5"
+    font-weight="400"
+    fill="#94a3b8"
+  >
+    global precious logistics
+  </text>
+</svg>

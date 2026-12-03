@@ -1,0 +1,16 @@
+<div class="admin-shell">
+  <aside class="admin-side">
+    <p class="brand">Nizam Admin</p>
+    <nav>
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+      <a routerLink="/admin/products/new" routerLinkActive="active">Add product</a>
+      <a routerLink="/" target="_blank" rel="noopener">View store</a>
+    </nav>
+    <button type="button" class="logout" (click)="logout()">Sign out</button>
+  </aside>
+  <main class="admin-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

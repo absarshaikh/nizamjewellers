@@ -148,16 +148,26 @@
             type="text"
             name="sizeNotes"
             [(ngModel)]="form.sizeNotes"
-            placeholder="e.g. Ring size 12, 16&quot; chain"
+            placeholder="e.g. Ring size 12, 16&quot; necklace"
           />
         </label>
 
-        <label class="field">
-          <span class="field-label">Describe your design <em>*</em></span>
+        <label class="field field--description">
+          <div class="field-label-row">
+            <span class="field-label">Describe your design <em>*</em></span>
+            <span
+              class="char-counter"
+              aria-live="polite"
+              [class.char-counter--met]="descriptionCharCount >= minDescriptionLength"
+            >
+              {{ descriptionCharCount }} / {{ minDescriptionLength }} min
+            </span>
+          </div>
           <textarea
             name="description"
             [(ngModel)]="form.description"
             rows="5"
+            [attr.minlength]="minDescriptionLength"
             placeholder="Style, inspiration, stones, engraving, or a link to a reference photo…"
             required
           ></textarea>

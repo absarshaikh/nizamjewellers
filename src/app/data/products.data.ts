@@ -17,33 +17,39 @@ export interface CatalogProduct {
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'ring',
-    name: 'Elegant Ring',
-    desc: 'Diamond-studded premium ring',
+    name: 'Ring',
+    desc: '',
     image: 'assets/images/product/ring.jpg',
   },
   {
     id: 'bracelet',
-    name: 'Luxury Bracelet',
-    desc: 'Modern gold bracelet design',
-    image: 'assets/images/product/bracelet.jpg',
+    name: 'Bracelet',
+    desc: 'Diamond bracelets in 14K gold — articulated brilliance from the Nizam workshop collection.',
+    image: 'assets/catalog/images/bracelets/nnb35.jpg',
   },
   {
-    id: 'locket',
-    name: 'Classic Locket',
-    desc: 'Timeless gold locket piece',
+    id: 'pendent',
+    name: 'Pendants',
+    desc: '',
     image: 'assets/images/product/locket.jpg',
   },
   {
     id: 'bangle',
-    name: 'Designer Bangle',
-    desc: 'Traditional meets modern style',
-    image: 'assets/images/product/bangle.jpg',
+    name: 'Bangle',
+    desc: 'Hinged kadas and bangles — channel-set stones, jaali galleries, and royal silhouettes.',
+    image: 'assets/catalog/images/bangles/nnbk31.jpg',
   },
   {
-    id: 'chain',
-    name: 'Gold Chain',
-    desc: 'Minimal and elegant chain',
+    id: 'necklace',
+    name: 'Necklace',
+    desc: '',
     image: 'assets/images/product/chain.jpg',
+  },
+  {
+    id: 'earring',
+    name: 'Earring',
+    desc: '',
+    image: 'assets/images/product/earring.jpg',
   },
 ];
 
@@ -64,77 +70,63 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     image: 'assets/images/product/ring.jpg',
   },
   {
-    id: 'bracelet-tennis',
-    categoryId: 'bracelet',
-    name: 'Tennis Bracelet',
-    desc: 'Continuous line of diamonds for everyday luxury.',
-    image: 'assets/images/product/bracelet.jpg',
-    tag: 'New',
-  },
-  {
-    id: 'bracelet-cuff',
-    categoryId: 'bracelet',
-    name: 'Gold Cuff Bracelet',
-    desc: 'Bold cuff profile with a clean modern finish.',
-    image: 'assets/images/product/bracelet.jpg',
-  },
-  {
-    id: 'locket-heart',
-    categoryId: 'locket',
-    name: 'Heart Locket',
+    id: 'pendent-heart',
+    categoryId: 'pendent',
+    name: 'Heart Pendant',
     desc: 'Personalised keepsake with a polished frame.',
     image: 'assets/images/product/locket.jpg',
   },
   {
-    id: 'locket-oval',
-    categoryId: 'locket',
-    name: 'Oval Heritage Locket',
+    id: 'pendent-oval',
+    categoryId: 'pendent',
+    name: 'Oval Heritage Pendant',
     desc: 'Vintage-inspired silhouette with secure clasp.',
     image: 'assets/images/product/locket.jpg',
   },
   {
-    id: 'bangle-traditional',
-    categoryId: 'bangle',
-    name: 'Traditional Bangle',
-    desc: 'Hand-finished gold with classic proportions.',
-    image: 'assets/images/product/bangle.jpg',
-  },
-  {
-    id: 'bangle-diamond',
-    categoryId: 'bangle',
-    name: 'Diamond Line Bangle',
-    desc: 'Sleek bangle with a row of brilliant diamonds.',
-    image: 'assets/images/product/bangle.jpg',
-    tag: 'Popular',
-  },
-  {
-    id: 'chain-minimal',
-    categoryId: 'chain',
-    name: 'Minimal Link Chain',
-    desc: 'Lightweight chain for daily wear or layering.',
+    id: 'necklace-minimal',
+    categoryId: 'necklace',
+    name: 'Minimal Link Necklace',
+    desc: 'Lightweight necklace for daily wear or layering.',
     image: 'assets/images/product/chain.jpg',
   },
   {
-    id: 'chain-statement',
-    categoryId: 'chain',
-    name: 'Statement Gold Chain',
+    id: 'necklace-statement',
+    categoryId: 'necklace',
+    name: 'Statement Gold Necklace',
     desc: 'Heavier links with a confident, premium look.',
     image: 'assets/images/product/chain.jpg',
+  },
+  {
+    id: 'earring-stud',
+    categoryId: 'earring',
+    name: 'Classic Diamond Studs',
+    desc: 'Secure posts with brilliant-centre stones for everyday elegance.',
+    image: 'assets/images/product/earring.jpg',
+    tag: 'New',
+  },
+  {
+    id: 'earring-drop',
+    categoryId: 'earring',
+    name: 'Gold Drop Earrings',
+    desc: 'Graceful drop design with a polished, lightweight finish.',
+    image: 'assets/images/product/earring.jpg',
   },
 ];
 
 export const CATEGORY_FILTERS: { id: string; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'ring', label: 'Rings' },
-  { id: 'bracelet', label: 'Bracelets' },
-  { id: 'locket', label: 'Lockets' },
-  { id: 'bangle', label: 'Bangles' },
-  { id: 'chain', label: 'Chains' },
+  { id: 'ring', label: 'Ring' },
+  { id: 'bracelet', label: 'Bracelet' },
+  { id: 'pendent', label: 'Pendants' },
+  { id: 'bangle', label: 'Bangle' },
+  { id: 'necklace', label: 'Necklace' },
+  { id: 'earring', label: 'Earring' },
 ];
 
 export function getBaseProductId(catalogId: string): string {
   const item = PRODUCT_CATALOG.find((p) => p.id === catalogId);
-  return item?.categoryId ?? catalogId;
+  return item?.id ?? catalogId;
 }
 
 export function getCatalogProduct(id: string): CatalogProduct | undefined {

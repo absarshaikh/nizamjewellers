@@ -1,0 +1,82 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  color: #0a192f;
+}
+
+p {
+  margin: 0;
+  color: #4a5568;
+}
+
+.btn {
+  background: #0a192f;
+  color: #d4af37;
+  text-decoration: none;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-wrap {
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(10, 25, 47, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.id {
+  display: block;
+  font-size: 0.8rem;
+  color: #718096;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.actions a {
+  color: #0a192f;
+}
+
+.actions button {
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+}
+
+.error {
+  color: #b42318;
+  margin-bottom: 1rem;
+}

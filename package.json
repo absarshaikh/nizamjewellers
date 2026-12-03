@@ -7,7 +7,11 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "catalog:generate": "node scripts/generate-product-catalog.mjs"
+    "catalog:import-bracelet-bangle": "node scripts/import-bracelet-bangle-images.mjs",
+    "catalog:generate": "node scripts/generate-product-catalog.mjs",
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "server:setup": "npm --prefix server install && npm --prefix server run setup"
   },
   "private": true,
   "dependencies": {

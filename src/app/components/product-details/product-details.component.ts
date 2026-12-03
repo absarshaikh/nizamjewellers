@@ -1,13 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  getBaseProductId,
-  getCatalogProduct,
-  getCategoryLabel,
-} from '../../data/products.data';
+import { CatalogProduct } from '../../data/product-catalog.model';
+import { RING_SIZE_CHART, RING_SIZE_GUIDE } from '../../data/ring-size.data';
 import { whatsAppUrl } from '../../data/site-contact';
+import { ProductGallerySlide } from '../../data/product-views';
+import { ProductCatalogService } from '../../services/product-catalog.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -17,23 +16,42 @@ import { whatsAppUrl } from '../../data/site-contact';
   styleUrls: ['./product-details.component.scss'],
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
+  private readonly catalog = inject(ProductCatalogService);
+
   productId = '';
   catalogId = '';
   categoryId = '';
   categoryLabel = 'Products';
-  ringSizes = [
-    '6', '7', '8', '9', '10', '11', '12', '13', '14', '15',
-    '16', '17', '18', '19', '20', '21', '22', '23', '24', '25',
-    '26', '27', '28', '29', '30',
-  ];
+  catalogItem?: CatalogProduct;
+  readonly ringSizeChart = RING_SIZE_CHART;
+  readonly ringSizeGuide = RING_SIZE_GUIDE;
   size = '';
+
+  get isRingProduct(): boolean {
+    return this.categoryId === 'ring';
+  }
+
+  get productDescription(): string {
+    return this.catalogItem?.desc?.trim() ?? '';
+  }
+
+  get productTag(): string | undefined {
+    return this.catalogItem?.tag;
+  }
+
+  /** Catalogue SKU for WhatsApp (tag when set, otherwise route id). */
+  get productSku(): string {
+    return (this.productTag ?? this.catalogId).trim();
+  }
 
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id') ?? '';
-    this.loadProduct(id);
-    this.selectColor('Yellow Gold');
+    this.catalog.getProduct(id).subscribe((product) => {
+      this.selectedColor = 'Yellow Gold';
+      this.loadProduct(id, product);
+    });
   }
 
   categories = ['Ring', 'Pendant', 'Earring', 'Bracelet'];
@@ -50,18 +68,86 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     image: 'assets/products/ring.jpg',
   };
 
+  gallerySlides: ProductGallerySlide[] = [];
+  activeSlideIndex = 0;
+
+  get currentSlideUrl(): string {
+    return (
+      this.gallerySlides[this.activeSlideIndex]?.url ??
+      this.selectedProduct.image
+    );
+  }
+
+  get currentSlideLabel(): string {
+    return (
+      this.gallerySlides[this.activeSlideIndex]?.label ?? 'Product image'
+    );
+  }
+
+  get hasMultipleSlides(): boolean {
+    return this.gallerySlides.length > 1;
+  }
+
+  private refreshGallery(): void {
+    if (this.catalogItem) {
+      this.gallerySlides = this.catalog.getGallerySlides(
+        this.catalogItem,
+        this.selectedColor,
+        this.productId,
+      );
+    } else {
+      this.gallerySlides = [
+        {
+          url: this.selectedProduct.image,
+          label: 'Front view',
+          view: 'pres',
+        },
+      ];
+    }
+    this.activeSlideIndex = 0;
+    if (this.gallerySlides[0]) {
+      this.selectedProduct.image = this.gallerySlides[0].url;
+    }
+  }
+
+  prevSlide(): void {
+    if (this.gallerySlides.length <= 1) return;
+    this.activeSlideIndex =
+      (this.activeSlideIndex - 1 + this.gallerySlides.length) %
+      this.gallerySlides.length;
+    this.selectedProduct.image = this.currentSlideUrl;
+  }
+
+  nextSlide(): void {
+    if (this.gallerySlides.length <= 1) return;
+    this.activeSlideIndex =
+      (this.activeSlideIndex + 1) % this.gallerySlides.length;
+    this.selectedProduct.image = this.currentSlideUrl;
+  }
+
+  goToSlide(index: number): void {
+    if (index < 0 || index >= this.gallerySlides.length) return;
+    this.activeSlideIndex = index;
+    this.selectedProduct.image = this.currentSlideUrl;
+  }
+
   selectColor(c: string) {
-    if (c == 'Yellow Gold') {
+    this.selectedColor = c;
+    if (this.catalogItem) {
+      this.refreshGallery();
+      return;
+    }
+    if (c === 'Yellow Gold') {
       this.selectedProduct.image =
         'assets/images/product/' + this.productId + '-gold.png';
-    } else if (c == 'Rose Gold') {
+    } else if (c === 'Rose Gold') {
       this.selectedProduct.image =
         'assets/images/product/' + this.productId + '-rsgold.png';
     } else {
       this.selectedProduct.image =
         'assets/images/product/' + this.productId + '-wtgold.png';
     }
-    this.selectedColor = c;
+    this.refreshGallery();
   }
 
   selectCategory(cat: string) {
@@ -69,34 +155,46 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   getQuote() {
-    const imageUrl = window.location.origin + '/' + this.selectedProduct.image;
+    const src = this.currentSlideUrl;
+    const imageUrl = src.startsWith('http')
+      ? src
+      : `${window.location.origin}/${src.replace(/^\//, '')}`;
+
+    const sizeLine =
+      this.isRingProduct && this.size ? `Ring size: ${this.size}\n` : '';
+
+    const detailLine = this.productDescription
+      ? `\nDetails: ${this.productDescription}\n`
+      : '';
 
     const message = `
 🟡 Nizam Jewellers Inquiry
 
-Product: ${this.selectedProduct.name}
-Category: ${this.selectedCategory}
+Name: ${this.selectedProduct.name}
+SKU: ${this.productSku}
+Category: ${this.categoryLabel}
 Color: ${this.selectedColor}
 Purity: ${this.selectedPurity}
-Size: ${this.size}
-
+${sizeLine}${detailLine}
 Image: ${imageUrl}
   `;
 
     window.open(whatsAppUrl(message), '_blank');
   }
 
-  loadProduct(id: string) {
+  loadProduct(id: string, catalogItem?: CatalogProduct) {
     this.catalogId = id;
-    this.productId = getBaseProductId(id);
-    this.categoryId = this.productId;
-    this.categoryLabel = getCategoryLabel(this.categoryId);
-    const catalogItem = getCatalogProduct(id);
+    this.catalogItem = catalogItem;
+    this.productId = this.catalog.getBaseProductId(id, catalogItem);
+    this.categoryId = catalogItem?.categoryId ?? this.productId;
+    this.categoryLabel = this.catalog.getCategoryLabel(this.categoryId);
+
     if (catalogItem) {
       this.selectedProduct = {
         name: catalogItem.name,
         image: catalogItem.image,
       };
+      this.refreshGallery();
       return;
     }
 
@@ -104,6 +202,7 @@ Image: ${imageUrl}
       name: 'Custom Jewellery Piece',
       image: `assets/images/product/${this.productId}.jpg`,
     };
+    this.refreshGallery();
   }
 
   ngOnDestroy(): void {

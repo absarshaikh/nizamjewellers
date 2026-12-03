@@ -27,6 +27,13 @@
       <!-- TRUST ADDITION -->
       <p>
         We use only <span class="highlight">GIA certified diamonds</span>, ensuring authenticity, quality, and global standards you can trust.
+        We are a BIS-registered jeweller
+        (<span class="highlight">{{ contact.bisRegisteredName }}</span>, Certificate No.
+        <span class="highlight">{{ contact.bisHallmarkLicense }}</span>)
+        and display the BIS standard mark with
+        “<span class="highlight">{{ contact.bisDisplayTagline }}</span>”
+        for applicable hallmark jewellery, in line with BIS jeweller registration
+        guidelines.
         Every order is securely delivered through our trusted partner,
         <span class="highlight">Sequel Logistics</span>, guaranteeing safe and insured delivery.
       </p>
@@ -38,19 +45,57 @@
 
     </div>
 
-    <!-- VISUAL TRUST -->
     <div class="about-visual">
-
-      <div class="badge">
-        <img src="assets/images/gia.png" alt="GIA Certified">
-        <p>GIA Certified</p>
+      <h3 class="trust-credentials-heading">Trust &amp; credentials</h3>
+      <div class="footer-trust-panel" lang="en-IN" aria-label="Certifications and partners">
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/bis-trust.png"
+            [attr.alt]="contact.bisDisplayTagline"
+            class="footer-trust-row__logo footer-trust-row__logo--bis"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">{{ contact.bisDisplayTagline }}</strong>
+            <span class="footer-trust-row__sub">{{ contact.bisRegisteredName }}</span>
+            <span class="footer-trust-row__sub footer-trust-row__sub--gold">
+              Reg. {{ contact.bisHallmarkLicense }}
+            </span>
+            <a
+              class="footer-trust-row__link"
+              [href]="contact.bisCertificatePdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View certificate
+            </a>
+          </div>
+        </div>
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/gia-trust.png"
+            alt="GIA Certified Diamonds"
+            class="footer-trust-row__logo footer-trust-row__logo--gia"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">GIA Certified</strong>
+            <span class="footer-trust-row__sub">Diamond certification</span>
+          </div>
+        </div>
+        <div class="footer-trust-row">
+          <img
+            src="assets/images/sequel-trust.png"
+            alt="Sequel — global precious logistics"
+            class="footer-trust-row__logo footer-trust-row__logo--sequel"
+          />
+          <span class="footer-trust-row__divider" aria-hidden="true"></span>
+          <div class="footer-trust-row__text">
+            <strong class="footer-trust-row__title">Sequel Logistics</strong>
+            <span class="footer-trust-row__sub">Secure delivery partner</span>
+          </div>
+        </div>
       </div>
-
-      <div class="badge">
-        <img src="assets/images/sequel.png" alt="Sequel Logistics">
-        <p>Secure Delivery</p>
-      </div>
-
     </div>
 
   </div>

@@ -10,15 +10,69 @@
 
   <div class="detail-container mt-5">
 
-    <!-- IMAGE -->
+    <!-- IMAGE CAROUSEL -->
     <div class="image-box">
-      <img [src]="selectedProduct.image" [alt]="selectedProduct.name">
+      <div class="product-carousel">
+        @if (hasMultipleSlides) {
+          <button
+            type="button"
+            class="carousel-nav carousel-nav--prev"
+            aria-label="Previous view"
+            (click)="prevSlide()"
+          >
+            ‹
+          </button>
+        }
+
+        <div class="carousel-stage">
+          <img
+            [src]="currentSlideUrl"
+            [alt]="selectedProduct.name + ' — ' + currentSlideLabel"
+          />
+        </div>
+
+        @if (hasMultipleSlides) {
+          <button
+            type="button"
+            class="carousel-nav carousel-nav--next"
+            aria-label="Next view"
+            (click)="nextSlide()"
+          >
+            ›
+          </button>
+        }
+      </div>
+
+      @if (hasMultipleSlides) {
+        <p class="carousel-view-label">{{ currentSlideLabel }}</p>
+        <div class="carousel-dots" role="tablist" aria-label="Product views">
+          @for (slide of gallerySlides; track slide.url; let i = $index) {
+            <button
+              type="button"
+              class="carousel-dot"
+              role="tab"
+              [class.is-active]="activeSlideIndex === i"
+              [attr.aria-selected]="activeSlideIndex === i"
+              [attr.aria-label]="slide.label"
+              (click)="goToSlide(i)"
+            ></button>
+          }
+        </div>
+      }
     </div>
 
     <!-- DETAILS -->
     <div class="details-box">
 
       <h2>{{ selectedProduct.name }}</h2>
+
+      @if (productTag) {
+        <p class="product-reference">Ref. {{ productTag }}</p>
+      }
+
+      @if (productDescription) {
+        <p class="product-description">{{ productDescription }}</p>
+      }
 
       <!-- COLOR -->
       <div class="option">
@@ -34,33 +88,29 @@
         </div>
       </div>
 
-      <!-- RING SIZE -->
-    <!-- RING SIZE -->
-<div class="option ring-size-option">
-
-  <div class="label-row">
-    <label>Ring Size</label>
-
-    <button
-      type="button"
-      class="info-icon"
-      aria-label="View ring size guide"
-      (click)="openSizeGuide()">
-      <i class="fa-solid fa-circle-info"></i>
-    </button>
-  </div>
-
-  <div class="size-select-wrapper">
-    <select [(ngModel)]="size">
-      <option value="">Select Ring Size</option>
-
-      <option *ngFor="let s of ringSizes" [value]="s">
-        {{ s }}
-      </option>
-    </select>
-  </div>
-
-</div>
+      @if (isRingProduct) {
+        <div class="option ring-size-option">
+          <div class="label-row">
+            <label>Ring Size</label>
+            <button
+              type="button"
+              class="info-icon"
+              aria-label="View ring size guide"
+              (click)="openSizeGuide()"
+            >
+              <i class="fa-solid fa-circle-info"></i>
+            </button>
+          </div>
+          <div class="size-select-wrapper">
+            <select [(ngModel)]="size">
+              <option value="">Select Ring Size</option>
+              <option *ngFor="let row of ringSizeChart" [value]="row.indianSize">
+                {{ row.indianSize }}
+              </option>
+            </select>
+          </div>
+        </div>
+      }
 
 <!-- DIAMOND TYPE -->
 <div class="option diamond-type-option">
@@ -169,7 +219,7 @@
 
 </section>
 
-<!-- RING SIZE GUIDE MODAL -->
+@if (isRingProduct) {
 <div
   class="size-guide-modal"
   *ngIf="showSizeGuide"
@@ -187,10 +237,40 @@
       ×
     </button>
 
-    <img
-      src="assets/images/ring-size-guide.png"
-      alt="Ring size guide">
+    <div class="size-guide-panel" role="document">
+      <h2 class="size-guide-title">{{ ringSizeGuide.title }}</h2>
+
+      <h3 class="size-guide-method">{{ ringSizeGuide.measureRingTitle }}</h3>
+
+      <h3 class="size-guide-subtitle">Instructions</h3>
+      <ol class="size-guide-steps">
+        <li *ngFor="let step of ringSizeGuide.instructions">{{ step }}</li>
+      </ol>
+
+      <h3 class="size-guide-subtitle">Ring Size Guide</h3>
+      <div class="size-guide-table-wrap">
+        <table class="size-guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Indian Size</th>
+              <th scope="col">Diameter (mm)</th>
+              <th scope="col">Circumference (mm)</th>
+              <th scope="col">US Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of ringSizeChart" [class.is-selected]="size === '' + row.indianSize">
+              <td>{{ row.indianSize }}</td>
+              <td>{{ row.diameterMm }}</td>
+              <td>{{ row.circumferenceMm }}</td>
+              <td>{{ row.usSize }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
   </div>
 
 </div>
+}
