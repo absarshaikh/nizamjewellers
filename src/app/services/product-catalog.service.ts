@@ -60,6 +60,11 @@ export class ProductCatalogService {
     );
   }
 
+  private isApiRichCatalogRow(product: CatalogProduct): boolean {
+    const image = product.image ?? '';
+    return Boolean(product.views) || /^https?:\/\//i.test(image);
+  }
+
   getCategoryLabel(categoryId: string): string {
     const labels: Record<string, string> = {
       all: 'All',
@@ -128,14 +133,20 @@ export class ProductCatalogService {
     const byId = new Map<string, CatalogProduct>();
 
     for (const p of remote?.products ?? []) {
-      if (p.categoryId !== 'bracelet' && p.categoryId !== 'bangle') {
-        byId.set(p.id, p);
+      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
+        if (this.isApiRichCatalogRow(p)) {
+          byId.set(p.id, p);
+        }
+        continue;
       }
+      byId.set(p.id, p);
     }
 
     for (const p of local?.products ?? []) {
       if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
-        byId.set(p.id, p);
+        if (!byId.has(p.id)) {
+          byId.set(p.id, p);
+        }
         continue;
       }
       if (!byId.has(p.id)) {

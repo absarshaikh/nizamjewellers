@@ -220,6 +220,62 @@ input {
   &:hover {
     transform: scale(1.03);
   }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+  }
+}
+
+/* QUOTE LOADER */
+.quote-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(3px);
+}
+
+.quote-loader__box {
+  max-width: 320px;
+  padding: 32px 28px;
+  text-align: center;
+  background: #112240;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+
+.quote-loader__spinner {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(212, 175, 55, 0.25);
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: quote-spin 0.9s linear infinite;
+}
+
+.quote-loader__title {
+  margin: 18px 0 6px;
+  color: #d4af37;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg, 1.125rem);
+}
+
+.quote-loader__text {
+  margin: 0;
+  color: #8892b0;
+  font-size: var(--text-sm);
+}
+
+@keyframes quote-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* RESPONSIVE */

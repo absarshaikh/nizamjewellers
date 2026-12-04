@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 import { whatsAppUrl } from '../../data/site-contact';
+import { WhatsappRequestService } from '../../services/whatsapp-request.service';
 
 export interface CustomDesignForm {
   fullName: string;
@@ -28,8 +30,12 @@ export interface CustomDesignForm {
   styleUrls: ['./custom-design.component.scss'],
 })
 export class CustomDesignComponent {
+  private readonly whatsappRequest = inject(WhatsappRequestService);
+
   submitted = false;
   formError = '';
+  sending = false;
+  private referenceFile: File | null = null;
 
   readonly minDescriptionLength = 20;
 
@@ -99,6 +105,7 @@ export class CustomDesignComponent {
   onReferenceSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
+    this.referenceFile = file ?? null;
     this.form.referenceFileName = file?.name ?? '';
   }
 
@@ -133,7 +140,7 @@ export class CustomDesignComponent {
       return;
     }
 
-    const lines = [
+    const fallbackLines = [
       '🟡 Custom design request — Nizam Jewellers',
       '',
       `Name: ${name}`,
@@ -156,7 +163,41 @@ export class CustomDesignComponent {
         : '',
     ].filter(Boolean);
 
-    window.open(whatsAppUrl(lines.join('\n')), '_blank');
-    this.submitted = true;
+    const formData = new FormData();
+    formData.append('type', 'custom_design');
+    formData.append('name', name);
+    formData.append('phone', phone);
+    if (this.form.email.trim()) {
+      formData.append('email', this.form.email.trim());
+    }
+    formData.append('pieceType', this.form.pieceType);
+    formData.append('metal', this.form.metal);
+    formData.append('purity', this.form.purity);
+    formData.append('diamondType', this.form.diamondType);
+    if (this.form.budget) formData.append('budget', this.form.budget);
+    if (this.form.occasion) formData.append('occasion', this.form.occasion);
+    formData.append('timeline', this.form.timeline);
+    if (this.form.sizeNotes.trim()) {
+      formData.append('sizeNotes', this.form.sizeNotes.trim());
+    }
+    formData.append('description', desc);
+    if (this.referenceFile?.type.startsWith('image/')) {
+      formData.append('image', this.referenceFile, this.referenceFile.name);
+    }
+
+    this.sending = true;
+    this.whatsappRequest
+      .submit(formData)
+      .pipe(finalize(() => (this.sending = false)))
+      .subscribe({
+        next: (res) => {
+          this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl);
+          this.submitted = true;
+        },
+        error: () => {
+          this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackLines.join('\n')));
+          this.submitted = true;
+        },
+      });
   }
 }

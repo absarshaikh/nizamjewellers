@@ -1,5 +1,18 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/nizam-jewellers/browser",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://nizam-jewellers-api.vercel.app/api/:path*"
+    },
+    {
+      "source": "/catalog/:path*",
+      "destination": "https://nizam-jewellers-api.vercel.app/catalog/:path*"
+    },
+    {
+      "source": "/((?!api/|catalog/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

@@ -7,6 +7,8 @@ import { RING_SIZE_CHART, RING_SIZE_GUIDE } from '../../data/ring-size.data';
 import { whatsAppUrl } from '../../data/site-contact';
 import { ProductGallerySlide } from '../../data/product-views';
 import { ProductCatalogService } from '../../services/product-catalog.service';
+import { WhatsappRequestService } from '../../services/whatsapp-request.service';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-product-detail',
@@ -17,6 +19,9 @@ import { ProductCatalogService } from '../../services/product-catalog.service';
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   private readonly catalog = inject(ProductCatalogService);
+  private readonly whatsappRequest = inject(WhatsappRequestService);
+
+  quoteSending = false;
 
   productId = '';
   catalogId = '';
@@ -155,31 +160,56 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   getQuote() {
+    if (this.quoteSending) return;
+
     const src = this.currentSlideUrl;
     const imageUrl = src.startsWith('http')
       ? src
       : `${window.location.origin}/${src.replace(/^\//, '')}`;
 
-    const sizeLine =
-      this.isRingProduct && this.size ? `Ring size: ${this.size}\n` : '';
+    const form = new FormData();
+    form.append('type', 'product_inquiry');
+    form.append('productId', this.catalogId);
+    form.append('productName', this.selectedProduct.name);
+    form.append('sku', this.productSku);
+    form.append('category', this.categoryLabel);
+    form.append('color', this.selectedColor);
+    form.append('purity', this.selectedPurity);
+    form.append('diamondType', this.selectedDiamondType);
+    if (this.isRingProduct && this.size) {
+      form.append('ringSize', this.size);
+    }
+    if (this.productDescription) {
+      form.append('description', this.productDescription);
+    }
+    form.append('imageUrl', imageUrl);
+    form.append('productUrl', window.location.href);
 
-    const detailLine = this.productDescription
-      ? `\nDetails: ${this.productDescription}\n`
-      : '';
+    const fallbackMessage = [
+      '🟡 Nizam Jewellers Inquiry',
+      '',
+      `Name: ${this.selectedProduct.name}`,
+      `SKU: ${this.productSku}`,
+      `Category: ${this.categoryLabel}`,
+      `Color: ${this.selectedColor}`,
+      `Purity: ${this.selectedPurity}`,
+      `Diamond: ${this.selectedDiamondType}`,
+      this.isRingProduct && this.size ? `Ring size: ${this.size}` : '',
+      this.productDescription ? `Details: ${this.productDescription}` : '',
+      `Image: ${imageUrl}`,
+      `Product link: ${window.location.href}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    const message = `
-🟡 Nizam Jewellers Inquiry
-
-Name: ${this.selectedProduct.name}
-SKU: ${this.productSku}
-Category: ${this.categoryLabel}
-Color: ${this.selectedColor}
-Purity: ${this.selectedPurity}
-${sizeLine}${detailLine}
-Image: ${imageUrl}
-  `;
-
-    window.open(whatsAppUrl(message), '_blank');
+    this.quoteSending = true;
+    this.whatsappRequest
+      .submit(form)
+      .pipe(finalize(() => (this.quoteSending = false)))
+      .subscribe({
+        next: (res) => this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl),
+        error: () => this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackMessage)),
+      });
   }
 
   loadProduct(id: string, catalogItem?: CatalogProduct) {

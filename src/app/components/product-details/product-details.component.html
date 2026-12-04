@@ -209,8 +209,8 @@
       </div>
 
       <!-- CTA -->
-      <button class="cta" (click)="getQuote()">
-        Get Custom Price on WhatsApp
+      <button class="cta" (click)="getQuote()" [disabled]="quoteSending">
+        {{ quoteSending ? 'Preparing your quote…' : 'Get Custom Price on WhatsApp' }}
       </button>
 
     </div>
@@ -218,6 +218,16 @@
   </div>
 
 </section>
+
+@if (quoteSending) {
+  <div class="quote-loader" role="status" aria-live="polite">
+    <div class="quote-loader__box">
+      <span class="quote-loader__spinner" aria-hidden="true"></span>
+      <p class="quote-loader__title">Preparing your quote</p>
+      <p class="quote-loader__text">Saving your request and uploading the product image…</p>
+    </div>
+  </div>
+}
 
 @if (isRingProduct) {
 <div

@@ -17,7 +17,7 @@
     <form class="custom-form" (ngSubmit)="submit()" novalidate>
       <p class="form-error" *ngIf="formError" role="alert">{{ formError }}</p>
       <p class="form-success" *ngIf="submitted && !formError" role="status">
-        WhatsApp should open in a new tab. If you chose a reference image, attach it in the chat.
+        WhatsApp should open in a new tab with your summary and image link when provided.
       </p>
 
       <fieldset class="form-section">
@@ -186,11 +186,11 @@
               {{ form.referenceFileName || 'Upload sketch or photo' }}
             </span>
           </label>
-          <p class="field-hint">File name is sent in the message; attach the image in WhatsApp after it opens.</p>
+          <p class="field-hint">Photos are uploaded and shared as a link in WhatsApp. PDFs: mention in the design brief and attach in chat after it opens.</p>
         </div>
       </fieldset>
 
-      <button type="submit" class="submit-btn">
+      <button type="submit" class="submit-btn" [disabled]="sending">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         Send request on WhatsApp
       </button>
