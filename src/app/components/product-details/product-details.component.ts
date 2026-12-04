@@ -8,6 +8,7 @@ import { whatsAppUrl } from '../../data/site-contact';
 import { ProductGallerySlide } from '../../data/product-views';
 import { ProductCatalogService } from '../../services/product-catalog.service';
 import { WhatsappRequestService } from '../../services/whatsapp-request.service';
+import { SeoService } from '../../services/seo.service';
 import { finalize } from 'rxjs';
 
 @Component({
@@ -20,6 +21,7 @@ import { finalize } from 'rxjs';
 export class ProductDetailComponent implements OnInit, OnDestroy {
   private readonly catalog = inject(ProductCatalogService);
   private readonly whatsappRequest = inject(WhatsappRequestService);
+  private readonly seo = inject(SeoService);
 
   quoteSending = false;
 
@@ -225,6 +227,17 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
         image: catalogItem.image,
       };
       this.refreshGallery();
+      const desc =
+        catalogItem.desc?.trim() ||
+        `${catalogItem.name} — ${this.categoryLabel} at Nizam Jewellers, Mumbai. Enquire on WhatsApp for pricing.`;
+      this.seo.apply({
+        title: `${catalogItem.name} | Nizam Jewellers`,
+        description: desc.slice(0, 160),
+        path: `product/${id}`,
+        ...(catalogItem.image.startsWith('http')
+          ? { imageUrl: catalogItem.image }
+          : { imagePath: catalogItem.image }),
+      });
       return;
     }
 
@@ -233,6 +246,12 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       image: `assets/images/product/${this.productId}.jpg`,
     };
     this.refreshGallery();
+    this.seo.apply({
+      title: 'Jewellery Piece | Nizam Jewellers',
+      description: 'View design details and enquire on WhatsApp for a personalised quote from Nizam Jewellers, Mumbai.',
+      path: `product/${id}`,
+      imagePath: this.selectedProduct.image,
+    });
   }
 
   ngOnDestroy(): void {
