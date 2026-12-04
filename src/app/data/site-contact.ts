@@ -9,12 +9,12 @@ export const SITE_CONTACT = {
   country: 'IN',
 
   /** Display format */
-  phoneDisplay: '+91 80973 55605',
+  phoneDisplay: '+91 86554 31567',
   /** Shown in footer as plain text (not a mailto link) */
   emailDisplay: '',
   /** E.164 without + for wa.me */
-  whatsappNumber: '918097355605',
-  telHref: 'tel:+918097355605',
+  whatsappNumber: '918655431567',
+  telHref: 'tel:+918655431567',
 
   /** Legal name on BIS Certificate of Registration (if different from brand). */
   bisRegisteredName: 'Nizam Jewellers & Co',

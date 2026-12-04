@@ -15,8 +15,7 @@
 
   <div class="custom-layout">
     <form class="custom-form" (ngSubmit)="submit()" novalidate>
-      <p class="form-error" *ngIf="formError" role="alert">{{ formError }}</p>
-      <p class="form-success" *ngIf="submitted && !formError" role="status">
+      <p class="form-success" *ngIf="submitted" role="status">
         WhatsApp should open in a new tab with your summary and image link when provided.
       </p>
 
@@ -37,12 +36,16 @@
           <label class="field">
             <span class="field-label">WhatsApp / mobile <em>*</em></span>
             <input
-              type="tel"
+              type="number"
               name="phone"
               [(ngModel)]="form.phone"
+              (input)="onPhoneInput($event)"
               autocomplete="tel"
               inputmode="numeric"
+              class="input-phone"
               placeholder="10-digit number"
+              min="0"
+              max="9999999999"
               required
             />
           </label>
@@ -142,15 +145,22 @@
 
       <fieldset class="form-section">
         <legend>Design brief</legend>
-        <label class="field">
-          <span class="field-label">Ring size / dimensions <span class="optional">(if known)</span></span>
-          <input
-            type="text"
-            name="sizeNotes"
-            [(ngModel)]="form.sizeNotes"
-            placeholder="e.g. Ring size 12, 16&quot; necklace"
-          />
-        </label>
+        @if (isRing) {
+          <label class="field">
+            <span class="field-label">Ring size <span class="optional">(if known)</span></span>
+            <input
+              type="number"
+              name="sizeNotes"
+              [(ngModel)]="form.sizeNotes"
+              (input)="onRingSizeInput($event)"
+              class="input-phone"
+              inputmode="numeric"
+              placeholder="1–30"
+              min="1"
+              [max]="ringSizeMax"
+            />
+          </label>
+        }
 
         <label class="field field--description">
           <div class="field-label-row">
@@ -209,4 +219,13 @@
       </div>
     </aside>
   </div>
+
+  @if (toastMessage(); as msg) {
+    <div class="form-toast" role="alert" aria-live="assertive">
+      <p>{{ msg }}</p>
+      <button type="button" class="form-toast__close" (click)="dismissToast()" aria-label="Dismiss">
+        ×
+      </button>
+    </div>
+  }
 </section>
