@@ -17,6 +17,7 @@ import {
   gallerySlidesForColor,
   normalizeProductViews,
 } from '../data/product-views';
+import { catalogAssetUrl } from '../utils/catalog-asset-url';
 
 @Injectable({ providedIn: 'root' })
 export class ProductCatalogService {
@@ -60,6 +61,11 @@ export class ProductCatalogService {
     );
   }
 
+  /** Site-root URL for a catalog image path. */
+  assetUrl(path?: string | null): string {
+    return catalogAssetUrl(path);
+  }
+
   private isApiRichCatalogRow(product: CatalogProduct): boolean {
     const image = product.image ?? '';
     return Boolean(product.views) || /^https?:\/\//i.test(image);
@@ -96,10 +102,10 @@ export class ProductCatalogService {
 
     const fromCatalog = product.metals?.[key as keyof typeof product.metals];
     if (fromCatalog) {
-      return fromCatalog;
+      return catalogAssetUrl(fromCatalog);
     }
 
-    return `assets/images/product/${fallbackBaseId}-${key}.png`;
+    return catalogAssetUrl(`assets/images/product/${fallbackBaseId}-${key}.png`);
   }
 
   getGallerySlides(
@@ -107,7 +113,7 @@ export class ProductCatalogService {
     color: string,
     fallbackBaseId: string,
   ): ProductGallerySlide[] {
-    return gallerySlidesForColor(product, color, (metal) => {
+    const slides = gallerySlidesForColor(product, color, (metal) => {
       const legacyColor =
         metal === 'gold'
           ? 'Yellow Gold'
@@ -116,10 +122,25 @@ export class ProductCatalogService {
             : 'White Gold';
       return this.metalImage(product, legacyColor, fallbackBaseId);
     });
+    return slides.map((slide) => ({
+      ...slide,
+      url: catalogAssetUrl(slide.url),
+    }));
+  }
+
+  private static readonly catalogAssetCategories = new Set([
+    'bracelet',
+    'bangle',
+    'earring',
+    'pendent',
+  ]);
+
+  private isCatalogAssetCategory(categoryId: string): boolean {
+    return ProductCatalogService.catalogAssetCategories.has(categoryId);
   }
 
   /**
-   * Remote API may omit or stale bracelet/bangle rows — bundled JSON is canonical
+   * Remote API may omit or stale asset-backed rows — bundled JSON is canonical
    * for those categories (images, views, copy).
    */
   private unifyCatalogSources(
@@ -132,21 +153,21 @@ export class ProductCatalogService {
 
     const byId = new Map<string, CatalogProduct>();
 
+    for (const p of local?.products ?? []) {
+      if (this.isCatalogAssetCategory(p.categoryId)) {
+        byId.set(p.id, p);
+      }
+    }
+
     for (const p of remote?.products ?? []) {
-      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
-        if (this.isApiRichCatalogRow(p)) {
-          byId.set(p.id, p);
-        }
+      if (this.isCatalogAssetCategory(p.categoryId)) {
         continue;
       }
       byId.set(p.id, p);
     }
 
     for (const p of local?.products ?? []) {
-      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
-        if (!byId.has(p.id)) {
-          byId.set(p.id, p);
-        }
+      if (this.isCatalogAssetCategory(p.categoryId)) {
         continue;
       }
       if (!byId.has(p.id)) {
@@ -181,7 +202,7 @@ export class ProductCatalogService {
   ): ProductCatalogFile {
     const byId = new Map<string, CatalogProduct>();
     for (const p of PRODUCT_CATALOG) {
-      if (p.categoryId === 'bracelet' || p.categoryId === 'bangle') {
+      if (this.isCatalogAssetCategory(p.categoryId)) {
         continue;
       }
       byId.set(p.id, { ...p });
@@ -189,8 +210,7 @@ export class ProductCatalogService {
     for (const raw of file?.products ?? []) {
       const p = this.normalizeCatalogProduct(raw);
       const base = byId.get(p.id);
-      const fromCatalogAsset =
-        p.categoryId === 'bracelet' || p.categoryId === 'bangle';
+      const fromCatalogAsset = this.isCatalogAssetCategory(p.categoryId);
 
       byId.set(
         p.id,
@@ -208,7 +228,7 @@ export class ProductCatalogService {
                 ? { ...p.metals, ...base.metals }
                 : { ...base.metals, ...p.metals },
               views: fromCatalogAsset
-                ? p.views ?? this.mergeViews(base.views, p.views)
+                ? p.views ?? base.views ?? this.mergeViews(base.views, p.views)
                 : this.mergeViews(base.views, p.views),
               gallery: p.gallery ?? base.gallery,
             }

@@ -14,19 +14,33 @@ src/assets/catalog/images/rings/
   ...
 ```
 
-2. For Nizam bracelet/bangle packs in Downloads, refresh images:
+2. For Nizam SKU packs in Downloads (bracelets, bangles, earrings, pendants), refresh images:
 
 ```bash
-npm run catalog:import-bracelet-bangle
+npm run catalog:import
+npm run catalog:sync-docx
 ```
 
-3. Generate JSON:
+3. Optimize images (resize + compress; keeps same filenames):
+
+```bash
+npm run catalog:optimize
+```
+
+Optional WebP conversion (smaller files; then regenerate JSON):
+
+```bash
+node scripts/optimize-catalog-images.mjs --webp
+npm run catalog:generate
+```
+
+4. Generate JSON:
 
 ```bash
 npm run catalog:generate
 ```
 
-4. Refresh the app. Listing and detail pages read `products.json`.
+5. Refresh the app. Listing and detail pages read `products.json`.
 
 ## Naming rules
 

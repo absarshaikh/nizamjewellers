@@ -1,27 +1,44 @@
-# NizamJewellers
+# Nizam Jewellers
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.8.
+Angular 17 storefront for **Nizam Jewellers** (Mumbai) — static product catalogue, WhatsApp quotes, custom design requests.
 
-## Development server
+## Documentation
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **[Website requirements](docs/WEBSITE-REQUIREMENTS.md)** — **Phase 1 (frozen)** + **Phase 2** roadmap (admin, APIs, database)
+- **Layman handoff (flow diagrams, no commands):** [Phase 1 PDF](docs/Nizam-Jewellers-Phase-1.pdf) · [Phase 2 PDF](docs/Nizam-Jewellers-Phase-2.pdf) · [combined guide PDF](docs/Nizam-Jewellers-Website-Guide.pdf) · [Word](docs/Nizam-Jewellers-Website-Guide.docx)
+- **[Catalog assets](src/assets/catalog/README.md)** — image naming, import scripts
 
-## Code scaffolding
+## Quick start
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+npm start                 # http://localhost:4200
+
+# Optional — WhatsApp quote API + inquiry log (port 4001)
+npm run server:setup
+npm run server:dev
+```
+
+## Catalogue maintenance
+
+```bash
+npm run catalog:import
+npm run catalog:sync-docx
+npm run catalog:generate
+npm run catalog:optimize
+npm run catalog:sanity
+```
+
+## WhatsApp
+
+- Shop number (frozen): **+91 86554 31567** → `https://wa.me/918655431567`
+- Config: `src/app/data/site-contact.ts`
+- Quote API: `POST /api/whatsapp/request` — see `docs/WEBSITE-REQUIREMENTS.md`
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm run build
+```
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Output: `dist/nizam-jewellers/browser`

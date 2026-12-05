@@ -9,8 +9,11 @@ export const CATALOG_API_CONFIG = {
   catalog: '/api/catalog',
 
   /** Bundled fallback when the API is down or unset. */
-  staticCatalog: 'assets/catalog/products.json',
+  staticCatalog: 'assets/catalog/products.json?v=20251206',
 
-  /** Try API first, then static JSON, then in-app static seed data. */
-  preferApi: true,
+  /**
+   * Frozen static site: catalogue ships from bundled `products.json`.
+   * Set `true` only when the API is actively maintained and must override rings/necklaces from DB.
+   */
+  preferApi: false,
 } as const;

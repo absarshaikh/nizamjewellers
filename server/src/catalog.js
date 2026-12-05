@@ -25,8 +25,15 @@ export function toCatalogProduct(row) {
   };
 }
 
+const CATALOG_ASSET_CATEGORIES = new Set([
+  'bracelet',
+  'bangle',
+  'earring',
+  'pendent',
+]);
+
 /**
- * Bracelet/bangle rows come from `products.json` (images, views).
+ * Bracelet/bangle/earring/pendent rows come from `products.json` (images, views).
  * Other categories stay on DB rows until admin/API owns them fully.
  */
 export function mergeCatalogResponse(dbCategories, dbProducts, file) {
@@ -36,13 +43,13 @@ export function mergeCatalogResponse(dbCategories, dbProducts, file) {
   const byId = new Map();
   for (const row of dbProducts) {
     const product = toCatalogProduct(row);
-    if (product.categoryId !== 'bracelet' && product.categoryId !== 'bangle') {
+    if (!CATALOG_ASSET_CATEGORIES.has(product.categoryId)) {
       byId.set(product.id, product);
     }
   }
 
   for (const product of file?.products ?? []) {
-    if (product.categoryId === 'bracelet' || product.categoryId === 'bangle') {
+    if (CATALOG_ASSET_CATEGORIES.has(product.categoryId)) {
       byId.set(product.id, product);
     }
   }

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, AfterViewInit, OnInit, ViewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ProductCardComponent } from '../product-card/product-card.component';
+import { CollectionCategoryCardComponent } from '../collection-category-card/collection-category-card.component';
 import { CatalogProduct, ProductCategory } from '../../data/product-catalog.model';
 import { PRODUCT_CATEGORIES } from '../../data/products.data';
 import { ProductCatalogService } from '../../services/product-catalog.service';
@@ -12,7 +12,7 @@ declare var bootstrap: any;
   standalone: true,
  templateUrl: './hero.component.html',
  styleUrls: ['./hero.component.scss'],
- imports: [CommonModule, RouterLink, ProductCardComponent]
+ imports: [CommonModule, RouterLink, CollectionCategoryCardComponent]
 })
 
 export class HeroComponent implements OnInit, AfterViewInit {
@@ -37,13 +37,20 @@ export class HeroComponent implements OnInit, AfterViewInit {
     setInterval(() => this.next(), 3000);
   }
 
-  /** Bracelet & bangle cards use a real catalogue photo, not a placeholder path. */
+  /** Asset-backed categories use a real catalogue photo on the home strip. */
+  private static readonly catalogPhotoCategories = new Set([
+    'bracelet',
+    'bangle',
+    'earring',
+    'pendent',
+  ]);
+
   private categoryCardsWithCatalogImages(
     categories: ProductCategory[],
     catalogProducts: CatalogProduct[],
   ): ProductCategory[] {
     return categories.map((cat) => {
-      if (cat.id !== 'bracelet' && cat.id !== 'bangle') {
+      if (!HeroComponent.catalogPhotoCategories.has(cat.id)) {
         return cat;
       }
       const pool = catalogProducts.filter(

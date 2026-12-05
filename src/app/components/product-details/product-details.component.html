@@ -24,11 +24,25 @@
           </button>
         }
 
-        <div class="carousel-stage">
+        <div class="carousel-stage" [class.is-loading]="imageLoading">
+          @if (imageLoading && displayedImageUrl) {
+            <img
+              class="carousel-img carousel-img--previous"
+              [src]="displayedImageUrl"
+              alt=""
+              aria-hidden="true"
+            />
+          }
           <img
-            [src]="currentSlideUrl"
+            class="carousel-img"
+            [src]="displayedImageUrl || currentSlideUrl"
             [alt]="selectedProduct.name + ' — ' + currentSlideLabel"
+            decoding="async"
+            fetchpriority="high"
           />
+          @if (imageLoading) {
+            <span class="carousel-loading" aria-live="polite">Loading…</span>
+          }
         </div>
 
         @if (hasMultipleSlides) {

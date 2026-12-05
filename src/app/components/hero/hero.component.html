@@ -88,12 +88,11 @@
     </a>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+  <div class="collection-grid collection-grid--strip max-w-[90rem] mx-auto">
 
-    <app-product-card
-      *ngFor="let product of products"
-      [product]="product">
-    </app-product-card>
+    @for (cat of products; track cat.id) {
+      <app-collection-category-card [category]="cat" />
+    }
 
   </div>
 

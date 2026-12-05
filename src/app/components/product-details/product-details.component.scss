@@ -71,18 +71,56 @@
 }
 
 .carousel-stage {
+  position: relative;
   flex: 1;
   min-width: 0;
-  background: rgba(255, 255, 255, 0.04);
+  min-height: clamp(14rem, 42vw, 22rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   overflow: hidden;
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
+  &.is-loading {
+    background: rgba(255, 255, 255, 0.04);
   }
+}
+
+.carousel-img {
+  display: block;
+  max-width: 100%;
+  max-height: clamp(14rem, 42vw, 22rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+
+  &--previous {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    opacity: 0.45;
+    filter: blur(1px);
+  }
+
+  &--hidden {
+    opacity: 0;
+  }
+}
+
+.carousel-loading {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  color: rgba(230, 241, 255, 0.85);
+  background: rgba(7, 26, 47, 0.75);
+  pointer-events: none;
 }
 
 .carousel-nav {

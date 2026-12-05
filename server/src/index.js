@@ -13,6 +13,7 @@ import {
 import { prisma } from './prisma.js';
 import { seedIfEmpty } from './seed.js';
 import { firstFile, productImageFields, publicUploadPath, uploadsDir } from './upload.js';
+import { registerWhatsappRoutes } from './whatsapp-request.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
@@ -32,6 +33,8 @@ app.use('/uploads', express.static(uploadsDir));
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
+
+registerWhatsappRoutes(app);
 
 app.get('/api/catalog', async (_req, res) => {
   const catalogPath = path.join(

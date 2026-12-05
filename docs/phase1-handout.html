@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Nizam Jewellers — Phase 1 (Customer Website)</title>
+  <link rel="stylesheet" href="handout-styles.css" />
+</head>
+<body>
+
+  <h1>Nizam Jewellers</h1>
+  <p class="subtitle">Phase 1 — Customer website (delivered &amp; frozen)</p>
+  <p><span class="phase-banner">PHASE 1</span></p>
+  <p class="lead">The <strong>public showroom website</strong> is live. Customers <strong>browse collections</strong>, view photos and workshop descriptions, and <strong>request prices on WhatsApp</strong>. There is <strong>no online payment</strong> and <strong>no login</strong> for shoppers.</p>
+
+  <div class="phase-box">
+    <h3 style="margin-top:0">Delivered in Phase 1</h3>
+    <ul>
+      <li>Home, products, product detail (top / side / front photos), custom design, try diamond, FAQ, about, contact</li>
+      <li>Workshop catalogue: bracelet, bangle, earring, pendant with reference codes (e.g. <strong>NNP129</strong>)</li>
+      <li>WhatsApp price button with product photo link; custom design with optional reference photo</li>
+      <li>Enquiries saved on the server; shop WhatsApp <strong>+91 86554 31567</strong></li>
+      <li>Sample ring and necklace placeholders until Phase 2</li>
+    </ul>
+  </div>
+
+  <h2>What the website is for</h2>
+  <ul>
+    <li>Show jewellery with real photos and specifications from your workshop documents.</li>
+    <li>Let customers pick metal colour, purity, and diamond type — choices go into the WhatsApp message.</li>
+    <li>Accept custom design briefs with an optional reference photo.</li>
+    <li>Share hallmark information, FAQs, and contact details.</li>
+  </ul>
+
+  <h2>Pages customers use</h2>
+  <table class="simple">
+    <tr><th>Page</th><th>What they see</th></tr>
+    <tr><td>Home</td><td>Video, collection categories, brand introduction</td></tr>
+    <tr><td>Products</td><td>Filter by category; open any design</td></tr>
+    <tr><td>Product detail</td><td>Photos, description, specs, <strong>Get price on WhatsApp</strong></td></tr>
+    <tr><td>Custom design</td><td>Describe a new piece; optional photo attachment</td></tr>
+    <tr><td>Try diamond</td><td>Size chart (education only)</td></tr>
+    <tr><td>FAQ / About / Contact</td><td>Trust, story, phone, WhatsApp, map</td></tr>
+  </table>
+
+  <h2>Flow — Browse to WhatsApp</h2>
+  <div class="flow">
+    <div class="flow-step">Open site</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Browse</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Open design</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Choose options</div><span class="flow-arrow">→</span>
+    <div class="flow-step">WhatsApp</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Shop quotes</div>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#c6a15b"/>
+      </marker>
+    </defs>
+    <rect x="10" y="70" width="100" height="50" rx="6" fill="#faf8f5" stroke="#c6a15b" stroke-width="2"/>
+    <text x="60" y="100" text-anchor="middle" font-size="11" font-family="Segoe UI,sans-serif">Customer</text>
+    <line x1="110" y1="95" x2="150" y2="95" stroke="#c6a15b" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="150" y="70" width="110" height="50" rx="6" fill="#fff" stroke="#c6a15b" stroke-width="2"/>
+    <text x="205" y="100" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Catalogue on site</text>
+    <line x1="260" y1="95" x2="300" y2="95" stroke="#c6a15b" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="300" y="70" width="110" height="50" rx="6" fill="#fff" stroke="#c6a15b" stroke-width="2"/>
+    <text x="355" y="100" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Product page</text>
+    <line x1="410" y1="95" x2="450" y2="95" stroke="#c6a15b" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="450" y="55" width="120" height="80" rx="6" fill="#e8f5e9" stroke="#128c7e" stroke-width="2"/>
+    <text x="510" y="92" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Message + photo link</text>
+    <text x="510" y="108" text-anchor="middle" font-size="9" font-family="Segoe UI,sans-serif">saved for shop</text>
+    <line x1="570" y1="95" x2="610" y2="95" stroke="#c6a15b" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="610" y="70" width="100" height="50" rx="6" fill="#dcf8c6" stroke="#128c7e" stroke-width="2"/>
+    <text x="660" y="100" text-anchor="middle" font-size="11" font-weight="bold" font-family="Segoe UI,sans-serif">WhatsApp</text>
+  </svg>
+
+  <h2>Flow — Product price button</h2>
+  <div class="flow flow-vertical">
+    <div class="flow-step" style="max-width:340px">Customer selects metal, purity, diamond type</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:340px">Site builds summary with name, ref. no., options, photo link</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:340px">Copy saved on shop server</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:340px;background:#dcf8c6;border-color:#128c7e">WhatsApp opens — customer sends to +91 86554 31567</div>
+  </div>
+
+  <h2>Flow — Custom design</h2>
+  <div class="flow">
+    <div class="flow-step">Fill form</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Optional photo</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Stored on server</div><span class="flow-arrow">→</span>
+    <div class="flow-step">WhatsApp opens</div>
+  </div>
+
+  <h2>WhatsApp (official)</h2>
+  <div class="box">
+    <p><strong>Phone:</strong> +91 86554 31567</p>
+    <p><strong>Link:</strong> <span class="wa-link">https://wa.me/918655431567</span></p>
+  </div>
+
+  <h2>How new products are added in Phase 1</h2>
+  <div class="flow">
+    <div class="flow-step">Workshop photos &amp; text</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Developer updates site</div><span class="flow-arrow">→</span>
+    <div class="flow-step">New version published</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Customers see items</div>
+  </div>
+  <p>Yellow gold shown first; views: <strong>top</strong>, then <strong>side</strong>, then <strong>front</strong> when available.</p>
+
+  <h2>What Phase 1 does not include</h2>
+  <ul>
+    <li>Online payment or shopping cart</li>
+    <li>Customer accounts</li>
+    <li>Staff admin panel (planned in Phase 2)</li>
+    <li>Prices on screen — quotes only via WhatsApp</li>
+  </ul>
+
+  <h2>Phase 1 sign-off checklist</h2>
+  <ul class="checklist">
+    <li>All menu pages work on mobile and desktop</li>
+    <li>Product photos load (pendant, earring, bracelet, bangle)</li>
+    <li>WhatsApp opens with correct product name and reference</li>
+    <li>Custom design flow and optional photo work</li>
+    <li>Footer and contact show +91 86554 31567</li>
+  </ul>
+
+  <p class="footer-note">Nizam Jewellers · Phase 1 handout · December 2026<br>
+  Phase 2 (admin &amp; database): see <em>Nizam-Jewellers-Phase-2.pdf</em></p>
+
+</body>
+</html>

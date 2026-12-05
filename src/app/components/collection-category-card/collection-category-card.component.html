@@ -1,0 +1,23 @@
+<a
+  class="collection-category"
+  [routerLink]="['/products']"
+  [queryParams]="{ category: category.id }"
+>
+  <figure class="collection-category__figure">
+    <img
+      class="collection-category__img"
+      [src]="category.image"
+      [alt]="category.name"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="collection-category__copy">
+    <h3 class="collection-category__title">{{ category.name }}</h3>
+    @if (category.desc) {
+      <p class="collection-category__desc">{{ category.desc }}</p>
+    }
+    <span class="collection-category__cta">Browse designs</span>
+  </div>
+</a>

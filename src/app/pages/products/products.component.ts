@@ -13,7 +13,7 @@ import { ProductCatalogService } from '../../services/product-catalog.service';
   styleUrls: ['./products.component.scss'],
 })
 export class ProductsComponent implements OnInit {
-  private readonly catalog = inject(ProductCatalogService);
+  readonly catalog = inject(ProductCatalogService);
 
   readonly filters = CATEGORY_FILTERS;
   activeCategory = 'all';

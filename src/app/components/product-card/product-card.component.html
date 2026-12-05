@@ -5,8 +5,13 @@
     <!-- FRONT -->
     <div class="card-face card-front">
 
-  <img [src]="product.image"
-       class="w-full h-full object-cover" />
+  <img
+    [src]="product.image"
+    [alt]="product.name"
+    class="w-full h-full object-cover object-center"
+    loading="lazy"
+    decoding="async"
+  />
 
   <!-- Overlay -->
   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>

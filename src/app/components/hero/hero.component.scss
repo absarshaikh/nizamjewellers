@@ -203,3 +203,44 @@
     height: clamp(24rem, 52vh, 38rem);
   }
 }
+
+.collection-grid--strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: clamp(0.75rem, 1.75vw, 1.35rem);
+  padding: 0.35rem clamp(0.25rem, 2vw, 0.5rem) 1.5rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 161, 91, 0.45) transparent;
+
+  &::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(198, 161, 91, 0.45);
+  }
+
+  @media (min-width: 1200px) {
+    overflow-x: visible;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  app-collection-category-card {
+    flex: 0 0 clamp(11rem, 16vw, 14.5rem);
+    scroll-snap-align: center;
+
+    @media (min-width: 1200px) {
+      flex: 1 1 0;
+      max-width: 15.5rem;
+      min-width: 11.5rem;
+    }
+  }
+}

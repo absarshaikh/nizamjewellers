@@ -9,6 +9,10 @@
   <url><loc>https://nizamjewellers.vercel.app/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/ring-classic</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/ring-halo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/necklace-minimal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/necklace-statement</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nae77</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nap78</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnb35</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnb54</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnb56</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -21,8 +25,34 @@
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk39</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk41</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk55</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nizamjewellers.vercel.app/product/pendent-heart</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nizamjewellers.vercel.app/product/pendent-oval</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nizamjewellers.vercel.app/product/necklace-minimal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nizamjewellers.vercel.app/product/necklace-statement</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne54</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne74</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne84</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne85</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne89</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne92</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne96</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne107</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne108</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne109</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne110</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne111</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne112</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nne115</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp19</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp115</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp118</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp122</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp125</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp129</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp131</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp132</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp133</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp134</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp135</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp139</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp152</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp173</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp174</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnp175</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

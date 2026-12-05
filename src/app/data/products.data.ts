@@ -30,8 +30,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'pendent',
     name: 'Pendants',
-    desc: '',
-    image: 'assets/images/product/locket.jpg',
+    desc: 'Diamond pendants in 14K gold — from heirloom halos to two-tone contemporary silhouettes.',
+    image: 'assets/catalog/images/pendants/nap78.png',
   },
   {
     id: 'bangle',
@@ -48,8 +48,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'earring',
     name: 'Earring',
-    desc: '',
-    image: 'assets/images/product/earring.jpg',
+    desc: 'Diamond earrings — hoops, drops, and studs crafted in 14K gold from the Nizam workshop collection.',
+    image: 'assets/catalog/images/earrings/nne74-side-gold.png',
   },
 ];
 
@@ -70,20 +70,6 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     image: 'assets/images/product/ring.jpg',
   },
   {
-    id: 'pendent-heart',
-    categoryId: 'pendent',
-    name: 'Heart Pendant',
-    desc: 'Personalised keepsake with a polished frame.',
-    image: 'assets/images/product/locket.jpg',
-  },
-  {
-    id: 'pendent-oval',
-    categoryId: 'pendent',
-    name: 'Oval Heritage Pendant',
-    desc: 'Vintage-inspired silhouette with secure clasp.',
-    image: 'assets/images/product/locket.jpg',
-  },
-  {
     id: 'necklace-minimal',
     categoryId: 'necklace',
     name: 'Minimal Link Necklace',
@@ -96,21 +82,6 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     name: 'Statement Gold Necklace',
     desc: 'Heavier links with a confident, premium look.',
     image: 'assets/images/product/chain.jpg',
-  },
-  {
-    id: 'earring-stud',
-    categoryId: 'earring',
-    name: 'Classic Diamond Studs',
-    desc: 'Secure posts with brilliant-centre stones for everyday elegance.',
-    image: 'assets/images/product/earring.jpg',
-    tag: 'New',
-  },
-  {
-    id: 'earring-drop',
-    categoryId: 'earring',
-    name: 'Gold Drop Earrings',
-    desc: 'Graceful drop design with a polished, lightweight finish.',
-    image: 'assets/images/product/earring.jpg',
   },
 ];
 

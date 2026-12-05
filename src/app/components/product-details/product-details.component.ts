@@ -77,6 +77,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   gallerySlides: ProductGallerySlide[] = [];
   activeSlideIndex = 0;
+  /** Shown only after preload succeeds (avoids blank flashes on large PNGs). */
+  displayedImageUrl = '';
+  imageLoading = false;
 
   get currentSlideUrl(): string {
     return (
@@ -106,15 +109,72 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       this.gallerySlides = [
         {
           url: this.selectedProduct.image,
-          label: 'Front view',
-          view: 'pres',
+          label: 'Top view',
+          view: 'top',
         },
       ];
     }
     this.activeSlideIndex = 0;
-    if (this.gallerySlides[0]) {
-      this.selectedProduct.image = this.gallerySlides[0].url;
+    this.preloadGallerySlides(this.gallerySlides);
+    void this.showSlideImage(this.currentSlideUrl);
+  }
+
+  private preloadGallerySlides(slides: ProductGallerySlide[]): void {
+    for (const slide of slides) {
+      if (slide.url) {
+        this.preloadUrl(slide.url);
+      }
     }
+  }
+
+  private preloadUrl(url: string): void {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+  }
+
+  private slideFallbackUrl(): string {
+    return (
+      this.catalogItem?.image ??
+      this.catalogItem?.metals?.gold ??
+      'assets/images/product/ring.jpg'
+    );
+  }
+
+  private async showSlideImage(url: string): Promise<void> {
+    if (!url) {
+      return;
+    }
+    if (url === this.displayedImageUrl) {
+      this.imageLoading = false;
+      return;
+    }
+
+    this.imageLoading = true;
+    const loaded = await this.waitForImage(url);
+    const finalUrl = loaded ? url : this.slideFallbackUrl();
+    this.displayedImageUrl = finalUrl;
+    this.selectedProduct.image = finalUrl;
+    this.imageLoading = false;
+  }
+
+  private waitForImage(url: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      const finish = (ok: boolean) => {
+        clearTimeout(timer);
+        resolve(ok);
+      };
+      const timer = setTimeout(() => finish(false), 20000);
+      img.onload = () => finish(true);
+      img.onerror = () => finish(false);
+      img.src = url;
+    });
+  }
+
+  private syncSlideImage(): void {
+    void this.showSlideImage(this.currentSlideUrl);
   }
 
   prevSlide(): void {
@@ -122,20 +182,20 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.activeSlideIndex =
       (this.activeSlideIndex - 1 + this.gallerySlides.length) %
       this.gallerySlides.length;
-    this.selectedProduct.image = this.currentSlideUrl;
+    this.syncSlideImage();
   }
 
   nextSlide(): void {
     if (this.gallerySlides.length <= 1) return;
     this.activeSlideIndex =
       (this.activeSlideIndex + 1) % this.gallerySlides.length;
-    this.selectedProduct.image = this.currentSlideUrl;
+    this.syncSlideImage();
   }
 
   goToSlide(index: number): void {
     if (index < 0 || index >= this.gallerySlides.length) return;
     this.activeSlideIndex = index;
-    this.selectedProduct.image = this.currentSlideUrl;
+    this.syncSlideImage();
   }
 
   selectColor(c: string) {
@@ -164,7 +224,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   getQuote() {
     if (this.quoteSending) return;
 
-    const src = this.currentSlideUrl;
+    const src = this.displayedImageUrl || this.currentSlideUrl;
     const imageUrl = src.startsWith('http')
       ? src
       : `${window.location.origin}/${src.replace(/^\//, '')}`;

@@ -135,6 +135,8 @@ function buildCatalog() {
         if (!p.image || metalKey === 'gold') {
           p.image = url;
         }
+      } else if (!p.metals[metalKey]) {
+        p.metals[metalKey] = url;
       }
       continue;
     }
@@ -165,10 +167,31 @@ function buildCatalog() {
 
   const list = [...products.values()].sort((a, b) => a.id.localeCompare(b.id));
 
+  const DISPLAY_VIEW_ORDER = ['top', 'side', 'pres'];
+  const METAL_ORDER = ['gold', 'wtgold', 'rsgold'];
+
+  const pickDisplayForMetal = (views, metals, metal) => {
+    const layer = views?.[metal];
+    if (layer) {
+      for (const viewKey of DISPLAY_VIEW_ORDER) {
+        if (layer[viewKey]) return layer[viewKey];
+      }
+    }
+    return metals?.[metal] ?? '';
+  };
+
   for (const p of list) {
-    if (!p.image && p.metals.gold) p.image = p.metals.gold;
-    if (!p.image && p.metals.wtgold) p.image = p.metals.wtgold;
-    if (!p.image && p.metals.rsgold) p.image = p.metals.rsgold;
+    const metals = { ...p.metals };
+    for (const metal of METAL_ORDER) {
+      const url = pickDisplayForMetal(p.views, p.metals, metal);
+      if (url) metals[metal] = url;
+    }
+    p.metals = metals;
+    p.image =
+      pickDisplayForMetal(p.views, p.metals, 'gold') ||
+      pickDisplayForMetal(p.views, p.metals, 'wtgold') ||
+      pickDisplayForMetal(p.views, p.metals, 'rsgold') ||
+      p.image;
     if (Object.keys(p.metals).length === 0) delete p.metals;
     if (p.views && Object.keys(p.views).length === 0) delete p.views;
     else if (p.views) {
@@ -213,8 +236,8 @@ function defaultCategories() {
     {
       id: 'pendent',
       name: 'Pendants',
-      desc: '',
-      image: 'assets/images/product/locket.jpg',
+      desc: 'Diamond pendants in 14K gold — from heirloom halos to two-tone contemporary silhouettes.',
+      image: 'assets/catalog/images/pendants/nap78.png',
     },
     {
       id: 'bangle',
@@ -231,8 +254,8 @@ function defaultCategories() {
     {
       id: 'earring',
       name: 'Earring',
-      desc: '',
-      image: 'assets/images/product/earring.jpg',
+      desc: 'Diamond earrings — hoops, drops, and studs crafted in 14K gold from the Nizam workshop collection.',
+      image: 'assets/catalog/images/earrings/nne74-side-gold.png',
     },
   ];
 }

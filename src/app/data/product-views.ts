@@ -6,13 +6,16 @@ import {
   ProductViewsByMetal,
 } from './product-catalog.model';
 
-export const PRODUCT_VIEW_ORDER: ProductView[] = ['pres', 'side', 'top'];
+/** Carousel order: first slide is the listing-style hero (top), then side, then front. */
+export const PRODUCT_VIEW_ORDER: ProductView[] = ['top', 'side', 'pres'];
 
 export const PRODUCT_VIEW_LABELS: Record<ProductView, string> = {
   pres: 'Front view',
   side: 'Side view',
   top: 'Top view',
 };
+
+const DISPLAY_VIEW_FALLBACK: ProductView[] = ['top', 'side', 'pres'];
 
 export function colorToMetalKey(color: string): ProductMetalKey {
   if (color === 'Rose Gold') return 'rsgold';
@@ -46,19 +49,18 @@ export interface ProductGallerySlide {
   view: ProductView;
 }
 
-export function gallerySlidesForColor(
+function slidesForMetal(
   product: CatalogProduct,
-  color: string,
+  metal: ProductMetalKey,
   fallbackMetalUrl: (metal: ProductMetalKey) => string | undefined,
 ): ProductGallerySlide[] {
-  const metal = colorToMetalKey(color);
   const views = normalizeProductViews(product)?.[metal];
   const slides: ProductGallerySlide[] = [];
 
   for (const view of PRODUCT_VIEW_ORDER) {
     const url =
       views?.[view] ??
-      (view === 'pres'
+      (view === DISPLAY_VIEW_FALLBACK[0]
         ? product.metals?.[metal] ?? fallbackMetalUrl(metal)
         : undefined);
     if (url) {
@@ -78,13 +80,29 @@ export function gallerySlidesForColor(
     if (url) {
       slides.push({
         url,
-        label: PRODUCT_VIEW_LABELS.pres,
-        view: 'pres',
+        label: PRODUCT_VIEW_LABELS.top,
+        view: 'top',
       });
     }
   }
 
   return slides;
+}
+
+export function gallerySlidesForColor(
+  product: CatalogProduct,
+  color: string,
+  fallbackMetalUrl: (metal: ProductMetalKey) => string | undefined,
+): ProductGallerySlide[] {
+  const metal = colorToMetalKey(color);
+  const primary = slidesForMetal(product, metal, fallbackMetalUrl);
+  if (primary.length > 0) {
+    return primary;
+  }
+  if (metal !== 'gold') {
+    return slidesForMetal(product, 'gold', fallbackMetalUrl);
+  }
+  return primary;
 }
 
 /** Shape for future POST/PUT payloads. */

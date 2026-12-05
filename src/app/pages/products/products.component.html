@@ -35,7 +35,7 @@
     <article class="catalog-card" *ngFor="let item of filteredProducts">
       <a [routerLink]="['/product', item.id]" class="catalog-card-link">
         <div class="catalog-image">
-          <img [src]="item.image" [alt]="item.name" loading="lazy" />
+          <img [src]="catalog.assetUrl(item.image)" [alt]="item.name" loading="lazy" decoding="async" />
           <span class="catalog-tag" *ngIf="item.tag">{{ item.tag }}</span>
         </div>
 

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Nizam Jewellers — Phase 2 (Admin &amp; Database)</title>
+  <link rel="stylesheet" href="handout-styles.css" />
+</head>
+<body>
+
+  <h1>Nizam Jewellers</h1>
+  <p class="subtitle">Phase 2 — Admin panel, APIs &amp; database (planned)</p>
+  <p><span class="phase-banner future">PHASE 2 — PLANNED</span></p>
+  <p class="lead">Phase 2 is for <strong>your team behind the scenes</strong>. Customers keep the same website as Phase 1; you gain a <strong>secure admin area</strong> to manage products, photos, and enquiries in a <strong>database</strong> instead of relying on a developer for every catalogue change.</p>
+
+  <div class="phase-box future">
+    <h3 style="margin-top:0">Why Phase 2</h3>
+    <ul>
+      <li>Add or update a design without editing files in the project</li>
+      <li>Upload listing photos and gold / white / rose gold views from the office</li>
+      <li>Manage rings and necklaces the same way as other categories</li>
+      <li>View WhatsApp and custom-design enquiries in one place</li>
+    </ul>
+  </div>
+
+  <h2>What stays the same for customers</h2>
+  <ul>
+    <li>Same pages: home, products, detail, custom design, contact, etc.</li>
+    <li>Still <strong>no online payment</strong> — WhatsApp quotes only</li>
+    <li>Same shop WhatsApp: <strong>+91 86554 31567</strong> (<span class="wa-link">wa.me/918655431567</span>)</li>
+    <li>Product detail still offers metal, purity, and diamond options before WhatsApp</li>
+  </ul>
+
+  <h2>Phase 2 deliverables</h2>
+  <table class="simple">
+    <tr><th>Item</th><th>What it does for the shop</th></tr>
+    <tr>
+      <td><strong>Admin panel</strong></td>
+      <td>Staff log in on a private page. List products, add new SKUs, edit names/descriptions, remove old items.</td>
+    </tr>
+    <tr>
+      <td><strong>Image uploads</strong></td>
+      <td>Upload main photo plus yellow, white, and rose gold images (and top/side/front where needed).</td>
+    </tr>
+    <tr>
+      <td><strong>Database</strong></td>
+      <td>Categories and products stored on the server — safe, searchable, backed up.</td>
+    </tr>
+    <tr>
+      <td><strong>Public APIs</strong></td>
+      <td>The customer website reads the latest catalogue from the server automatically.</td>
+    </tr>
+    <tr>
+      <td><strong>Admin APIs</strong></td>
+      <td>Secure connections between the admin panel and the database (login required).</td>
+    </tr>
+    <tr>
+      <td><strong>Enquiry inbox</strong></td>
+      <td>Product price requests and custom designs listed in admin (today: log file + uploads folder).</td>
+    </tr>
+  </table>
+
+  <h2>Flow — Staff updates the catalogue</h2>
+  <div class="flow">
+    <div class="flow-step">Staff logs in</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Add / edit product</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Upload photos</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Save to database</div><span class="flow-arrow">→</span>
+    <div class="flow-step">Live on website</div>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#8a8078"/>
+      </marker>
+    </defs>
+    <rect x="20" y="40" width="120" height="55" rx="6" fill="#f9f9f9" stroke="#8a8078" stroke-width="2"/>
+    <text x="80" y="72" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Shop staff</text>
+    <line x1="140" y1="67" x2="175" y2="67" stroke="#8a8078" stroke-width="2" marker-end="url(#a2)"/>
+    <rect x="175" y="40" width="130" height="55" rx="6" fill="#fff" stroke="#8a8078" stroke-width="2"/>
+    <text x="240" y="65" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Admin panel</text>
+    <text x="240" y="80" text-anchor="middle" font-size="9" font-family="Segoe UI,sans-serif">(private login)</text>
+    <line x1="305" y1="67" x2="340" y2="67" stroke="#8a8078" stroke-width="2" marker-end="url(#a2)"/>
+    <rect x="340" y="35" width="120" height="65" rx="6" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="2"/>
+    <text x="400" y="62" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Database</text>
+    <text x="400" y="78" text-anchor="middle" font-size="9" font-family="Segoe UI,sans-serif">products + images</text>
+    <line x1="460" y1="67" x2="495" y2="67" stroke="#8a8078" stroke-width="2" marker-end="url(#a2)"/>
+    <rect x="495" y="40" width="120" height="55" rx="6" fill="#faf8f5" stroke="#c6a15b" stroke-width="2"/>
+    <text x="555" y="65" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Public API</text>
+    <line x1="615" y1="67" x2="650" y2="67" stroke="#c6a15b" stroke-width="2" marker-end="url(#a2)"/>
+    <rect x="650" y="40" width="60" height="55" rx="6" fill="#dcf8c6" stroke="#128c7e" stroke-width="2"/>
+    <text x="680" y="72" text-anchor="middle" font-size="9" font-family="Segoe UI,sans-serif">Customer site</text>
+    <rect x="175" y="130" width="285" height="70" rx="6" fill="#fff8e1" stroke="#c6a15b" stroke-width="1" stroke-dasharray="4"/>
+    <text x="317" y="155" text-anchor="middle" font-size="10" font-family="Segoe UI,sans-serif">Customer journey unchanged (Phase 1)</text>
+    <text x="317" y="172" text-anchor="middle" font-size="9" font-family="Segoe UI,sans-serif">Browse → product page → WhatsApp quote</text>
+    <line x1="555" y1="95" x2="555" y2="125" stroke="#c6a15b" stroke-width="1" stroke-dasharray="3"/>
+    <line x1="317" y1="95" x2="317" y2="125" stroke="#c6a15b" stroke-width="1" stroke-dasharray="3"/>
+  </svg>
+
+  <h2>Flow — Enquiries in Phase 2</h2>
+  <div class="flow flow-vertical">
+    <div class="flow-step" style="max-width:360px">Customer sends product or custom-design request (same as Phase 1)</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:360px">Server saves enquiry in the database (and photos in storage)</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:360px">WhatsApp opens for the customer</div>
+    <span class="flow-arrow">↓</span>
+    <div class="flow-step" style="max-width:360px;background:#f9f9f9;border-color:#8a8078">Staff can open enquiry list in admin to follow up</div>
+  </div>
+
+  <h2>Phase 1 vs Phase 2 at a glance</h2>
+  <table class="simple">
+    <tr><th>Topic</th><th>Phase 1 (now)</th><th>Phase 2 (planned)</th></tr>
+    <tr><td>Customer website</td><td>Live</td><td>Same look and flows</td></tr>
+    <tr><td>Catalogue updates</td><td>Developer publishes new version</td><td>Staff use admin panel</td></tr>
+    <tr><td>Storage</td><td>Built-in product list + enquiry log file</td><td>Database + file storage</td></tr>
+    <tr><td>Who uses admin</td><td>Nobody (not released)</td><td>Authorised shop staff</td></tr>
+  </table>
+
+  <h2>Already prepared in the project (for developers)</h2>
+  <p>Phase 2 will extend work already started in the codebase: admin login pages, product forms, server database schema, and catalogue API merge logic. Phase 2 delivery wires these up for daily shop use and hosting.</p>
+
+  <h2>Phase 2 sign-off checklist (when delivered)</h2>
+  <ul class="checklist">
+    <li>Staff can log in and add a product with photos without a code deploy</li>
+    <li>New product appears on the public products page</li>
+    <li>Rings and necklaces can be managed like other categories</li>
+    <li>Enquiry list shows recent WhatsApp/custom-design requests</li>
+    <li>Customer site still uses +91 86554 31567 for WhatsApp</li>
+  </ul>
+
+  <p class="footer-note">Nizam Jewellers · Phase 2 roadmap · December 2026<br>
+  Customer website (Phase 1): see <em>Nizam-Jewellers-Phase-1.pdf</em> · Technical: docs/WEBSITE-REQUIREMENTS.md</p>
+
+</body>
+</html>

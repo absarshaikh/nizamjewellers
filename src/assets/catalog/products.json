@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T19:05:38.069Z",
+  "generatedAt": "2026-12-05T20:02:24.998Z",
   "categories": [
     {
       "id": "ring",
@@ -17,8 +17,8 @@
     {
       "id": "pendent",
       "name": "Pendants",
-      "desc": "",
-      "image": "assets/images/product/locket.jpg"
+      "desc": "Diamond pendants in 14K gold — from heirloom halos to two-tone contemporary silhouettes.",
+      "image": "assets/catalog/images/pendants/nap78.png"
     },
     {
       "id": "bangle",
@@ -35,25 +35,46 @@
     {
       "id": "earring",
       "name": "Earring",
-      "desc": "",
-      "image": "assets/images/product/earring.jpg"
+      "desc": "Diamond earrings — hoops, drops, and studs crafted in 14K gold from the Nizam workshop collection.",
+      "image": "assets/catalog/images/earrings/nne74-side-gold.png"
     }
   ],
   "products": [
     {
-      "id": "earring-drop",
+      "id": "nae77",
       "categoryId": "earring",
-      "name": "Gold Drop Earrings",
-      "desc": "Graceful drop design with a polished, lightweight finish.",
-      "image": "assets/images/product/earring.jpg"
+      "name": "Zumurrud Earrings",
+      "desc": "Metal: 14K white gold\nGold weight: 6.962 g\nEmeralds: 4.15 ct\nRound diamonds: 0.71 ct\nBaguette diamonds: 0.32 ct\nTotal diamond weight: 1.03 ct\nSetting: halo with prong-set centre stone\nClosure: hinged huggie-style top\n\nRich, vivid, and endlessly captivating, the Zumurrud Earrings celebrate the deep green beauty of the emerald. At the heart of each earring sits an oval emerald surrounded by a halo of round brilliant diamonds. Three baguette-cut diamonds fan out beneath it like rays of light, adding a modern touch to a classic design. A diamond-set top frames the face with extra sparkle. Crafted in 14K white gold, these earrings bring colour and brilliance to festive occasions, evening events, and celebrations of every kind.",
+      "image": "assets/catalog/images/earrings/nae77-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nae77-top-gold.png",
+        "wtgold": "assets/catalog/images/earrings/nae77-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "top": "assets/catalog/images/earrings/nae77-top-gold.png"
+        },
+        "wtgold": {
+          "top": "assets/catalog/images/earrings/nae77-top-wtgold.png"
+        }
+      },
+      "tag": "NAE77"
     },
     {
-      "id": "earring-stud",
-      "categoryId": "earring",
-      "name": "Classic Diamond Studs",
-      "desc": "Secure posts with brilliant-centre stones for everyday elegance.",
-      "image": "assets/images/product/earring.jpg",
-      "tag": "New"
+      "id": "nap78",
+      "categoryId": "pendent",
+      "name": "Zumurrud-e-Shahi Pendant",
+      "desc": "Metal: 14K yellow gold\nGold weight: 2.830 g\nEmerald weight: 2.70 ct (oval)\nRound diamond weight: 0.40 ct\nBaguette diamond weight: 0.18 ct\nTotal diamond weight: 0.58 ct\nSetting: prong-set centre with halo\nDesign: oval emerald halo pendant with baguette fan\nBail: diamond-set\n\nRich, vibrant, and timeless, the Zumurrud-e-Shahi Pendant celebrates the deep green beauty of a 2.70 ct oval emerald. The emerald is held in classic prongs and surrounded by a halo of round brilliant diamonds, with a fan of baguette-cut diamonds below it like rays of light. A diamond-set bail adds a finishing sparkle. Crafted in warm 14K yellow gold, it brings colour and elegance to festive occasions, celebrations, and evening wear, and pairs well with the Zumurrud earrings.",
+      "image": "assets/catalog/images/pendants/nap78-pres-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nap78-pres-gold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nap78-pres-gold.png"
+        }
+      },
+      "tag": "NAP78"
     },
     {
       "id": "necklace-minimal",
@@ -74,11 +95,11 @@
       "categoryId": "bracelet",
       "name": "Aab-e-Rawan Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 1.845 g\nTotal Diamond Weight: 4.00 carats\n\nLike an aab-e-rawan (flowing stream) of moonlight sculpted in 14K gold, the Aab-e-Rawan Bracelet traces an unbroken qataar (row) of forty-three luminous stones around the wrist. Alive with 4.00 carats of pure tajalli (radiance), its fluid, articulated silhouette drapes the skin in effortless nazakat (delicacy) and timeless latafat (grace).",
-      "image": "assets/catalog/images/bracelets/nnb35.png",
+      "image": "assets/catalog/images/bracelets/nnb35-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb35-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb35-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb35-wtgold.png"
+        "gold": "assets/catalog/images/bracelets/nnb35-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb35-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb35-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -104,11 +125,11 @@
       "categoryId": "bracelet",
       "name": "Qasr-e-Ziya Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 19.240 g\nBaguette Diamonds: 3.98 carats\nRound Diamonds: 4.41 carats\nTotal Diamond Weight: 8.39 carats\n\nLike a qasr (palace) of pure ziya (radiance) sculpted in 14K gold, the Qasr-e-Ziya Bracelet links articulated columns of vertical baguettes between twin borders of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 8.39 carats of luminous fire, its architectural silhouette drapes the wrist in imperial azmat (majesty) and effortless dilkashi (allure).",
-      "image": "assets/catalog/images/bracelets/nnb54.jpg",
+      "image": "assets/catalog/images/bracelets/nnb54-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb54-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb54-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb54-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb54-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb54-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb54-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -134,11 +155,11 @@
       "categoryId": "bracelet",
       "name": "Mauj-e-Almas Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 31.760 g\nTotal Diamond Weight: 16.77 carats (354 pieces)\n\nLike a rippling mauj (wave) of almas (diamonds) woven like zarbaft (brocade) in 14K gold, the Mauj-e-Almas Bracelet drapes the wrist in six fluid rows of articulated brilliance. Alive with 16.77 carats of breathtaking tajalli (radiance), its opulent silhouette exudes imperial hashmat (grandeur) and unmistakable kashish (magnetism).",
-      "image": "assets/catalog/images/bracelets/nnb56.jpg",
+      "image": "assets/catalog/images/bracelets/nnb56-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb56-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb56-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb56-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb56-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb56-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb56-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -164,11 +185,11 @@
       "categoryId": "bracelet",
       "name": "Diwan-e-Khas Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 21.410 g\nBaguette Diamonds: 7.24 carats\nRound Diamonds: 4.20 carats\nTotal Diamond Weight: 11.44 carats\n\nLike the grand colonnades of a royal diwan-e-khas (hall of private audience) sculpted in 14K gold, the Diwan-e-Khas Bracelet aligns repeating sutoon (pillars) of vertical baguettes between twin rows of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 11.44 carats of luminous tabish (splendour), its architectural silhouette drapes the wrist in imperial shaukat (majesty) and timeless jamal (beauty).",
-      "image": "assets/catalog/images/bracelets/nnb58.jpg",
+      "image": "assets/catalog/images/bracelets/nnb58-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb58-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb58-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb58-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb58-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb58-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb58-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -194,11 +215,11 @@
       "categoryId": "bracelet",
       "name": "Tulu-e-Mahtab Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 20.210 g\nBaguette Diamonds: 4.98 carats (133 pieces)\nRound Diamonds: 4.94 carats (164 pieces)\nTotal Diamond Weight: 9.92 carats (297 pieces)\nDiamond Colour & Clarity: GH / SI\n\nLike the serene glow of tulu-e-mahtab (moonrise) captured in 14K gold, the Tulu-e-Mahtab Bracelet aligns articulated stations of vertical baguettes between twin borders of pavé brilliance over an intricate jaali (lattice) gallery. Alive with 9.92 carats of luminous ab-o-tab (lustre), its refined architectural silhouette drapes the wrist in regal tamkanat (poise) and effortless zeenat (elegance).",
-      "image": "assets/catalog/images/bracelets/nnb59.jpg",
+      "image": "assets/catalog/images/bracelets/nnb59-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb59-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb59-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb59-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb59-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb59-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb59-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -224,11 +245,11 @@
       "categoryId": "bracelet",
       "name": "Gul-o-Mehrab Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 25.280 g\nBaguette Diamonds: 2.78 carats (82 pieces)\nRound Diamonds: 5.67 carats (160 pieces)\nTotal Diamond Weight: 8.45 carats (242 pieces)\n\nLike a rhythmic gul-o-mehrab (blossom and arch) sculpted in 14K gold, the Gul-o-Mehrab Bracelet alternates four-diamond chahar-gul (floral) links with gracefully bowed baguette stations framed in pavé over a geometric naqsh (tracery) gallery. Alive with 8.45 carats of luminous tabani (brilliance), its articulated silhouette drapes the wrist in regal rif'at (nobility) and timeless nadarat (exquisiteness).",
-      "image": "assets/catalog/images/bracelets/nnb66.jpg",
+      "image": "assets/catalog/images/bracelets/nnb66-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb66-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb66-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb66-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb66-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb66-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb66-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -255,9 +276,9 @@
       "desc": "Metal: 14K Gold\nGross Weight: 17.530 g\nBaguette Diamonds: 1.74 carats\nRound Diamonds: 5.46 carats\nTotal Diamond Weight: 7.20 carats\n\nLike a radiant shamsa-e-zar (golden sunburst medallion) sculpted in 14K gold, the Shamsa-e-Zar Bracelet links cushion-shaped baguette clusters framed within twin hala (halos) of pavé brilliance over an intricate zarnigar (gold-worked) gallery. Alive with 7.20 carats of warm aftab (sunlight), its luminous silhouette drapes the wrist in regal raunaq (splendour) and timeless husn (beauty).",
       "image": "assets/catalog/images/bracelets/nnb71-pres-wtgold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb71-pres-gold.jpg",
-        "rsgold": "assets/catalog/images/bracelets/nnb71-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb71-wtgold.png"
+        "gold": "assets/catalog/images/bracelets/nnb71-top-gold.jpg",
+        "rsgold": "assets/catalog/images/bracelets/nnb71-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb71-top-wtgold.png"
       },
       "views": {
         "gold": {
@@ -280,11 +301,11 @@
       "categoryId": "bracelet",
       "name": "Hala-e-Badr Bracelet",
       "desc": "Metal: 14K Gold\nGross Weight: 22.153 g\nTotal Diamond Weight: 11.99 carats\n\nLike a celestial hala-e-badr (halo of the full moon) sculpted in 14K gold, the Hala-e-Badr Bracelet links fourteen solitaire stations framed in cushion pavé with kaukab (star-like) diamond accents over an intricate rosette gallery. Alive with 11.99 carats of luminous zau (radiance), its articulated silhouette drapes the wrist in imperial dabdaba (majesty) and timeless anaqat (elegance).",
-      "image": "assets/catalog/images/bracelets/nnb86.jpg",
+      "image": "assets/catalog/images/bracelets/nnb86-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bracelets/nnb86-pres-gold.png",
-        "rsgold": "assets/catalog/images/bracelets/nnb86-rsgold.png",
-        "wtgold": "assets/catalog/images/bracelets/nnb86-wtgold.jpg"
+        "gold": "assets/catalog/images/bracelets/nnb86-top-gold.png",
+        "rsgold": "assets/catalog/images/bracelets/nnb86-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bracelets/nnb86-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -310,11 +331,11 @@
       "categoryId": "bangle",
       "name": "Noor-e-Taj Bangle",
       "desc": "Metal: 14K Gold\nGross Weight: 24.540 g\nBaguette Diamonds: 2.58 carats\nRound Diamonds: 2.22 carats\nTotal Diamond Weight: 4.80 carats\n\nA timeless expression of shahi nazakat, the Noor-e-Taj Bangle pairs a central row of channel-set baguette diamonds with two luminous rows of round brilliants in 14K gold. Adorned with 4.80 carats of Brilliant Round, its sculpted, tapered band blends royal grandeur with effortless modern andaaz.",
-      "image": "assets/catalog/images/bangles/nnbk31.jpg",
+      "image": "assets/catalog/images/bangles/nnbk31-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bangles/nnbk31-pres-gold.png",
-        "rsgold": "assets/catalog/images/bangles/nnbk31-rsgold.png",
-        "wtgold": "assets/catalog/images/bangles/nnbk31-wtgold.jpg"
+        "gold": "assets/catalog/images/bangles/nnbk31-top-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk31-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk31-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -340,11 +361,11 @@
       "categoryId": "bangle",
       "name": "Noor-e-Zeenat Bangle",
       "desc": "Metal: 14K Gold\nGross Weight: 14.150 g\nBaguette Diamonds: 1.70 carats (63 pieces)\nRound Diamonds: 1.60 carats (86 pieces)\nTotal Diamond Weight: 3.30 carats (149 pieces)\n\nCrafted with understated nafasat, the Noor-e-Zeenat Bangle features a sleek 14K gold silhouette with a central row of channel-set baguette diamonds framed by two rows of round brilliants. Adorned with diamonds totaling 3.30 carats and finished with an intricate jaali inner gallery, this hinged kada brings timeless regal grace to modern styling.",
-      "image": "assets/catalog/images/bangles/nnbk39.jpg",
+      "image": "assets/catalog/images/bangles/nnbk39-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bangles/nnbk39-pres-gold.png",
-        "rsgold": "assets/catalog/images/bangles/nnbk39-rsgold.png",
-        "wtgold": "assets/catalog/images/bangles/nnbk39-wtgold.jpg"
+        "gold": "assets/catalog/images/bangles/nnbk39-top-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk39-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk39-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -370,11 +391,11 @@
       "categoryId": "bangle",
       "name": "Mehrab-e-Zarrin Kada",
       "desc": "Metal: 14K Gold\nGross Weight: 26.120 g\nTotal Diamond Weight: 5.38 carats\n\nBlending heritage dastkari with contemporary grandeur, the Mehrab-e-Zarrin Kada showcases an intricate lattice of pavé-set diamonds framed by a scalloped yellow-gold border in 14K two-tone gold. Adorned with 5.38 carats of luminous diamonds and finished with a sleek, tapered band, this statement piece exudes effortless royal shaan.",
-      "image": "assets/catalog/images/bangles/nnbk41.jpg",
+      "image": "assets/catalog/images/bangles/nnbk41-pres-gold.jpg",
       "metals": {
         "gold": "assets/catalog/images/bangles/nnbk41-pres-gold.jpg",
-        "rsgold": "assets/catalog/images/bangles/nnbk41-rsgold.jpg",
-        "wtgold": "assets/catalog/images/bangles/nnbk41-wtgold.jpg"
+        "rsgold": "assets/catalog/images/bangles/nnbk41-pres-rsgold.jpg",
+        "wtgold": "assets/catalog/images/bangles/nnbk41-pres-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -394,11 +415,11 @@
       "categoryId": "bangle",
       "name": "Noor-e-Aaina Bangle",
       "desc": "Metal: 14K Gold\nGross Weight: 22.240 g\nBaguette Diamonds: 2.00 carats\nRound Diamonds: 2.32 carats\nTotal Diamond Weight: 4.32 carats\n\nLike mahtab (moonlight) resting on a royal mirror, the Noor-e-Aaina Bangle traces a luminous river of baguette diamonds between twin rows of round brilliants in 14K White gold. Alive with 4.32 carats of pure noor, its sleek silhouette drapes the wrist in poetic ada and timeless nafasat (refinement).",
-      "image": "assets/catalog/images/bangles/nnbk55.jpg",
+      "image": "assets/catalog/images/bangles/nnbk55-top-gold.png",
       "metals": {
-        "gold": "assets/catalog/images/bangles/nnbk55-pres-gold.png",
-        "rsgold": "assets/catalog/images/bangles/nnbk55-rsgold.png",
-        "wtgold": "assets/catalog/images/bangles/nnbk55-wtgold.jpg"
+        "gold": "assets/catalog/images/bangles/nnbk55-top-gold.png",
+        "rsgold": "assets/catalog/images/bangles/nnbk55-top-rsgold.png",
+        "wtgold": "assets/catalog/images/bangles/nnbk55-top-wtgold.jpg"
       },
       "views": {
         "gold": {
@@ -418,18 +439,856 @@
       "tag": "NNBK55"
     },
     {
-      "id": "pendent-heart",
-      "categoryId": "pendent",
-      "name": "Heart Pendant",
-      "desc": "Personalised keepsake with a polished frame.",
-      "image": "assets/images/product/locket.jpg"
+      "id": "nne107",
+      "categoryId": "earring",
+      "name": "Aaina Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 8.065 g\nTotal diamond weight: 1.38 ct\nSetting: inside-out prong\nClosure: hinged snap-back\n\nArchitectural and striking, the Aaina Hoops give the classic hoop a contemporary twist. An elongated rectangular frame with gently curved sides is lined with round brilliant diamonds on both the inside and outside edges, so light reflects from every angle. The clean, sculptural shape makes a confident statement while staying light and comfortable to wear. Crafted in 14K white gold, these hoops add modern sophistication to workwear, evening looks, and special occasions.",
+      "image": "assets/catalog/images/earrings/nne107-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne107-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne107-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne107-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne107-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne107-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne107-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne107-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne107-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne107-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne107-pres-wtgold.jpg",
+          "side": "assets/catalog/images/earrings/nne107-side-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne107-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE107"
     },
     {
-      "id": "pendent-oval",
+      "id": "nne108",
+      "categoryId": "earring",
+      "name": "Falak Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 12.760 g\nTotal diamond weight: 2.91 ct\nSetting: inside-out prong\nClosure: hinged snap-back\n\nGrand in scale and graceful in form, the Falak Hoops are made for those who love to make an entrance. A slender band of round brilliant diamonds runs around the large circle, set on both the inside and the outside so the hoop sparkles from every view. The fine profile keeps these statement hoops light and elegant despite their size. Crafted in 14K white gold, they add instant glamour to evening wear, parties, and celebrations.",
+      "image": "assets/catalog/images/earrings/nne108-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne108-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne108-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne108-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne108-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne108-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne108-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne108-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne108-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne108-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne108-pres-wtgold.jpg",
+          "side": "assets/catalog/images/earrings/nne108-side-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne108-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE108"
+    },
+    {
+      "id": "nne109",
+      "categoryId": "earring",
+      "name": "Sangam Earrings",
+      "desc": "Metal: 14K yellow and white gold (two-tone)\nGold weight: 5.300 g\nTotal diamond weight: 0.92 ct\nSetting: pavé\nDesign: two-tone paperclip link drop\nClosure: push-back post\n\nContemporary and effortlessly chic, the Sangam Earrings bring together the warmth of yellow gold and the cool brilliance of white gold. A polished yellow gold link sits at the top, and below it hang elongated paperclip links in white gold, pavé-set with round brilliant diamonds. The two-tone design pairs easily with both yellow and white gold jewellery. Crafted in 14K gold, these drops move smoothly from day to night and suit work, brunch, and festive evenings.",
+      "image": "assets/catalog/images/earrings/nne109-top-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne109-top-gold.jpg",
+        "rsgold": "assets/catalog/images/earrings/nne109-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne109-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne109-pres-gold.jpg",
+          "side": "assets/catalog/images/earrings/nne109-side-gold.jpg",
+          "top": "assets/catalog/images/earrings/nne109-top-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne109-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne109-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne109-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne109-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne109-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne109-top-wtgold.png"
+        }
+      },
+      "tag": "NNE109"
+    },
+    {
+      "id": "nne110",
+      "categoryId": "earring",
+      "name": "Hamsafar Earrings",
+      "desc": "Metal: 14K white and yellow gold (two-tone)\nGold weight: 7.000 g\nTotal diamond weight: 1.12 ct\nSetting: pavé\nDesign: two-tone three-link paperclip drop\nClosure: push-back post\n\nModern, playful, and beautifully balanced, the Hamsafar Earrings put a fresh two-tone spin on the paperclip chain. Two elongated white gold links pavé-set with round brilliant diamonds are joined by a sleek, polished yellow gold link, contrasting sparkle with shine. The drop moves gracefully with every step and catches the light from every angle. Crafted in 14K gold, these earrings match both yellow and white gold jewellery and work for everyday wear and special occasions.",
+      "image": "assets/catalog/images/earrings/nne110-side-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne110-side-gold.jpg",
+        "rsgold": "assets/catalog/images/earrings/nne110-top-rsgold.jpg",
+        "wtgold": "assets/catalog/images/earrings/nne110-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne110-pres-gold.jpg",
+          "side": "assets/catalog/images/earrings/nne110-side-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne110-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne110-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne110-top-rsgold.jpg"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne110-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne110-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne110-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE110"
+    },
+    {
+      "id": "nne111",
+      "categoryId": "earring",
+      "name": "Ishq Pechan Earrings",
+      "desc": "Gold weight: 13.086 g\nBaguette diamond weight: 1.56 ct\nRound diamond weight: 1.63 ct\nTotal diamond weight: 3.19 ct\nSetting: channel-set baguettes with pavé round diamonds\nDesign: crossover hoop\nClosure: post with omega clip back\n\nDramatic and graceful, the Ishq Pechan Earrings show two sweeping bands of diamonds wrapping around each other in an elegant crossover. Each band has a centre row of baguette-cut diamonds, including gently tapered baguettes that follow the curve, between rows of round brilliant diamonds, creating rich, layered sparkle. The sculpted silhouette frames the face beautifully, and an omega clip back keeps it secure and comfortable. Crafted in 14K white gold, these earrings are made for weddings, galas, and your most memorable celebrations.",
+      "image": "assets/catalog/images/earrings/nne111-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne111-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne111-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne111-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne111-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne111-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne111-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne111-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne111-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne111-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne111-pres-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne111-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE111"
+    },
+    {
+      "id": "nne112",
+      "categoryId": "earring",
+      "name": "Rabta Earrings",
+      "desc": "Metal: 14K white and yellow gold (two-tone)\nGold weight: 5.040 g\nTotal diamond weight: 0.96 ct\nSetting: pavé\nDesign: two-tone graduated paperclip link drop\nClosure: push-back post\n\nLight, lively, and beautifully proportioned, the Rabta Earrings feature graduated paperclip links in a striking two-tone design. A shorter white gold link at the top and a longer one below are both pavé-set with round brilliant diamonds, and a polished yellow gold link joins them with a warm contrast. The graduated drop flatters the face and moves with every turn. Crafted in 14K gold, these earrings bring modern elegance to work, weekends, and celebrations alike.",
+      "image": "assets/catalog/images/earrings/nne112-top-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne112-top-gold.jpg",
+        "rsgold": "assets/catalog/images/earrings/nne112-side-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne112-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne112-pres-gold.jpg",
+          "side": "assets/catalog/images/earrings/nne112-side-gold.jpg",
+          "top": "assets/catalog/images/earrings/nne112-top-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne112-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne112-side-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne112-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne112-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne112-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE112"
+    },
+    {
+      "id": "nne115",
+      "categoryId": "earring",
+      "name": "Sehar Earrings",
+      "desc": "Metal: 14K yellow and white gold (two-tone)\nGold weight: 3.840 g\nTotal diamond weight: 1.12 ct\nSetting: tension-style channel\nDesign: two-tone squared huggie\nClosure: hinged snap-back\n\nBold, modern, and full of character, the Sehar Earrings set large round brilliant diamonds between two sleek rails, one in warm yellow gold and one in cool white gold. The diamonds appear to float between the two tones, letting light pass freely for maximum sparkle. The squared huggie silhouette gives a contemporary edge and sits comfortably close to the ear. Crafted in 14K gold, these earrings bring easy elegance to everyday wear, office looks, and special evenings.",
+      "image": "assets/catalog/images/earrings/nne115-top-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne115-top-gold.jpg",
+        "rsgold": "assets/catalog/images/earrings/nne115-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne115-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne115-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne115-side-gold.jpg",
+          "top": "assets/catalog/images/earrings/nne115-top-gold.jpg"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne115-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne115-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne115-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne115-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne115-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne115-top-wtgold.png"
+        }
+      },
+      "tag": "NNE115"
+    },
+    {
+      "id": "nne54",
+      "categoryId": "earring",
+      "name": "Mehtab Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 9.015 g\nBaguette diamonds: 2.08 ct\nRound diamonds: 1.60 ct\nTotal diamond weight: 3.68 ct\nSetting: inside-out channel and pavé\nClosure: hinged snap-back\n\nInspired by the soft glow of a full moon, the Mehtab Hoops bring timeless elegance to everyday luxury. A centre channel of baguette-cut diamonds sits between two rows of round brilliant diamonds, giving every turn of the head a cascade of light. Diamonds are set on the inside of the hoop as well, so the sparkle can be seen from every angle. Crafted in 14K white gold, these hoops are made for grand celebrations, intimate soirées, and every moment that deserves to shine.",
+      "image": "assets/catalog/images/earrings/nne54-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne54-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne54-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne54-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne54-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne54-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne54-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne54-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne54-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne54-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne54-pres-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne54-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE54"
+    },
+    {
+      "id": "nne74",
+      "categoryId": "earring",
+      "name": "Kehkashan Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 12.490 g\nTotal diamond weight: 6.35 ct\nSetting: three-row inside-out pavé\nClosure: hinged snap-back\n\nBold, brilliant, and made to be noticed, the Kehkashan Hoops carry a dazzling sweep of diamonds from every angle. Three rows of round brilliant diamonds are pavé-set across the front, and more diamonds line the inside of each hoop, so the sparkle never stops. The inner gallery has an elegant open design that adds lightness and detail. Crafted in 14K white gold, these statement hoops bring red-carpet glamour to weddings, evening events, and every occasion that calls for something extraordinary.",
+      "image": "assets/catalog/images/earrings/nne74-side-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne74-side-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne74-side-rsgold.png"
+      },
+      "views": {
+        "gold": {
+          "side": "assets/catalog/images/earrings/nne74-side-gold.png"
+        },
+        "rsgold": {
+          "side": "assets/catalog/images/earrings/nne74-side-rsgold.png"
+        }
+      },
+      "tag": "NNE74"
+    },
+    {
+      "id": "nne84",
+      "categoryId": "earring",
+      "name": "Hilal Earrings",
+      "desc": "Metal: 14K white gold\nGold weight: 8.810 g\nBaguette diamond weight: 1.16 ct\nRound diamond weight: 1.67 ct\nTotal diamond weight: 2.83 ct\nSetting: channel-set baguettes with pavé round diamonds\nClosure: post with omega clip back\n\nSculpted in a sweeping open-hoop design, the Hilal Earrings frame the face with a crescent of light. A centre channel of baguette-cut diamonds, including gently tapered baguettes that follow the curve, sits between two rows of round brilliant diamonds for a rich, layered sparkle. The front-facing design shows off every diamond, and a secure omega clip with a post keeps the earrings comfortable all day. Crafted in 14K white gold, they bring modern glamour to weddings, festive evenings, and special celebrations.",
+      "image": "assets/catalog/images/earrings/nne84-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne84-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne84-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne84-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne84-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne84-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne84-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne84-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne84-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne84-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne84-pres-wtgold.jpg",
+          "side": "assets/catalog/images/earrings/nne84-side-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne84-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE84"
+    },
+    {
+      "id": "nne85",
+      "categoryId": "earring",
+      "name": "Silsila Earrings",
+      "desc": "Metal: 14K Yellow gold\nGold weight: 5.220 g\nTotal diamond weight: 1.49 ct\nSetting: pavé\nDesign: paperclip link drop\nClosure: push-back post\n\nModern, sleek, and effortlessly stylish, the Silsila Earrings reinterpret the classic paperclip chain as fine jewellery. Elongated open links are pavé-set with round brilliant diamonds and joined by a diamond-studded bar, forming a graceful drop that moves with you. Warm gold on the back and sparkling diamonds on the front give a refined two-tone look. Crafted in 14K gold, they move easily from office wear to evening outings and festive gatherings.",
+      "image": "assets/catalog/images/earrings/nne85-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne85-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne85-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne85-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne85-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne85-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne85-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne85-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne85-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne85-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne85-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne85-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne85-top-wtgold.png"
+        }
+      },
+      "tag": "NNE85"
+    },
+    {
+      "id": "nne89",
+      "categoryId": "earring",
+      "name": "Raunaq Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 7.275 g\nBaguette diamond weight: 1.34 ct\nRound diamond weight: 1.72 ct\nTotal diamond weight: 3.06 ct\nSetting: channel-set baguettes with prong-set round diamonds\nClosure: hinged snap-back\n\nBold yet refined, the Raunaq Hoops bring together two classic diamond cuts in one striking design. A centre channel of baguette-cut diamonds sits between two rows of prong-set round brilliant diamonds, creating a rich play of clean lines and lively sparkle. The huggie silhouette sits close to the ear for comfortable, everyday luxury with plenty of presence. Crafted in 14K white gold, these hoops are just as suited to celebrations as to elevating your daily look.",
+      "image": "assets/catalog/images/earrings/nne89-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne89-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne89-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne89-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne89-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne89-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne89-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne89-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne89-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne89-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne89-pres-wtgold.jpg",
+          "side": "assets/catalog/images/earrings/nne89-side-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne89-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE89"
+    },
+    {
+      "id": "nne92",
+      "categoryId": "earring",
+      "name": "Halqa-e-Noor Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 9.150 g\nTotal diamond weight: 3.53 ct\nSetting: inside-out scalloped prong\nClosure: hinged snap-back\n\nTimeless and beautifully simple, the Halqa-e-Noor Hoops are a true jewellery-box essential. A single row of round brilliant diamonds runs around each hoop and is set on both the outside and the inside, so the sparkle shows from every angle. Sleek scalloped settings hold each diamond securely while letting in plenty of light. Crafted in 14K white gold, these hoops pair just as well with everyday outfits as with evening wear and celebrations.",
+      "image": "assets/catalog/images/earrings/nne92-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne92-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne92-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne92-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne92-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne92-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne92-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne92-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne92-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne92-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne92-pres-wtgold.png",
+          "side": "assets/catalog/images/earrings/nne92-side-wtgold.png",
+          "top": "assets/catalog/images/earrings/nne92-top-wtgold.png"
+        }
+      },
+      "tag": "NNE92"
+    },
+    {
+      "id": "nne96",
+      "categoryId": "earring",
+      "name": "Nafees Hoops",
+      "desc": "Metal: 14K white gold\nGold weight: 4.850 g\nBaguette diamond weight: 0.64 ct\nRound diamond weight: 0.66 ct\nTotal diamond weight: 1.30 ct\nDiamond colour: G–H\nSetting: channel-set graduated baguettes with prong-set round diamonds\nClosure: hinged snap-back\n\nGraceful and finely crafted, the Nafees Hoops bring polished sophistication to everyday luxury. Graduated baguette-cut diamonds run down the centre, growing slightly larger toward the front, between two rows of sparkling round brilliant diamonds. The oval huggie shape sits neatly against the ear, and the open-window gallery inside adds lightness and a finely finished detail. Crafted in 14K white gold, these hoops are an easy choice for workdays, dinners, and celebrations alike.",
+      "image": "assets/catalog/images/earrings/nne96-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/earrings/nne96-top-gold.png",
+        "rsgold": "assets/catalog/images/earrings/nne96-top-rsgold.png",
+        "wtgold": "assets/catalog/images/earrings/nne96-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/earrings/nne96-pres-gold.png",
+          "side": "assets/catalog/images/earrings/nne96-side-gold.png",
+          "top": "assets/catalog/images/earrings/nne96-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/earrings/nne96-pres-rsgold.png",
+          "side": "assets/catalog/images/earrings/nne96-side-rsgold.png",
+          "top": "assets/catalog/images/earrings/nne96-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/earrings/nne96-pres-wtgold.jpg",
+          "side": "assets/catalog/images/earrings/nne96-side-wtgold.jpg",
+          "top": "assets/catalog/images/earrings/nne96-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNE96"
+    },
+    {
+      "id": "nnp115",
       "categoryId": "pendent",
-      "name": "Oval Heritage Pendant",
-      "desc": "Vintage-inspired silhouette with secure clasp.",
-      "image": "assets/images/product/locket.jpg"
+      "name": "Aab-e-Hayat Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 5.780 g\nBaguette diamond weight: 0.95 ct\nRound diamond weight: 1.18 ct\nTotal diamond weight: 2.13 ct\nSetting: cluster centre with halo, channel-set baguettes, and pavé\nDesign: teardrop pendant with crossover ribbon top\nBail: diamond-set\n\nLuxurious and beautifully layered, the Aab-e-Hayat Pendant captures the elegance of a shimmering drop. At its heart, round brilliant diamonds are set together to look like one larger pear-shaped diamond, encircled by a halo of round diamonds. A radiant ring of baguette-cut diamonds and an outer halo of round brilliant diamonds follow, layering frame upon frame of brilliance. At the top, two diamond-set bands cross over like a graceful ribbon, leading to a diamond-set bail. Crafted in 14K white gold, it's made for weddings, festive celebrations, and life's most treasured moments.",
+      "image": "assets/catalog/images/pendants/nnp115-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp115-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp115-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp115-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp115-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp115-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp115-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp115-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp115-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp115-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp115-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp115-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp115-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP115"
+    },
+    {
+      "id": "nnp118",
+      "categoryId": "pendent",
+      "name": "Shahi Nilofar Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 7.585 g\nTanzanite weight: 15.98 ct (pear shape)\nBaguette diamond weight: 1.30 ct\nRound diamond weight: 1.65 ct\nPear diamond weight: 0.11 ct\nTotal diamond weight: 3.06 ct\nSetting: prong-set centre with triple halo\nDesign: pear-shaped tanzanite halo pendant with lattice gallery\nBail: diamond-set\n\nMajestic and unforgettable, the Shahi Nilofar Pendant centres on a magnificent 15.98 ct pear-shaped tanzanite in deep violet-blue. It's surrounded by a halo of round brilliant diamonds, a radiant ring of baguette-cut diamonds, and an outer halo of pavé diamonds, layering frame upon frame of brilliance. A diamond-set bail crowns the piece, and the back features an intricate lattice gallery that lets light flow through the stone. Crafted in 14K white gold, it's a true heirloom piece for weddings, galas, and life's grandest moments.",
+      "image": "assets/catalog/images/pendants/nnp118-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp118-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp118-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp118-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp118-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp118-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp118-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp118-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp118-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp118-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp118-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp118-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp118-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP118"
+    },
+    {
+      "id": "nnp122",
+      "categoryId": "pendent",
+      "name": "Qandeel-e-Shahi Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 2.515 g\nBaguette diamond weight: 0.28 ct\nSetting: illusion-set centre with double halo\nDesign: emerald-shape double-halo drop pendant\nBail: diamond-set\n\nGraceful and luminous, the Qandeel-e-Shahi Pendant glows like a lantern lit with diamonds. At its centre, baguette-cut and round brilliant diamonds are set together to create the look of a larger emerald-cut diamond, framed by a double octagonal halo of round brilliant diamonds. Above it, two diamond-set arches rise elegantly to a diamond-set bail, adding length and movement to the design. Crafted in 14K white gold, it brings refined glamour to evenings out, celebrations, and special occasions.",
+      "image": "assets/catalog/images/pendants/nnp122-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp122-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp122-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp122-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp122-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp122-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp122-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp122-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp122-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp122-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp122-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp122-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp122-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP122"
+    },
+    {
+      "id": "nnp125",
+      "categoryId": "pendent",
+      "name": "Halqa-e-Zar Pendant",
+      "desc": "Metal: 14K white and yellow gold (two-tone)\nGold weight: 6.625 g\nCentre diamond weight: 0.55 ct\nSide diamond weight: 1.04 ct\nTotal diamond weight: 1.59 ct\nSetting: tension-style\nDesign: two-tone open circle pendant\nBail: integrated slide-through\n\nGraceful and contemporary, the Halqa-e-Zar Pendant brings white and yellow gold together in a timeless circular design. A polished white gold outer circle frames an inner ring of warm yellow gold, and together they hold round brilliant diamonds at the base: a striking centre diamond flanked by one on each side. The open setting lets light flow freely, so the diamonds sparkle from every angle, and the chain slides seamlessly through the top. Crafted in 14K white and yellow gold, it's a meaningful gift and a refined piece for both everyday and occasion wear.",
+      "image": "assets/catalog/images/pendants/nnp125-top-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp125-top-gold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp125-pres-gold.jpg",
+          "side": "assets/catalog/images/pendants/nnp125-side-gold.jpg",
+          "top": "assets/catalog/images/pendants/nnp125-top-gold.jpg"
+        }
+      },
+      "tag": "NNP125"
+    },
+    {
+      "id": "nnp129",
+      "categoryId": "pendent",
+      "name": "Aaghosh-e-Zar Pendant",
+      "desc": "Metal: 14K white and yellow gold (two-tone)\nGold weight: 4.450 g\nCentre diamond weight: 0.47 ct\nSide diamond weight: 0.48 ct\nTotal diamond weight: 0.95 ct\nSetting: tension-style\nDesign: two-tone open oval pendant\nBail: integrated slide-through\n\nModern, sculptural, and full of meaning, the Aaghosh-e-Zar Pendant brings two tones of gold together in graceful harmony. A polished white gold oval frame surrounds an inner loop of warm yellow gold, and together they cradle round brilliant diamonds at the base: a larger centre diamond flanked by two smaller ones. The open design lets light flow freely around the diamonds for maximum sparkle, and the chain slides through the top for a sleek, seamless look. Crafted in 14K white and yellow gold, it's a meaningful gift and an elegant everyday piece.",
+      "image": "assets/catalog/images/pendants/nnp129-top-gold.jpg",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp129-top-gold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp129-pres-gold.jpg",
+          "side": "assets/catalog/images/pendants/nnp129-side-gold.jpg",
+          "top": "assets/catalog/images/pendants/nnp129-top-gold.jpg"
+        }
+      },
+      "tag": "NNP129"
+    },
+    {
+      "id": "nnp131",
+      "categoryId": "pendent",
+      "name": "Dil-e-Almas Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 6.220 g\nBaguette diamond weight: 0.90 ct\nRound diamond weight: 0.98 ct\nTotal diamond weight: 1.88 ct\nSetting: channel-set baguettes with pavé round diamonds\nDesign: open heart pendant\nBail: diamond-set with baguettes and round diamonds\n\nRomantic and radiant, the Dil-e-Almas Pendant is a timeless symbol of love, set with sparkling diamonds. An open heart outline has a channel of baguette-cut diamonds at its centre, framed by rows of round brilliant diamonds on both sides for a rich, layered sparkle. A bail set with baguette and round diamonds adds a regal finishing touch. Crafted in 14K white gold, it's a heartfelt gift for anniversaries, engagements, birthdays, and every moment that celebrates love.",
+      "image": "assets/catalog/images/pendants/nnp131-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp131-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp131-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp131-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp131-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp131-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp131-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp131-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp131-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp131-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp131-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp131-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp131-top-wtgold.png"
+        }
+      },
+      "tag": "NNP131"
+    },
+    {
+      "id": "nnp132",
+      "categoryId": "pendent",
+      "name": "Shamsa Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 4.425 g\nBaguette diamond weight: 0.53 ct\nRound diamond weight: 1.27 ct\nTotal diamond weight: 1.80 ct\nSetting: cluster centre with halo, channel-set baguettes, and pavé\nDesign: oval sunburst medallion pendant\nBail: diamond-set\n\nOpulent and beautifully layered, the Shamsa Pendant is a celebration of brilliance. At its heart, round brilliant diamonds are set together to look like one larger oval diamond, surrounded by a halo of round diamonds. Beyond that, a ring of baguette-cut diamonds radiates outward like a sunburst, framed by an outer halo of round brilliant diamonds. A diamond-set bail crowns the design. Crafted in 14K white gold, this medallion brings regal elegance to weddings, festive evenings, and grand occasions.",
+      "image": "assets/catalog/images/pendants/nnp132-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp132-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp132-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp132-top-wtgold.jpeg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp132-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp132-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp132-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp132-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp132-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp132-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp132-pres-wtgold.jpeg",
+          "side": "assets/catalog/images/pendants/nnp132-side-wtgold.jpeg",
+          "top": "assets/catalog/images/pendants/nnp132-top-wtgold.jpeg"
+        }
+      },
+      "tag": "NNP132"
+    },
+    {
+      "id": "nnp133",
+      "categoryId": "pendent",
+      "name": "Gauhar-e-Shahi Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 3.070 g\nTotal diamond weight: 1.23 ct\nSetting: cluster centre with double halo\nDesign: oval double-halo pendant\nBail: diamond-set\n\nTimeless and radiant, the Gauhar-e-Shahi Pendant is designed to make a lasting impression. At its centre, round brilliant diamonds are set together in four prongs to create the look of one larger oval diamond. Two oval halos of round brilliant diamonds surround it, adding depth and dazzling sparkle, and a diamond-set bail completes the elegant silhouette. Crafted in 14K white gold, it brings regal charm to everyday wear, special occasions, and meaningful gifts.",
+      "image": "assets/catalog/images/pendants/nnp133-top-gold.png",
+      "metals": {
+        "wtgold": "assets/catalog/images/pendants/nnp133-top-wtgold.jpg",
+        "gold": "assets/catalog/images/pendants/nnp133-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp133-top-rsgold.png"
+      },
+      "views": {
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp133-pres-wtgold.jpeg",
+          "side": "assets/catalog/images/pendants/nnp133-side-wtgold.jpeg",
+          "top": "assets/catalog/images/pendants/nnp133-top-wtgold.jpg"
+        },
+        "gold": {
+          "side": "assets/catalog/images/pendants/nnp133-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp133-top-gold.png"
+        },
+        "rsgold": {
+          "side": "assets/catalog/images/pendants/nnp133-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp133-top-rsgold.png"
+        }
+      },
+      "tag": "NNP133"
+    },
+    {
+      "id": "nnp134",
+      "categoryId": "pendent",
+      "name": "Wasl-e-Almas Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 7.300 g\nBaguette diamond weight: 1.44 ct\nRound diamond weight: 1.72 ct\nTotal diamond weight: 3.16 ct\nSetting: channel-set baguettes with pavé round diamonds\nDesign: interlocking double-circle pendant\nBail: diamond-set\n\nLuxurious and full of meaning, the Wasl-e-Almas Pendant links two diamond circles in an elegant embrace. Each circle has a channel of baguette-cut diamonds framed on both sides by rows of round brilliant diamonds, creating rich, layered sparkle. The interlocking design represents unity and everlasting connection, which makes it a meaningful gift for anniversaries and milestones. A diamond-set bail completes the piece. Crafted in 14K white gold, this statement pendant adds grandeur to weddings, celebrations, and special evenings.",
+      "image": "assets/catalog/images/pendants/nnp134-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp134-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp134-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp134-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp134-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp134-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp134-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp134-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp134-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp134-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp134-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp134-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp134-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP134"
+    },
+    {
+      "id": "nnp135",
+      "categoryId": "pendent",
+      "name": "Gardish-e-Falak Pendant",
+      "desc": "Metal: 14K white gold\nCentre diamond weight: 0.23 ct\nBaguette diamond weight: 1.97 ct\nRound diamond weight: 1.18 ct\nTotal diamond weight: 3.38 ct\nSetting: bezel-set centre with channel-set baguettes and pavé round diamonds\nDesign: spiral medallion pendant\nBail: diamond-set with baguettes and round diamonds\n\nMajestic and mesmerising, the Gardish-e-Falak Pendant captures the beauty of a spiral of light. Tapered baguette-cut diamonds radiate outward like sunbeams, while sweeping lines of round brilliant diamonds trace a graceful spiral toward the centre. At its heart, a bezel-set round brilliant diamond shines like a guiding star. A wide bail set with baguette and round diamonds crowns the medallion. Crafted in 14K white gold, it's a true statement piece for weddings, galas, and life's grandest celebrations.",
+      "image": "assets/catalog/images/pendants/nnp135-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp135-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp135-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp135-top-wtgold.jpeg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp135-pres-gold.png",
+          "top": "assets/catalog/images/pendants/nnp135-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp135-pres-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp135-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp135-pres-wtgold.jpeg",
+          "top": "assets/catalog/images/pendants/nnp135-top-wtgold.jpeg"
+        }
+      },
+      "tag": "NNP135"
+    },
+    {
+      "id": "nnp139",
+      "categoryId": "pendent",
+      "name": "Qasr-e-Noor Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 2.065 g\nBaguette diamond weight: 0.23 ct\nRound diamond weight: 0.67 ct\nTotal diamond weight: 0.90 ct\nSetting: illusion-set centre with double halo\nDesign: octagonal double-halo pendant\nBail: elongated, diamond-set\n\nBold in geometry and rich in brilliance, the Qasr-e-Noor Pendant combines vintage-inspired elegance with modern sparkle. At its heart, baguette-cut and round brilliant diamonds are set together to create the look of a larger emerald-cut diamond. Two octagonal halos of round brilliant diamonds surround it, separated by an open space that adds depth and lets light flow through. An elongated diamond-set bail completes the striking design. Crafted in 14K white gold, it brings refined glamour to evening wear, celebrations, and special moments.",
+      "image": "assets/catalog/images/pendants/nnp139-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp139-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp139-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp139-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp139-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp139-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp139-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp139-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp139-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp139-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp139-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp139-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp139-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP139"
+    },
+    {
+      "id": "nnp152",
+      "categoryId": "pendent",
+      "name": "Mohar-e-Shahi Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 1.975 g\nBaguette diamond weight: 0.10 ct\nRound diamond weight: 0.67 ct\nTotal diamond weight: 0.77 ct\nSetting: illusion-set centre with double halo\nDesign: rectangular double-halo pendant\nBail: diamond-set\n\nClassic in shape and rich in brilliance, the Mohar-e-Shahi Pendant is designed to look like far more than its size. At its centre, baguette-cut and round brilliant diamonds are set together to create the look of a larger emerald-cut diamond. Around it sits a double halo of round brilliant diamonds, adding depth and sparkle, and a diamond-set bail completes the design. Crafted in 14K white gold, this elegant pendant works for everyday wear, office looks, and special occasions, and makes a lovely gift.",
+      "image": "assets/catalog/images/pendants/nnp152-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp152-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp152-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp152-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp152-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp152-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp152-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp152-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp152-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp152-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp152-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp152-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp152-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP152"
+    },
+    {
+      "id": "nnp173",
+      "categoryId": "pendent",
+      "name": "Mehr-o-Mah Pendant",
+      "desc": "Metal: white gold\nGold weight: 11.100 g\nSetting: pavé and cluster with halo\nDesign: layered oval pendant with suspended centre\nBail: diamond-set\n\nRich in detail and full of movement, the Mehr-o-Mah Pendant is a layered masterpiece of light and texture. An outer oval frame pavé-set with round brilliant diamonds encloses a twisted rope-textured oval of polished gold. At the centre hangs an oval cluster of diamonds framed by a sparkling halo. The inner elements move gently with every step, catching the light from every angle, and a diamond-set bail completes the look. Crafted in white gold with a finely finished open gallery, this pendant brings regal elegance to celebrations, evenings out, and special occasions.",
+      "image": "assets/catalog/images/pendants/nnp173-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp173-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp173-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp173-top-wtgold.jpg"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp173-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp173-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp173-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp173-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp173-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp173-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp173-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp173-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp173-top-wtgold.jpg"
+        }
+      },
+      "tag": "NNP173"
+    },
+    {
+      "id": "nnp174",
+      "categoryId": "pendent",
+      "name": "Do Jahan Pendant",
+      "desc": "Metal: 14K white gold\nTotal diamond weight: 1.06 ct\nSetting: pavé\nDesign: double-circle pendant\nBail: diamond-set\n\nGraceful and full of meaning, the Do Jahan Pendant brings together two diamond circles in one harmonious design. A smaller circle pavé-set with round brilliant diamonds sits over a larger diamond-lined circle, symbolising connection, unity, and togetherness. A diamond-set bail adds a finishing touch of sparkle. Crafted in white gold, it's a meaningful gift for anniversaries and special milestones and an elegant piece for everyday wear.",
+      "image": "assets/catalog/images/pendants/nnp174-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp174-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp174-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp174-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp174-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp174-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp174-top-gold.png"
+        },
+        "rsgold": {
+          "pres": "assets/catalog/images/pendants/nnp174-pres-rsgold.png",
+          "side": "assets/catalog/images/pendants/nnp174-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp174-top-rsgold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp174-pres-wtgold.jpg",
+          "side": "assets/catalog/images/pendants/nnp174-side-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp174-top-wtgold.png"
+        }
+      },
+      "tag": "NNP174"
+    },
+    {
+      "id": "nnp175",
+      "categoryId": "pendent",
+      "name": "Shahi Jhoomar Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 3.920 g\nCentre diamond weight: 0.50 ct\nAccent diamond weight: 1.58 ct\nTotal diamond weight: 2.08 ct\nSetting: halo centre with pavé and prong-set accents\nDesign: circular pendant with suspended centre diamond\nBail: diamond-set\n\nElegant and enchanting, the Shahi Jhoomar Pendant is designed to capture light with every movement. At its heart, a 0.50 ct round brilliant diamond in a sparkling halo hangs freely inside a circular frame of pavé-set diamonds, swaying gently like a chandelier drop. Below it, a crescent of larger round brilliant diamonds adds depth and glamour, and a diamond-set bail completes the design. Crafted in 14K white gold, this pendant brings radiant sophistication to festive occasions, evening events, and treasured celebrations.",
+      "image": "assets/catalog/images/pendants/nnp175-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp175-top-gold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp175-top-wtgold.jpg",
+        "rsgold": "assets/catalog/images/pendants/nnp175-top-rsgold.png"
+      },
+      "views": {
+        "gold": {
+          "pres": "assets/catalog/images/pendants/nnp175-pres-gold.png",
+          "side": "assets/catalog/images/pendants/nnp175-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp175-top-gold.png"
+        },
+        "wtgold": {
+          "pres": "assets/catalog/images/pendants/nnp175-pres-wtgold.jpg",
+          "top": "assets/catalog/images/pendants/nnp175-top-wtgold.jpg"
+        },
+        "rsgold": {
+          "side": "assets/catalog/images/pendants/nnp175-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp175-top-rsgold.png"
+        }
+      },
+      "tag": "NNP175"
+    },
+    {
+      "id": "nnp19",
+      "categoryId": "pendent",
+      "name": "Gul-e-Almas Pendant",
+      "desc": "Metal: 14K white gold\nGold weight: 9.630 g\nBaguette diamond weight: 1.30 ct\nRound diamond weight: 1.78 ct\nTotal diamond weight: 3.08 ct\nSetting: cluster centre with channel-set baguettes and pavé\nDesign: swirl rose medallion pendant\nBail: diamond-set\n\nOpulent and mesmerising, the Gul-e-Almas Pendant captures the beauty of a rose unfolding in light. Overlapping bands of baguette-cut diamonds, each edged with round brilliant diamonds, swirl gracefully around a central cluster of round diamonds, creating depth, movement, and dazzling sparkle. A diamond-set bail crowns the medallion. Crafted in 14K white gold, this statement pendant brings regal glamour to weddings, receptions, and grand celebrations.",
+      "image": "assets/catalog/images/pendants/nnp19-top-gold.png",
+      "metals": {
+        "gold": "assets/catalog/images/pendants/nnp19-top-gold.png",
+        "rsgold": "assets/catalog/images/pendants/nnp19-top-rsgold.png",
+        "wtgold": "assets/catalog/images/pendants/nnp19-top-wtgold.png"
+      },
+      "views": {
+        "gold": {
+          "side": "assets/catalog/images/pendants/nnp19-side-gold.png",
+          "top": "assets/catalog/images/pendants/nnp19-top-gold.png"
+        },
+        "rsgold": {
+          "side": "assets/catalog/images/pendants/nnp19-side-rsgold.png",
+          "top": "assets/catalog/images/pendants/nnp19-top-rsgold.png"
+        },
+        "wtgold": {
+          "side": "assets/catalog/images/pendants/nnp19-side-wtgold.png",
+          "top": "assets/catalog/images/pendants/nnp19-top-wtgold.png"
+        }
+      },
+      "tag": "NNP19"
     },
     {
       "id": "ring-classic",
