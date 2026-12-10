@@ -3,7 +3,7 @@
  * Optional: set ga4MeasurementId (or window.NIZAM_GA4_ID) for direct gtag.js without GTM.
  */
 export const ANALYTICS_CONFIG = {
-  gtmContainerId: 'GTM-MKGMH5PJ',
+  gtmContainerId: 'GTM-NT9XH2C2',
   ga4MeasurementId: '' as string,
   debugInDev: true,
 } as const;

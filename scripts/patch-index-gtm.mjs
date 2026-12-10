@@ -6,7 +6,7 @@ const html = `<!doctype html>
   <!-- Google Tag Manager -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    window.NIZAM_GTM_ID = 'GTM-MKGMH5PJ';
+    window.NIZAM_GTM_ID = 'GTM-NT9XH2C2';
     function gtag() {
       dataLayer.push(arguments);
     }
@@ -14,7 +14,7 @@ const html = `<!doctype html>
     gtag('js', new Date());
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MKGMH5PJ"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NT9XH2C2"></script>
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <title>Nizam Jewellers | Diamond &amp; Gold Jewellery in Mira Road</title>
@@ -61,7 +61,7 @@ const html = `<!doctype html>
   <!-- Google Tag Manager (noscript) -->
   <noscript>
     <iframe
-      src="https://www.googletagmanager.com/ns.html?id=GTM-MKGMH5PJ"
+      src="https://www.googletagmanager.com/ns.html?id=GTM-NT9XH2C2"
       height="0"
       width="0"
       style="display: none; visibility: hidden"
@@ -77,4 +77,4 @@ const html = `<!doctype html>
 const target = 'src/index.html';
 fs.writeFileSync(`${target}.new`, html);
 fs.renameSync(`${target}.new`, target);
-console.log('Installed GTM-MKGMH5PJ in', target);
+console.log('Installed GTM-NT9XH2C2 in', target);
