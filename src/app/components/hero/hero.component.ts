@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, AfterViewInit, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CollectionCategoryCardComponent } from '../collection-category-card/collection-category-card.component';
 import { CatalogProduct, ProductCategory } from '../../data/product-catalog.model';
@@ -24,9 +24,7 @@ export interface HeroGallerySlide {
  imports: [CommonModule, RouterLink, CollectionCategoryCardComponent]
 })
 
-export class HeroComponent implements OnInit, AfterViewInit {
-  @ViewChild('videoRef') videoRef!: ElementRef<HTMLVideoElement>;
-
+export class HeroComponent implements OnInit {
   private readonly catalog = inject(ProductCatalogService);
 
   products: ProductCategory[] = [...PRODUCT_CATEGORIES];
@@ -110,17 +108,6 @@ export class HeroComponent implements OnInit, AfterViewInit {
       image: p.image,
       name: p.name,
     }));
-  }
-
-  ngAfterViewInit(): void {
-    const video = this.videoRef.nativeElement;
-
-    video.muted = true;
-    video.volume = 0;
-
-    video.play().catch(() => {
-      /* autoplay blocked */
-    });
   }
 
   currentIndex = 0;

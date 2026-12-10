@@ -19,6 +19,7 @@
     "catalog:refresh:full": "npm run catalog:import && npm run catalog:refresh && npm run catalog:optimize:jewelry && npm run catalog:generate",
     "images:optimize": "node scripts/optimize-catalog-images.mjs && node scripts/optimize-catalog-images.mjs --root=src/assets/images",
     "images:og": "node scripts/make-og-image.mjs",
+    "images:favicon": "node scripts/make-favicon.mjs",
     "catalog:audit-views": "node scripts/audit-catalog-views.mjs",
     "catalog:sanity": "node scripts/sanity-catalog-images.mjs",
     "catalog:audit": "node scripts/audit-product-catalog.mjs",
@@ -66,6 +67,7 @@
     "postcss": "^8.5.8",
     "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
+    "to-ico": "^1.1.5",
     "typescript": "~5.4.2"
   }
 }
