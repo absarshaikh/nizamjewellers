@@ -66,6 +66,22 @@ export class ProductCatalogService {
     return catalogAssetUrl(path);
   }
 
+  /** Short blurb for product grid cards (avoids rendering full spec sheets). */
+  descPreview(desc?: string | null, maxLen = 140): string {
+    const text = (desc ?? '').trim();
+    if (!text) return '';
+    const storyIdx = text.indexOf('\n\n');
+    const lead =
+      storyIdx >= 0
+        ? text.slice(storyIdx + 2).trim()
+        : text
+            .split('\n')
+            .find((line) => line.trim() && !line.includes(':'))
+            ?.trim() ?? text.replace(/\s+/g, ' ');
+    if (lead.length <= maxLen) return lead;
+    return `${lead.slice(0, maxLen).trimEnd()}…`;
+  }
+
   private isApiRichCatalogRow(product: CatalogProduct): boolean {
     const image = product.image ?? '';
     return Boolean(product.views) || /^https?:\/\//i.test(image);
@@ -129,6 +145,7 @@ export class ProductCatalogService {
   }
 
   private static readonly catalogAssetCategories = new Set([
+    'ring',
     'bracelet',
     'bangle',
     'earring',

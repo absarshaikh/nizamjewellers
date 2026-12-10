@@ -6,16 +6,40 @@
  *   node scripts/optimize-catalog-images.mjs           # optimize
  *   node scripts/optimize-catalog-images.mjs --dry-run # report only
  *   node scripts/optimize-catalog-images.mjs --webp    # PNG/JPEG → WebP (then run catalog:generate)
+ *   node scripts/optimize-catalog-images.mjs --only=rings,earrings
+ *   node scripts/optimize-catalog-images.mjs --root src/assets/images
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
+import { CATALOG_IMAGE_FOLDERS } from './catalog-image-folders.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
-const imagesRoot = path.join(root, 'src/assets/catalog/images');
+
+function resolveImagesRoot() {
+  const rootArg = process.argv.find((a) => a.startsWith('--root='));
+  if (rootArg) {
+    const rel = rootArg.slice('--root='.length);
+    return path.resolve(root, rel);
+  }
+  return path.join(root, 'src/assets/catalog/images');
+}
+
+const imagesRoot = resolveImagesRoot();
+
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const onlyFolders = onlyArg
+  ? new Set(
+      onlyArg
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean),
+    )
+  : null;
 
 const ARGS = new Set(process.argv.slice(2));
 const DRY_RUN = ARGS.has('--dry-run');
@@ -142,11 +166,27 @@ async function runPool(files, worker) {
   return results;
 }
 
-const files = walk(imagesRoot);
+let files = walk(imagesRoot);
+if (onlyFolders?.size) {
+  files = files.filter((filePath) => {
+    const rel = path.relative(imagesRoot, filePath);
+    const folder = rel.split(path.sep)[0]?.toLowerCase() ?? '';
+    return onlyFolders.has(folder);
+  });
+}
+
+const folderHint = onlyFolders?.size
+  ? ` [${[...onlyFolders].join(', ')}]`
+  : '';
 console.log(
-  `${DRY_RUN ? '[dry-run] ' : ''}Optimizing ${files.length} images (max ${MAX_PX}px)` +
+  `${DRY_RUN ? '[dry-run] ' : ''}Optimizing ${files.length} images${folderHint} (max ${MAX_PX}px)` +
     (TO_WEBP ? ', converting PNG/JPEG → WebP' : ''),
 );
+if (onlyFolders?.size && files.length === 0) {
+  console.warn(
+    `No files matched --only. Folders: ${CATALOG_IMAGE_FOLDERS.join(', ')}`,
+  );
+}
 
 const results = await runPool(files, optimizeOne);
 

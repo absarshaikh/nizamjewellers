@@ -26,6 +26,7 @@ export class FooterComponent {
 
   socialLinkOpensNewTab(platform: 'instagram' | 'facebook'): boolean {
     const url = SITE_CONTACT.social[platform];
-    return !!url && url !== '#' && url.startsWith('http');
+    const href = String(url);
+    return href !== '#' && href.startsWith('http');
   }
 }

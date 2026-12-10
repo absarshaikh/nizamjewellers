@@ -3,8 +3,8 @@
 }
 
 .story-sections {
-  background: linear-gradient(180deg, #071a2f 0%, #0a2038 50%, #071a2f 100%);
-  color: #e6f1ff;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #efe6d6 50%, var(--color-bg) 100%);
+  color: var(--color-text);
   padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem)
     clamp(4rem, 8vw, 6rem);
 }
@@ -29,10 +29,11 @@
 
 .story-title {
   margin: 0;
-  font-family: var(--font-brand);
+  font-family: var(--font-serif);
   font-size: var(--text-page-title);
+  font-weight: 600;
   line-height: var(--leading-tight);
-  color: var(--color-gold);
+  color: var(--color-gold-heading);
 }
 
 .story-lead {
@@ -68,7 +69,7 @@
 
 .story-block--alt {
   .story-grid {
-    background: rgba(10, 32, 56, 0.55);
+    background: #fbf8f2;
   }
 }
 
@@ -85,8 +86,9 @@
   align-items: center;
   padding: clamp(1rem, 3vw, 1.75rem);
   border-radius: 16px;
-  border: 1px solid rgba(198, 161, 91, 0.12);
-  background: rgba(7, 26, 47, 0.4);
+  border: 1px solid rgba(156, 122, 43, 0.18);
+  background: var(--color-surface);
+  box-shadow: 0 8px 28px rgba(43, 31, 26, 0.06);
 }
 
 .story-grid--reverse {
@@ -107,7 +109,7 @@
   max-height: min(280px, 42vw);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 32px rgba(43, 31, 26, 0.18);
 
   img {
     display: block;
@@ -132,7 +134,7 @@
 .story-copy {
   h3 {
     margin: 0.35rem 0 0.75rem;
-    color: var(--color-gold);
+    color: var(--color-gold-heading);
     font-family: var(--font-serif);
     font-size: var(--text-xl);
     font-weight: 600;
@@ -142,7 +144,8 @@
   p {
     margin: 0 0 0.85rem;
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
+    font-weight: 400;
     line-height: var(--leading-relaxed);
   }
 
@@ -156,11 +159,11 @@
   color: var(--color-gold-soft);
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--letter-spacing-eyebrow);
 }
 
 .story-highlight {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(43, 31, 26, 0.9) !important;
   font-weight: 500;
 }
 
@@ -182,15 +185,16 @@
   strong {
     display: block;
     margin-bottom: 0.2rem;
-    color: #e6f1ff;
-    font-size: 0.9rem;
+    color: var(--color-text);
+    font-size: var(--text-base);
     font-weight: 600;
   }
 
   span {
     display: block;
-    color: rgba(230, 241, 255, 0.68);
-    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
     line-height: 1.55;
   }
 }
@@ -202,9 +206,9 @@
   margin-top: 1.5rem;
   padding: 0.75rem 1.35rem;
   border-radius: 8px;
-  background: #d4af37;
-  color: #071a2f;
-  font-size: 0.875rem;
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
+  font-size: var(--text-base);
   font-weight: 600;
   text-decoration: none;
   transition:

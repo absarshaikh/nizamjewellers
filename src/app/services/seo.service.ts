@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { absoluteUrl, SITE_CONTACT } from '../data/site-contact';
+import { absoluteUrl, SITE_CONTACT, SITE_SEO } from '../data/site-contact';
 
 export type PageSeo = {
   title: string;
@@ -14,9 +14,8 @@ export type PageSeo = {
 };
 
 const DEFAULT_SEO: PageSeo = {
-  title: 'Nizam Jewellers | Gold, Diamond & Silver Jewellery in Mumbai',
-  description:
-    'Nizam Jewellers — custom gold, diamond and silver jewellery in Mumbai. GIA-certified diamonds, in-house craftsmanship, WhatsApp quotes and secure delivery.',
+  title: `Nizam Jewellers | Diamond & Gold Jewellery in ${SITE_SEO.shortLocality}`,
+  description: SITE_SEO.defaultDescription,
   path: '',
 };
 
@@ -38,13 +37,25 @@ export class SeoService {
     this.title.setTitle(merged.title);
 
     this.meta.updateTag({ name: 'description', content: merged.description });
-    this.meta.updateTag({ name: 'robots', content: merged.noIndex ? 'noindex, nofollow' : 'index, follow' });
+    this.meta.updateTag({
+      name: 'robots',
+      content: merged.noIndex ? 'noindex, nofollow' : 'index, follow',
+    });
+
+    this.meta.updateTag({ name: 'geo.region', content: 'IN-MH' });
+    this.meta.updateTag({ name: 'geo.placename', content: SITE_SEO.shortLocality });
+    this.meta.updateTag({
+      name: 'geo.position',
+      content: `${SITE_CONTACT.geo.latitude};${SITE_CONTACT.geo.longitude}`,
+    });
 
     this.meta.updateTag({ property: 'og:title', content: merged.title });
     this.meta.updateTag({ property: 'og:description', content: merged.description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:locale', content: 'en_IN' });
 
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: merged.title });
     this.meta.updateTag({ name: 'twitter:description', content: merged.description });
     this.meta.updateTag({ name: 'twitter:image', content: image });
@@ -73,8 +84,21 @@ export class SeoService {
     } else if (path === '') {
       this.apply(DEFAULT_SEO);
     } else {
-      this.apply({ ...DEFAULT_SEO, path });
+      this.apply({ ...DEFAULT_SEO, path, noIndex: true });
     }
+  }
+
+  applyProductsCategory(categoryId: string, categoryLabel: string): void {
+    if (categoryId === 'all') {
+      this.apply({ ...ROUTE_SEO['products'], path: 'products' });
+      return;
+    }
+    const label = categoryLabel.toLowerCase();
+    this.apply({
+      title: `Diamond ${label} — 14K gold | Nizam Jewellers ${SITE_SEO.shortLocality}`,
+      description: `Shop ${label} in 14K gold with GIA-certified diamonds. BIS hallmark jeweller in ${SITE_SEO.locationLabel}. Enquire on WhatsApp for pricing.`,
+      path: 'products',
+    });
   }
 
   private setCanonicalLink(href: string): void {
@@ -91,29 +115,32 @@ export class SeoService {
   }
 }
 
+const loc = SITE_SEO.locationLabel;
+const area = SITE_SEO.shortLocality;
+
 const ROUTE_SEO: Record<string, Omit<PageSeo, 'path'>> = {
   products: {
-    title: 'Jewellery Collection | Nizam Jewellers Mumbai',
-    description: 'Browse rings, pendants, necklaces, bangles and custom gold and diamond designs. Enquire on WhatsApp for pricing.',
+    title: `Jewellery Collection | Nizam Jewellers ${area}`,
+    description: `Browse diamond rings, earrings, necklaces, pendants, bracelets and bangles in 14K gold. GIA-certified stones, hallmark gold — workshop in ${loc}. WhatsApp quotes.`,
   },
   'custom-design': {
-    title: 'Custom Jewellery Design | Nizam Jewellers',
-    description: 'Share your design idea — metal, stone and occasion. We craft bespoke pieces in-house in Mumbai.',
+    title: `Custom Jewellery Design | Nizam Jewellers ${area}`,
+    description: `Design bespoke engagement rings, pendants and gold diamond jewellery in ${loc}. Share your idea; our in-house workshop crafts made-to-order pieces. WhatsApp consultation.`,
   },
   'try-diamond': {
-    title: 'Try Diamond Sizes Online | Nizam Jewellers',
-    description: 'Visualise carat sizes before you visit. Then enquire on WhatsApp for a personalised quote.',
+    title: `Try Diamond Sizes Online | Nizam Jewellers ${area}`,
+    description: `See true diamond carat sizes on your screen before you visit our ${area} showroom. Calibrate with your card, then enquire on WhatsApp for a quote.`,
   },
   faq: {
-    title: 'FAQ | Nizam Jewellers',
-    description: 'Hallmarking, orders, delivery and WhatsApp quotes — common questions answered.',
+    title: `FAQ — Hallmark, Orders & Delivery | Nizam Jewellers ${area}`,
+    description: `Answers about BIS hallmark gold, GIA diamonds, custom orders, delivery and WhatsApp quotes from Nizam Jewellers in ${loc}.`,
   },
   about: {
-    title: 'About Us | Nizam Jewellers Mumbai',
-    description: 'Family jewellers crafting gold, diamond and silver pieces with in-house artisans and certified stones.',
+    title: `About Us — Workshop Jewellers | Nizam Jewellers ${area}`,
+    description: `Over 20 years crafting gold and diamond jewellery in ${loc}. GIA-certified diamonds, BIS-registered hallmark gold, insured delivery.`,
   },
   contact: {
-    title: 'Contact & Visit | Nizam Jewellers Mumbai',
-    description: 'Showroom hours, location and WhatsApp. Reach Nizam Jewellers for appointments and enquiries.',
+    title: `Contact & Visit | Nizam Jewellers ${area}`,
+    description: `Visit our showroom in ${loc}. Hours, directions, phone and WhatsApp for appointments and jewellery enquiries near Mira Bhayandar.`,
   },
 };

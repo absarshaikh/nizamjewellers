@@ -15,14 +15,14 @@
   </div>
 
   <div class="hero-content">
-    <p class="type-eyebrow hero-eyebrow">Mumbai · Workshop to you</p>
+    <p class="type-eyebrow hero-eyebrow">Mira Road · Workshop to you</p>
 
     <h1 class="NizamJw text-hero text-gold hero-title">
       Nizam Jewellers
     </h1>
 
     <p class="type-lead hero-tagline">
-      Crafted in our workshop. No showroom markup.
+      Crafted in our Mira Road workshop. No showroom markup.
     </p>
 
     <div class="hero-actions">
@@ -47,16 +47,28 @@
   <div class="flex transition-transform duration-700"
        [style.transform]="'translateX(-' + currentIndex * (100 / itemsPerView) + '%)'">
 
-    <div *ngFor="let img of images"
-         [style.minWidth.%]="100 / itemsPerView"
-         class="flex-shrink-0">
-
-      <div class="px-3">
-        <img [src]="img"
-             class="gallery-slide-img" alt="" />
+    @for (slide of gallerySlides; track slide.productId) {
+      <div
+        [style.minWidth.%]="100 / itemsPerView"
+        class="flex-shrink-0"
+      >
+        <div class="px-3">
+          <a
+            class="gallery-slide-link"
+            [routerLink]="['/product', slide.productId]"
+            [attr.aria-label]="'View ' + slide.name"
+          >
+            <img
+              class="gallery-slide-img"
+              [src]="assetUrl(slide.image)"
+              [alt]="slide.name"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
       </div>
-
-    </div>
+    }
 
   </div>
 

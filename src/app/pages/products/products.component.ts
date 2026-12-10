@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CatalogProduct } from '../../data/product-catalog.model';
 import { CATEGORY_FILTERS } from '../../data/products.data';
 import { ProductCatalogService } from '../../services/product-catalog.service';
+import { SeoService } from '../../services/seo.service';
 
 @Component({
   selector: 'app-products',
@@ -14,6 +15,7 @@ import { ProductCatalogService } from '../../services/product-catalog.service';
 })
 export class ProductsComponent implements OnInit {
   readonly catalog = inject(ProductCatalogService);
+  private readonly seo = inject(SeoService);
 
   readonly filters = CATEGORY_FILTERS;
   activeCategory = 'all';
@@ -54,16 +56,20 @@ export class ProductsComponent implements OnInit {
     this.applyFilter();
   }
 
+  trackProduct(_index: number, item: CatalogProduct): string {
+    return item.id;
+  }
+
   private applyFilter(): void {
     if (this.activeCategory === 'all') {
       this.filteredProducts = this.allProducts;
       this.categoryHeading = 'All';
-      return;
+    } else {
+      this.filteredProducts = this.allProducts.filter(
+        (p) => p.categoryId === this.activeCategory,
+      );
+      this.categoryHeading = this.catalog.getCategoryLabel(this.activeCategory);
     }
-
-    this.filteredProducts = this.allProducts.filter(
-      (p) => p.categoryId === this.activeCategory,
-    );
-    this.categoryHeading = this.catalog.getCategoryLabel(this.activeCategory);
+    this.seo.applyProductsCategory(this.activeCategory, this.categoryHeading);
   }
 }

@@ -21,8 +21,12 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
 const imagesRoot = path.join(root, 'src/assets/catalog/images');
-const outFile = path.join(root, 'src/assets/catalog/products.json');
-const overridesFile = path.join(root, 'src/assets/catalog/product-overrides.json');
+const outFile =
+  process.env.CATALOG_OUT?.trim() ||
+  path.join(root, 'src/assets/catalog/products.json');
+const overridesFile =
+  process.env.OVERRIDES_IN?.trim() ||
+  path.join(root, 'src/assets/catalog/product-overrides.json');
 const baselineFile = path.join(
   root,
   'src/assets/catalog/catalog-baseline-products.json',
@@ -52,6 +56,9 @@ const METAL_SUFFIX = {
   wtgold: 'wtgold',
   rsgold: 'rsgold',
 };
+
+/** Products removed from the live catalog (no regenerate / baseline merge). */
+const EXCLUDED_PRODUCT_IDS = new Set(['necklace-minimal', 'necklace-statement']);
 
 const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 const METAL_PATTERN = /^(.+)-(gold|wtgold|rsgold)$/i;
@@ -237,7 +244,7 @@ function defaultCategories() {
       id: 'pendent',
       name: 'Pendants',
       desc: 'Diamond pendants in 14K gold — from heirloom halos to two-tone contemporary silhouettes.',
-      image: 'assets/catalog/images/pendants/nap78.png',
+      image: 'assets/catalog/images/pendants/nnp131.png',
     },
     {
       id: 'bangle',
@@ -248,8 +255,8 @@ function defaultCategories() {
     {
       id: 'necklace',
       name: 'Necklace',
-      desc: '',
-      image: 'assets/images/product/chain.jpg',
+      desc: 'Diamond necklaces in 14K gold — tennis lines, link chains, and statement strands from the Nizam workshop collection.',
+      image: 'assets/catalog/images/necklaces/nnk38.png',
     },
     {
       id: 'earring',
@@ -271,9 +278,9 @@ for (const p of baseline) {
 for (const p of fromImages) {
   mergedById.set(p.id, p);
 }
-const products = [...mergedById.values()].sort((a, b) =>
-  a.id.localeCompare(b.id),
-);
+const products = [...mergedById.values()]
+  .filter((p) => !EXCLUDED_PRODUCT_IDS.has(p.id))
+  .sort((a, b) => a.id.localeCompare(b.id));
 
 const payload = {
   version: 1,
@@ -283,7 +290,10 @@ const payload = {
 };
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
-fs.writeFileSync(outFile, JSON.stringify(payload, null, 2), 'utf8');
+// Write-then-rename: Windows dev server / IDE handles can block opening products.json directly.
+const tmpFile = `${outFile}.new`;
+fs.writeFileSync(tmpFile, JSON.stringify(payload, null, 2), 'utf8');
+fs.renameSync(tmpFile, outFile);
 
 console.log(`Wrote ${products.length} products → ${toPosix(path.relative(root, outFile))}`);
 if (products.length === 0) {

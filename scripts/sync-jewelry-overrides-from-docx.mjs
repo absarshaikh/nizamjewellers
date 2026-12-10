@@ -1,20 +1,61 @@
 /**
- * Merge earring/pendant copy from Downloads docx into product-overrides.json
- * Run: node scripts/sync-jewelry-overrides-from-docx.mjs
+ * Merge jewelry copy from Downloads docx + rings PDF into product-overrides.json
+ * Run: npm run catalog:sync-docx
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { inflateRawSync } from 'zlib';
+import { loadRingsFromPdf } from './parse-rings-pdf.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
-const overridesFile = path.join(root, 'src/assets/catalog/product-overrides.json');
+const overridesFile =
+  process.env.OVERRIDES_OUT?.trim() ||
+  path.join(root, 'src/assets/catalog/product-overrides.json');
+const downloads = path.join(process.env.USERPROFILE ?? '', 'Downloads');
+
+function resolveFirst(candidates) {
+  return candidates.find((p) => fs.existsSync(p));
+}
 
 const DOCX_FILES = [
-  path.join(process.env.USERPROFILE ?? '', 'Downloads', 'EARRINGS', 'EARRINGS', 'EARRINGS.docx'),
-  path.join(process.env.USERPROFILE ?? '', 'Downloads', 'PENDANT', 'PENDANT', 'PENDANT.docx'),
+  {
+    label: 'earrings',
+    path: resolveFirst([
+      path.join(downloads, 'EARRINGS.docx'),
+      path.join(downloads, 'EARRINGS', 'EARRINGS', 'EARRINGS.docx'),
+    ]),
+  },
+  {
+    label: 'pendants',
+    path: resolveFirst([
+      path.join(downloads, 'PENDANT.docx'),
+      path.join(downloads, 'PENDANT', 'PENDANT', 'PENDANT.docx'),
+    ]),
+  },
+  {
+    label: 'bracelets',
+    path: resolveFirst([
+      path.join(downloads, 'BRACELET.docx'),
+      path.join(downloads, 'BRACELETS', 'BRACELETS', 'BRACELET.docx'),
+    ]),
+  },
+  {
+    label: 'bangles',
+    path: resolveFirst([
+      path.join(downloads, 'BANGLE DETAILS.docx'),
+      path.join(downloads, 'BANGLES', 'BANGLES', 'BANGLE DETAILS.docx'),
+    ]),
+  },
+  {
+    label: 'necklaces',
+    path: resolveFirst([
+      path.join(downloads, 'NECKLACES.docx'),
+      path.join(downloads, 'NECKLACES', 'NECKLACES', 'NECKLACES.docx'),
+    ]),
+  },
 ];
 
 const MANUAL_SKU_BY_TITLE = {
@@ -118,12 +159,14 @@ const existing = fs.existsSync(overridesFile)
   : {};
 
 let added = 0;
-for (const docx of DOCX_FILES) {
-  if (!fs.existsSync(docx)) {
-    console.warn('Missing', docx);
+
+for (const { label, path: docxPath } of DOCX_FILES) {
+  if (!docxPath) {
+    console.warn(`Missing ${label} docx`);
     continue;
   }
-  const products = parseProducts(docxParagraphs(docx));
+  console.log(`\n${label}: ${docxPath}`);
+  const products = parseProducts(docxParagraphs(docxPath));
   for (const p of products) {
     existing[p.id] = { ...existing[p.id], name: p.name, tag: p.tag, desc: p.desc };
     added++;
@@ -131,5 +174,13 @@ for (const docx of DOCX_FILES) {
   }
 }
 
+const rings = await loadRingsFromPdf();
+console.log(`\nrings pdf: ${rings.length} products`);
+for (const p of rings) {
+  existing[p.id] = { ...existing[p.id], name: p.name, tag: p.tag, desc: p.desc };
+  added++;
+  console.log('OK', p.id, p.name);
+}
+
 fs.writeFileSync(overridesFile, JSON.stringify(existing, null, 2) + '\n', 'utf8');
-console.log(`\nUpdated ${added} products in product-overrides.json`);
+console.log(`\nUpdated ${added} override entries in product-overrides.json`);

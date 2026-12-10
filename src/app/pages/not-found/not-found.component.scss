@@ -6,14 +6,14 @@
   justify-content: center;
   text-align: center;
   padding: 4rem 1.5rem 6rem;
-  background: linear-gradient(180deg, #020c1b 0%, #0a1628 100%);
-  color: #e2e8f0;
+  background: linear-gradient(180deg, #efe6d6 0%, var(--color-bg) 100%);
+  color: var(--color-text);
 }
 
 .not-found .type-lead {
   max-width: 28rem;
   margin: 1rem auto 2rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .not-found-actions {
@@ -35,13 +35,13 @@
 }
 
 .btn-primary {
-  background: #d4af37;
-  color: #0a1628;
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
 }
 
 .btn-secondary {
   border: 1px solid #d4af37;
-  color: #d4af37;
+  color: var(--color-gold-text);
 }
 
 .btn-primary:hover,

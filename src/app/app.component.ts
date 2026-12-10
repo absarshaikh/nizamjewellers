@@ -7,6 +7,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { ContactFloatComponent } from './components/contact-float/contact-float.component';
 import { SiteSchemaService } from './services/site-schema.service';
 import { SeoService } from './services/seo.service';
+import { AnalyticsService } from './services/analytics.service';
 
 @Component({
   selector: 'app-root',
@@ -21,14 +22,17 @@ export class AppComponent implements OnInit {
   constructor(
     private siteSchema: SiteSchemaService,
     private seo: SeoService,
+    private analytics: AnalyticsService,
     private router: Router,
   ) {
+    this.analytics.init();
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
         this.isAdmin = event.urlAfterRedirects.startsWith('/admin');
         document.body.classList.toggle('admin-mode', this.isAdmin);
         this.seo.forRoute(event.urlAfterRedirects);
+        this.analytics.trackPageView(event.urlAfterRedirects);
       });
   }
 

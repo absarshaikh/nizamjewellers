@@ -10,7 +10,14 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #e6f1ff;
+  color: #f3ede2;
+
+  /* Text sits on the darkened video, not the ivory page */
+  --color-text: #f3ede2;
+  --color-text-muted: rgba(243, 237, 226, 0.82);
+  --color-text-subtle: rgba(243, 237, 226, 0.6);
+  --color-gold-soft: #d9b968;
+  --color-gold-text: #d4af37;
 }
 
 .hero-media {
@@ -33,14 +40,14 @@
   background:
     linear-gradient(
       180deg,
-      rgba(7, 26, 47, 0.55) 0%,
-      rgba(7, 26, 47, 0.35) 40%,
-      rgba(7, 26, 47, 0.75) 100%
+      rgba(43, 31, 26, 0.55) 0%,
+      rgba(43, 31, 26, 0.35) 40%,
+      rgba(43, 31, 26, 0.75) 100%
     ),
     radial-gradient(
       ellipse 80% 60% at 50% 45%,
       transparent 0%,
-      rgba(2, 12, 27, 0.45) 100%
+      rgba(30, 21, 18, 0.45) 100%
     );
 }
 
@@ -94,9 +101,9 @@
 }
 
 .hero-btn--primary {
-  background: #d4af37;
-  color: #071a2f;
-  border: 1px solid #d4af37;
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
+  border: 1px solid var(--color-gold-fill);
 
   &:hover {
     background: #e4c04a;
@@ -105,9 +112,9 @@
 }
 
 .hero-btn--ghost {
-  background: rgba(7, 26, 47, 0.35);
-  color: #e6f1ff;
-  border: 1px solid rgba(230, 241, 255, 0.45);
+  background: rgba(43, 31, 26, 0.35);
+  color: #f3ede2;
+  border: 1px solid rgba(243, 237, 226, 0.45);
   backdrop-filter: blur(6px);
 
   &:hover {
@@ -144,7 +151,7 @@
 /* ----- Image strip below banner ----- */
 
 .hero-gallery {
-  background: #071a2f;
+  background: var(--color-bg);
   padding: 1.5rem 0 2rem;
 }
 
@@ -154,12 +161,31 @@
   padding: 0 0.5rem;
 }
 
+.gallery-slide-link {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover .gallery-slide-img,
+  &:focus-visible .gallery-slide-img {
+    transform: scale(1.03);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold, #c6a15b);
+    outline-offset: 3px;
+  }
+}
+
 .gallery-slide-img {
   width: 100%;
   height: clamp(10rem, 28vw, 17.5rem);
   object-fit: cover;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
 }
 
 .hero-gallery-inner button {

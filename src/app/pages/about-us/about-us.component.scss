@@ -1,7 +1,7 @@
 .about-section {
   padding: 80px 20px;
-  background: #020c1b;
-  color: #cbd5e1;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .about-container {
@@ -15,14 +15,15 @@
 
 /* BRAND */
 .brand-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-brand);
   font-size: var(--text-3xl);
-  color: #ffffff;
+  font-weight: 400;
+  color: var(--color-gold-heading);
 }
 
 .tagline {
   font-size: var(--text-lg);
-  color: #d4af37;
+  color: var(--color-gold-text);
   margin-bottom: 20px;
   font-weight: 500;
 }
@@ -35,7 +36,7 @@
 
 /* HIGHLIGHT */
 .highlight {
-  color: #D4AF37;
+  color: var(--color-gold-text);
   font-weight: 500;
 }
 
@@ -43,7 +44,7 @@
 .closing {
   margin-top: 10px;
   font-weight: 500;
-  color: #ffffff;
+  color: var(--color-text);
 }
 
 .about-visual {

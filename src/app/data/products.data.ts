@@ -31,7 +31,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     id: 'pendent',
     name: 'Pendants',
     desc: 'Diamond pendants in 14K gold — from heirloom halos to two-tone contemporary silhouettes.',
-    image: 'assets/catalog/images/pendants/nap78.png',
+    image: 'assets/catalog/images/pendants/nnp131.png',
   },
   {
     id: 'bangle',
@@ -42,8 +42,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
     id: 'necklace',
     name: 'Necklace',
-    desc: '',
-    image: 'assets/images/product/chain.jpg',
+    desc: 'Diamond necklaces in 14K gold — tennis lines, link chains, and statement strands from the Nizam workshop collection.',
+    image: 'assets/catalog/images/necklaces/nnk38.png',
   },
   {
     id: 'earring',
@@ -68,20 +68,6 @@ export const PRODUCT_CATALOG: CatalogProduct[] = [
     name: 'Halo Diamond Ring',
     desc: 'Micro-set halo for extra sparkle and presence.',
     image: 'assets/images/product/ring.jpg',
-  },
-  {
-    id: 'necklace-minimal',
-    categoryId: 'necklace',
-    name: 'Minimal Link Necklace',
-    desc: 'Lightweight necklace for daily wear or layering.',
-    image: 'assets/images/product/chain.jpg',
-  },
-  {
-    id: 'necklace-statement',
-    categoryId: 'necklace',
-    name: 'Statement Gold Necklace',
-    desc: 'Heavier links with a confident, premium look.',
-    image: 'assets/images/product/chain.jpg',
   },
 ];
 

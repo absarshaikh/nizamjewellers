@@ -1,38 +1,61 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
-import { CustomDesignComponent } from './pages/custom-design/custom-design.component';
-import { ProductDetailComponent } from './components/product-details/product-details.component';
-import { DiamondTryComponent } from './pages/diamond-try/diamond-try.component';
-import { AboutComponent } from './pages/about-us/about-us.component';
-import { FaqComponent } from './faq/faq.component';
-import { ProductsComponent } from './pages/products/products.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { ContactComponent } from './pages/contact/contact.component';
-import { AdminLoginComponent } from './pages/admin/admin-login.component';
-import { AdminLayoutComponent } from './pages/admin/admin-layout.component';
-import { AdminProductsComponent } from './pages/admin/admin-products.component';
-import { AdminProductFormComponent } from './pages/admin/admin-product-form.component';
-import { adminAuthGuard } from './guards/admin-auth.guard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'products', component: ProductsComponent },
-  { path: 'custom-design', component: CustomDesignComponent },
-  { path: 'product/:id', component: ProductDetailComponent },
-  { path: 'try-diamond', component: DiamondTryComponent },
-  { path: 'faq', component: FaqComponent },
-  { path: 'about', component: AboutComponent },
-  { path: 'contact', component: ContactComponent },
-  { path: 'admin/login', component: AdminLoginComponent },
+  {
+    path: 'products',
+    loadComponent: () =>
+      import('./pages/products/products.component').then((m) => m.ProductsComponent),
+  },
+  {
+    path: 'custom-design',
+    loadComponent: () =>
+      import('./pages/custom-design/custom-design.component').then(
+        (m) => m.CustomDesignComponent,
+      ),
+  },
+  {
+    path: 'product/:id',
+    loadComponent: () =>
+      import('./components/product-details/product-details.component').then(
+        (m) => m.ProductDetailComponent,
+      ),
+  },
+  {
+    path: 'try-diamond',
+    loadComponent: () =>
+      import('./pages/diamond-try/diamond-try.component').then(
+        (m) => m.DiamondTryComponent,
+      ),
+  },
+  {
+    path: 'faq',
+    loadComponent: () => import('./faq/faq.component').then((m) => m.FaqComponent),
+  },
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./pages/about-us/about-us.component').then((m) => m.AboutComponent),
+  },
+  {
+    path: 'contact',
+    loadComponent: () =>
+      import('./pages/contact/contact.component').then((m) => m.ContactComponent),
+  },
+  {
+    path: 'admin/login',
+    loadComponent: () =>
+      import('./pages/admin/admin-login.component').then((m) => m.AdminLoginComponent),
+  },
   {
     path: 'admin',
-    component: AdminLayoutComponent,
-    canActivate: [adminAuthGuard],
-    children: [
-      { path: '', component: AdminProductsComponent },
-      { path: 'products/new', component: AdminProductFormComponent },
-      { path: 'products/:id', component: AdminProductFormComponent },
-    ],
+    loadChildren: () =>
+      import('./pages/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
-  { path: '**', component: NotFoundComponent },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

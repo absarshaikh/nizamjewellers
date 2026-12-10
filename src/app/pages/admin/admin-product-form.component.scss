@@ -1,9 +1,9 @@
 .back a {
-  color: #0a192f;
+  color: var(--color-bg);
 }
 
 h1 {
-  color: #0a192f;
+  color: var(--color-bg);
   margin: 0.5rem 0 1.25rem;
 }
 
@@ -49,8 +49,8 @@ img {
 
 button {
   align-self: flex-start;
-  background: #0a192f;
-  color: #d4af37;
+  background: var(--color-bg);
+  color: var(--color-gold-text);
   border: 0;
   border-radius: 8px;
   padding: 0.7rem 1.2rem;

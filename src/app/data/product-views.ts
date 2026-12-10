@@ -86,7 +86,19 @@ function slidesForMetal(
     }
   }
 
-  return slides;
+  return dedupeSlidesByUrl(slides);
+}
+
+/** One carousel dot per distinct image (listing/top fallback must not duplicate pres). */
+function dedupeSlidesByUrl(slides: ProductGallerySlide[]): ProductGallerySlide[] {
+  const seen = new Set<string>();
+  const out: ProductGallerySlide[] = [];
+  for (const slide of slides) {
+    if (seen.has(slide.url)) continue;
+    seen.add(slide.url);
+    out.push(slide);
+  }
+  return out;
 }
 
 export function gallerySlidesForColor(

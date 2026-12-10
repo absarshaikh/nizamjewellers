@@ -1,5 +1,18 @@
-.nav-glow {
-  box-shadow: 0 2px 20px rgba(31, 111, 235, 0.2);
+.nav-logo {
+  display: block;
+  height: 3.35rem;
+  width: auto;
+  max-width: min(14rem, 52vw);
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 1px 1px rgba(43, 31, 26, 0.12));
+}
+
+@media (min-width: 1024px) {
+  .nav-logo {
+    height: 4rem;
+    max-width: 15rem;
+  }
 }
 
 // .mobile-link {
@@ -7,12 +20,12 @@
 
 //   padding: 14px 4px;
 
-//   color: rgba(255, 255, 255, 0.82);
+//   color: rgba(43, 31, 26, 0.82);
 
 //   font-size: var(--text-base);
 //   font-weight: 500;
 
-//   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+//   border-bottom: 1px solid rgba(43, 31, 26, 0.07);
 
 //   transition:
 //     color 0.25s ease,
@@ -20,7 +33,7 @@
 // }
 
 // .mobile-link:hover {
-//   color: #d4af37;
+//   color: var(--color-gold-text);
 //   padding-left: 10px;
 // }
 
@@ -32,7 +45,7 @@
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(43, 31, 26, 0.9);
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
@@ -42,12 +55,12 @@
 }
 
 .nav-link:hover {
-  color: #d4af37;
+  color: var(--color-gold-text);
   transform: translateY(-1px);
 }
 
 .nav-link--highlight {
-  color: #d4af37;
+  color: var(--color-gold-text);
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 55, 0.55);
@@ -56,18 +69,18 @@
 
 .nav-link--highlight:hover {
   background: rgba(212, 175, 55, 0.2);
-  color: #f0d878;
+  color: var(--color-gold-text);
 }
 
 .nav-link--active {
-  color: #d4af37;
+  color: var(--color-gold-text);
   font-weight: 600;
 }
 
 .nav-link--highlight.nav-link--active {
   background: rgba(212, 175, 55, 0.28);
   border-color: rgba(212, 175, 55, 0.85);
-  color: #f0d878;
+  color: var(--color-gold-text);
 }
 
 
@@ -77,12 +90,12 @@
   display: block;
   text-decoration: none;
   padding: 14px 4px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(43, 31, 26, 0.85);
 
   font-size: var(--text-base);
   font-weight: 500;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(43, 31, 26, 0.07);
 
   transition:
     color 0.25s ease,
@@ -90,7 +103,7 @@
 }
 
 .mobile-link:hover {
-  color: #d4af37;
+  color: var(--color-gold-text);
   padding-left: 10px;
 }
 
@@ -99,7 +112,7 @@
 }
 
 .mobile-link--active {
-  color: #d4af37;
+  color: var(--color-gold-text);
   padding-left: 10px;
   font-weight: 600;
 }

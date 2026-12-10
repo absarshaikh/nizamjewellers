@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogProduct } from '../../data/product-catalog.model';
 import { RING_SIZE_CHART, RING_SIZE_GUIDE } from '../../data/ring-size.data';
-import { whatsAppUrl } from '../../data/site-contact';
+import { SITE_SEO, whatsAppUrl } from '../../data/site-contact';
+import { SiteSchemaService } from '../../services/site-schema.service';
 import { ProductGallerySlide } from '../../data/product-views';
 import { ProductCatalogService } from '../../services/product-catalog.service';
 import { WhatsappRequestService } from '../../services/whatsapp-request.service';
 import { SeoService } from '../../services/seo.service';
+import { AnalyticsService } from '../../services/analytics.service';
 import { finalize } from 'rxjs';
 
 @Component({
@@ -22,6 +24,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   private readonly catalog = inject(ProductCatalogService);
   private readonly whatsappRequest = inject(WhatsappRequestService);
   private readonly seo = inject(SeoService);
+  private readonly siteSchema = inject(SiteSchemaService);
+  private readonly analytics = inject(AnalyticsService);
 
   quoteSending = false;
 
@@ -115,15 +119,26 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       ];
     }
     this.activeSlideIndex = 0;
-    this.preloadGallerySlides(this.gallerySlides);
+    this.preloadSlideWindow(this.activeSlideIndex);
     void this.showSlideImage(this.currentSlideUrl);
   }
 
-  private preloadGallerySlides(slides: ProductGallerySlide[]): void {
-    for (const slide of slides) {
-      if (slide.url) {
-        this.preloadUrl(slide.url);
-      }
+  /** Preload only the active slide and neighbors (not every metal/view at once). */
+  private preloadSlideWindow(centerIndex: number): void {
+    const slides = this.gallerySlides;
+    if (!slides.length) return;
+    const n = slides.length;
+    const indices =
+      n <= 3
+        ? slides.map((_, i) => i)
+        : [
+            centerIndex,
+            (centerIndex - 1 + n) % n,
+            (centerIndex + 1) % n,
+          ];
+    for (const i of indices) {
+      const url = slides[i]?.url;
+      if (url) this.preloadUrl(url);
     }
   }
 
@@ -182,6 +197,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.activeSlideIndex =
       (this.activeSlideIndex - 1 + this.gallerySlides.length) %
       this.gallerySlides.length;
+    this.preloadSlideWindow(this.activeSlideIndex);
     this.syncSlideImage();
   }
 
@@ -189,12 +205,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     if (this.gallerySlides.length <= 1) return;
     this.activeSlideIndex =
       (this.activeSlideIndex + 1) % this.gallerySlides.length;
+    this.preloadSlideWindow(this.activeSlideIndex);
     this.syncSlideImage();
   }
 
   goToSlide(index: number): void {
     if (index < 0 || index >= this.gallerySlides.length) return;
     this.activeSlideIndex = index;
+    this.preloadSlideWindow(this.activeSlideIndex);
     this.syncSlideImage();
   }
 
@@ -264,13 +282,28 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       .filter(Boolean)
       .join('\n');
 
+    this.analytics.trackEvent('generate_lead', {
+      lead_type: 'product_inquiry',
+      item_id: this.catalogId,
+      item_name: this.selectedProduct.name,
+      item_category: this.categoryLabel,
+    });
+
     this.quoteSending = true;
     this.whatsappRequest
       .submit(form)
       .pipe(finalize(() => (this.quoteSending = false)))
       .subscribe({
-        next: (res) => this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl),
-        error: () => this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackMessage)),
+        next: (res) =>
+          this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl, {
+            source: 'product_inquiry',
+            item_id: this.catalogId,
+          }),
+        error: () =>
+          this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackMessage), {
+            source: 'product_inquiry_fallback',
+            item_id: this.catalogId,
+          }),
       });
   }
 
@@ -289,14 +322,27 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       this.refreshGallery();
       const desc =
         catalogItem.desc?.trim() ||
-        `${catalogItem.name} — ${this.categoryLabel} at Nizam Jewellers, Mumbai. Enquire on WhatsApp for pricing.`;
+        `${catalogItem.name} — ${this.categoryLabel} in 14K gold at Nizam Jewellers, ${SITE_SEO.locationLabel}. Enquire on WhatsApp for pricing.`;
+      const description = desc.slice(0, 160);
       this.seo.apply({
-        title: `${catalogItem.name} | Nizam Jewellers`,
-        description: desc.slice(0, 160),
+        title: `${catalogItem.name} | Nizam Jewellers ${SITE_SEO.shortLocality}`,
+        description,
         path: `product/${id}`,
         ...(catalogItem.image.startsWith('http')
           ? { imageUrl: catalogItem.image }
           : { imagePath: catalogItem.image }),
+      });
+      this.siteSchema.setProductSchema({
+        id,
+        name: catalogItem.name,
+        description: desc,
+        imagePath: catalogItem.image,
+        category: this.categoryLabel,
+      });
+      this.analytics.trackEvent('view_item', {
+        item_id: id,
+        item_name: catalogItem.name,
+        item_category: this.categoryLabel,
       });
       return;
     }
@@ -308,7 +354,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.refreshGallery();
     this.seo.apply({
       title: 'Jewellery Piece | Nizam Jewellers',
-      description: 'View design details and enquire on WhatsApp for a personalised quote from Nizam Jewellers, Mumbai.',
+      description: `View design details and enquire on WhatsApp for a personalised quote from Nizam Jewellers, ${SITE_SEO.locationLabel}.`,
       path: `product/${id}`,
       imagePath: this.selectedProduct.image,
     });
@@ -316,6 +362,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     document.body.style.overflow = '';
+    this.siteSchema.clearProductSchema();
   }
 
   showSizeGuide = false;

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductCategory } from '../../data/product-catalog.model';
+import { catalogAssetUrl } from '../../utils/catalog-asset-url';
 
 @Component({
   selector: 'app-collection-category-card',
@@ -11,5 +12,6 @@ import { ProductCategory } from '../../data/product-catalog.model';
   host: { class: 'collection-category-host' },
 })
 export class CollectionCategoryCardComponent {
+  readonly imageUrl = catalogAssetUrl;
   @Input({ required: true }) category!: ProductCategory;
 }

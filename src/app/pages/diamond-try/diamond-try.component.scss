@@ -1,7 +1,7 @@
 .try-page {
   padding: 1.25rem clamp(1rem, 4vw, 2rem) 3.5rem;
-  background: #071a2f;
-  color: #e6f1ff;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .breadcrumb {
@@ -11,10 +11,10 @@
   justify-content: center;
   margin-bottom: 1rem;
   font-size: var(--text-sm);
-  color: rgba(230, 241, 255, 0.55);
+  color: rgba(43, 31, 26, 0.55);
 
   a {
-    color: #c6a15b;
+    color: var(--color-gold-text);
     text-decoration: none;
 
     &:hover {
@@ -32,18 +32,19 @@
 .title {
   margin: 0 0 0.5rem;
   font-family: var(--font-serif);
-  font-size: var(--text-2xl);
+  font-size: var(--text-page-title);
   font-weight: 600;
+  color: var(--color-gold-heading);
 }
 
 .subtitle {
   margin: 0;
   font-size: var(--text-base);
   line-height: 1.55;
-  color: rgba(230, 241, 255, 0.7);
+  color: rgba(43, 31, 26, 0.7);
 
   strong {
-    color: #fff;
+    color: var(--color-text);
   }
 }
 
@@ -52,7 +53,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #d4af37;
+  color: var(--color-gold-text);
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
@@ -134,7 +135,7 @@
 }
 
 .card-label {
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -175,8 +176,8 @@
   padding: 0.85rem 1.25rem;
   border: none;
   border-radius: 8px;
-  background: #d4af37;
-  color: #071a2f;
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
   font-weight: 600;
   cursor: pointer;
 
@@ -274,7 +275,7 @@
   text-underline-offset: 2px;
 
   &:hover {
-    color: #d4af37;
+    color: var(--color-gold-text);
   }
 }
 
@@ -317,7 +318,7 @@
 .live-ct {
   font-size: var(--text-xl);
   font-weight: 600;
-  color: #d4af37;
+  color: var(--color-gold-text);
 }
 
 .live-label {
@@ -342,7 +343,7 @@
     radial-gradient(ellipse 65% 48% at 10% 82%, rgba(0, 0, 0, 0.38), transparent 48%),
     repeating-linear-gradient(
       118deg,
-      rgba(255, 255, 255, 0.045) 0 1px,
+      rgba(43, 31, 26, 0.045) 0 1px,
       transparent 1px 4px
     ),
     repeating-linear-gradient(
@@ -352,14 +353,14 @@
     ),
     linear-gradient(165deg, #1c5d8c 0%, #0e4569 38%, #0a3250 72%, #071f32 100%);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 2px 0 rgba(43, 31, 26, 0.14),
     inset 0 -16px 32px rgba(0, 0, 0, 0.42),
     0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
 .preview-stage {
   padding: 1.25rem 1rem;
-  background: #071a2f;
+  background: var(--color-bg);
   display: flex;
   justify-content: center;
   min-height: 300px;
@@ -377,7 +378,7 @@
   min-height: 280px;
   padding: 2rem 1.25rem 1.25rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(43, 31, 26, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -508,7 +509,7 @@
 
 .slider {
   width: 100%;
-  accent-color: #d4af37;
+  accent-color: var(--color-gold-text);
 }
 
 .shape-selector {
@@ -544,7 +545,7 @@
 
 .shape-buttons button.active,
 .shape-buttons button:hover {
-  border-color: #d4af37;
+  border-color: var(--color-gold-text);
   background: #fffbeb;
   color: #92400e;
 }
@@ -578,7 +579,7 @@
 
 .cut-pick.active,
 .cut-pick:hover {
-  border-color: #d4af37;
+  border-color: var(--color-gold-text);
   background: #fffbeb;
 }
 
@@ -601,7 +602,7 @@
 
 .velvet-surface--mini {
   border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(43, 31, 26, 0.1);
 }
 
 .velvet-surface--gem {
@@ -620,7 +621,7 @@
 }
 
 .cut-pick__label {
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: #334155;
   line-height: 1.15;
@@ -638,7 +639,7 @@
   h2 {
     margin: 0 0 0.5rem;
     font-size: var(--text-lg);
-    color: #e6f1ff;
+    color: var(--color-text);
   }
 }
 
@@ -646,14 +647,14 @@
   margin: 0 auto 1rem;
   max-width: 36rem;
   font-size: var(--text-sm);
-  color: rgba(230, 241, 255, 0.65);
+  color: rgba(43, 31, 26, 0.65);
   line-height: 1.5;
 }
 
 .cuts-chart-panel__velvet {
   padding: 1.25rem clamp(0.5rem, 3vw, 1.5rem);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(43, 31, 26, 0.08);
 }
 
 .cuts-chart-panel__img {
@@ -714,7 +715,7 @@
 }
 
 .gem-cell.active {
-  border-color: #d4af37;
+  border-color: var(--color-gold-text);
   background: rgba(255, 255, 255, 0.55);
 }
 
@@ -751,7 +752,7 @@
   text-align: center;
   font-size: var(--text-xs);
   line-height: 1.55;
-  color: rgba(230, 241, 255, 0.45);
+  color: var(--color-text-subtle);
 }
 
 @media (max-width: 900px) {

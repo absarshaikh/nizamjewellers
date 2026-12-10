@@ -1,8 +1,10 @@
 <nav
   class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
-  [ngClass]="isScrolled
-    ? 'bg-[#0A192F]/95 backdrop-blur-md shadow-lg'
-    : 'bg-transparent'">
+  [ngClass]="
+    isScrolled
+      ? 'nav-bar--scrolled bg-[#F6F0E6]/98 backdrop-blur-md shadow-md'
+      : 'nav-bar--top bg-[#F6F0E6]/92 backdrop-blur-sm'
+  ">
 
   <!-- NAVBAR CONTAINER -->
   <div
@@ -17,7 +19,11 @@
       <img
         src="assets/images/NJlogo.png"
         alt="Nizam Jewellers"
-        class="h-10 w-auto">
+        class="nav-logo"
+        width="291"
+        height="178"
+        decoding="async"
+      />
 
     </a>
 
@@ -86,7 +92,7 @@
     ========================== -->
     <button
       type="button"
-      class="lg:hidden text-white text-3xl leading-none"
+      class="lg:hidden text-textPrimary text-3xl leading-none"
       (click)="toggleMobileMenu()"
       aria-label="Toggle navigation menu">
 
@@ -103,7 +109,7 @@
   ========================== -->
   <div
     *ngIf="mobileMenuOpen"
-    class="lg:hidden bg-[#0A192F]/98 backdrop-blur-md border-t border-white/10">
+    class="lg:hidden bg-[#F6F0E6]/98 backdrop-blur-md border-t border-black/10">
 
     <div
       class="px-6 py-5 flex flex-col gap-1">

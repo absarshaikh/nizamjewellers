@@ -39,8 +39,8 @@
 
 .float-btn--call {
   display: none;
-  background: linear-gradient(145deg, #d4af37, #b8962e);
-  color: #0a1628;
+  background: linear-gradient(145deg, var(--color-gold-fill), #b8962e);
+  color: var(--color-on-gold);
 }
 
 .float-label {

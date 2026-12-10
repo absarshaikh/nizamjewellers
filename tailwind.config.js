@@ -5,11 +5,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: '#0A192F',
-        navyLight: '#112240',
-        gold: '#D4AF37',
-        textPrimary: '#E6F1FF',
-        textSecondary: '#8892B0',
+        navy: '#F6F0E6',
+        navyLight: '#FFFFFF',
+        gold: '#B8902C',
+        textPrimary: '#2B1F1A',
+        textSecondary: '#6B5D52',
         accentBlue: '#1F6FEB'
       }
     },

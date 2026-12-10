@@ -10,7 +10,7 @@
     <p class="type-eyebrow">Collections</p>
     <h1 class="type-page-title">Our Products</h1>
     <p class="type-lead">
-      Browse designs by category, then customise metal, purity, diamond type, and size on the detail page.
+      Browse designs by category from our Mira Road workshop — then customise metal, purity, diamond type, and size on the detail page.
     </p>
   </header>
 
@@ -32,17 +32,28 @@
   </p>
 
   <div class="catalog-grid" *ngIf="filteredProducts.length; else emptyState">
-    <article class="catalog-card" *ngFor="let item of filteredProducts">
+    <article
+      class="catalog-card"
+      *ngFor="let item of filteredProducts; trackBy: trackProduct"
+    >
       <a [routerLink]="['/product', item.id]" class="catalog-card-link">
         <div class="catalog-image">
-          <img [src]="catalog.assetUrl(item.image)" [alt]="item.name" loading="lazy" decoding="async" />
+          <img
+            [src]="catalog.assetUrl(item.image)"
+            [alt]="item.name"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            width="480"
+            height="480"
+          />
           <span class="catalog-tag" *ngIf="item.tag">{{ item.tag }}</span>
         </div>
 
         <div class="catalog-body">
           <p class="catalog-category">{{ getCategoryLabel(item.categoryId) }}</p>
           <h2>{{ item.name }}</h2>
-          <p class="catalog-desc">{{ item.desc }}</p>
+          <p class="catalog-desc">{{ catalog.descPreview(item.desc) }}</p>
           <span class="catalog-cta">View &amp; customise →</span>
         </div>
       </a>

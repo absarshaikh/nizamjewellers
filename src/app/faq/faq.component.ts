@@ -33,6 +33,13 @@ export class FaqComponent {
 
     {
       category: 'General',
+      question: 'Where is your showroom?',
+      answer:
+        'Our workshop and showroom are in Mira Road, Thane, Maharashtra — in the Mumbai metropolitan area. See the Contact page for hours, directions, and WhatsApp.'
+    },
+
+    {
+      category: 'General',
       question: 'Do you manufacture your jewellery?',
       answer:
         'Yes. We take pride in our manufacturing process and create our jewellery through skilled craftsmanship, from initial design through finishing and polishing.'

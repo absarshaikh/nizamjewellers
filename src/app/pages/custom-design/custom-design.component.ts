@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { whatsAppUrl } from '../../data/site-contact';
 import { WhatsappRequestService } from '../../services/whatsapp-request.service';
+import { AnalyticsService } from '../../services/analytics.service';
 
 export interface CustomDesignForm {
   fullName: string;
@@ -31,6 +32,7 @@ export interface CustomDesignForm {
 })
 export class CustomDesignComponent implements OnDestroy {
   private readonly whatsappRequest = inject(WhatsappRequestService);
+  private readonly analytics = inject(AnalyticsService);
 
   submitted = false;
   sending = false;
@@ -255,17 +257,27 @@ export class CustomDesignComponent implements OnDestroy {
       formData.append('image', this.referenceFile, this.referenceFile.name);
     }
 
+    this.analytics.trackEvent('generate_lead', {
+      lead_type: 'custom_design',
+      piece_type: this.form.pieceType,
+      metal: this.form.metal,
+    });
+
     this.sending = true;
     this.whatsappRequest
       .submit(formData)
       .pipe(finalize(() => (this.sending = false)))
       .subscribe({
         next: (res) => {
-          this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl);
+          this.whatsappRequest.openWhatsApp(res.data.whatsappShareUrl, {
+            source: 'custom_design',
+          });
           this.submitted = true;
         },
         error: () => {
-          this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackLines.join('\n')));
+          this.whatsappRequest.openWhatsApp(whatsAppUrl(fallbackLines.join('\n')), {
+            source: 'custom_design_fallback',
+          });
           this.submitted = true;
         },
       });

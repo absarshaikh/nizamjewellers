@@ -19,12 +19,15 @@ src/assets/catalog/images/rings/
 ```bash
 npm run catalog:import
 npm run catalog:sync-docx
+# Necklaces: Downloads/NECKLACES/NECKLACES/{NNK38,…} + NECKLACES.docx
 ```
 
 3. Optimize images (resize + compress; keeps same filenames):
 
 ```bash
 npm run catalog:optimize
+# Or catalog + hero/product images under src/assets/images:
+npm run images:optimize
 ```
 
 Optional WebP conversion (smaller files; then regenerate JSON):
@@ -51,6 +54,8 @@ npm run catalog:generate
 | Metal variants | `{id}-gold.png`, `{id}-wtgold.png`, `{id}-rsgold.png` (front / pres) |
 | View variants | `{id}-pres-gold`, `{id}-side-wtgold`, `{id}-top-rsgold` (carousel) |
 | Listing image | `{id}.jpg` or first pres / white-gold file |
+
+**Do not use** workshop JPEGs with spec text on the photo (`IMG_*`, `*1000x1000*`, `*SIDE-D*`, etc.). Use clean renders like `NNBK55 SIDE-W.jpg` / `PRES-Y.png`. Import skips spec filenames; run `npm run catalog:purge-spec` to remove them from Downloads and refresh the catalog.
 
 ## API shape (same as `products.json`)
 

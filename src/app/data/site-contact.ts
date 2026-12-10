@@ -1,12 +1,20 @@
 /**
  * Single source for phone, address, and public site URL (SEO, footer, WhatsApp).
- * Update these when the shop details or custom domain change.
+ * Update streetAddress and maps URLs when you pin the exact shop on Google Maps.
  */
 export const SITE_CONTACT = {
   brandName: 'Nizam Jewellers',
-  city: 'Mumbai',
+  /** Locality for SEO and schema (Google Business should match). */
+  city: 'Mira Road',
+  district: 'Thane',
   region: 'Maharashtra',
   country: 'IN',
+
+  /** Human-readable location for footer and contact (keep NAP consistent everywhere). */
+  localityDisplay: 'Mira Road, Thane, Maharashtra',
+
+  /** Add shop / building line when ready — shown in schema streetAddress. */
+  streetAddress: 'Mira Road',
 
   /** Display format */
   phoneDisplay: '+91 86554 31567',
@@ -34,16 +42,22 @@ export const SITE_CONTACT = {
   bisGuidelinesUrl:
     'https://www.bis.gov.in/wp-content/uploads/2024/01/Revised-Guidelines-for-JEWELLERS-Jan-24.pdf',
 
-  addressLine1: 'Mumbai',
-  addressLine2: 'Maharashtra, India',
-  postalCode: '',
+  /** @deprecated Use streetAddress + localityDisplay in templates */
+  addressLine1: 'Mira Road',
+  addressLine2: 'Thane, Maharashtra, India',
+  postalCode: '401107',
 
-  /** Google Maps “Share → Embed” iframe src — replace with your showroom embed */
+  geo: {
+    latitude: 19.2814,
+    longitude: 72.8692,
+  },
+
+  /** Replace with Google Maps Share link for your exact showroom when available. */
   mapsEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609823277!2d72.74109995762731!3d19.08219784058543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648caf!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30132.5!2d72.8692!3d19.2814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b3f3b3b3b3b3%3A0x0!2sMira%20Road%2C%20Thane%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
 
   mapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Mumbai%2C%20Maharashtra%2C%20India',
+    'https://www.google.com/maps/search/?api=1&query=Mira+Road%2C+Thane%2C+Maharashtra%2C+India',
 
   hours: [
     { days: 'Mon – Sat', time: '10:00 AM – 8:00 PM' },
@@ -64,7 +78,16 @@ export const SITE_CONTACT = {
     instagram: '#',
     facebook: '#',
   },
-};
+} as const;
+
+/** For meta titles and descriptions */
+export const SITE_SEO = {
+  shortLocality: 'Mira Road',
+  locationLabel: 'Mira Road, Thane, Maharashtra',
+  metroLabel: 'Mumbai Metropolitan Region',
+  defaultDescription:
+    'BIS-registered jeweller in Mira Road, Thane — custom 14K gold and GIA-certified diamond jewellery. In-house workshop, WhatsApp quotes and secure delivery.',
+} as const;
 
 export function whatsAppUrl(text?: string): string {
   const msg = text ?? SITE_CONTACT.defaultWhatsAppMessage;
@@ -74,5 +97,5 @@ export function whatsAppUrl(text?: string): string {
 export function absoluteUrl(path: string): string {
   const base = SITE_CONTACT.siteUrl.replace(/\/$/, '');
   const p = path.startsWith('/') ? path : `/${path}`;
-  return `${base}${p}`;
+  return p === '/' ? base : `${base}${p}`;
 }

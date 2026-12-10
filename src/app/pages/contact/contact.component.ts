@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { SITE_CONTACT, whatsAppUrl } from '../../data/site-contact';
 import { ContactService, ContactFormPayload } from '../../services/contact.service';
+import { AnalyticsService } from '../../services/analytics.service';
 
 @Component({
   selector: 'app-contact',
@@ -38,7 +39,10 @@ export class ContactComponent {
   success = false;
   sending = false;
 
-  constructor(private contactService: ContactService) {}
+  constructor(
+    private contactService: ContactService,
+    private analytics: AnalyticsService,
+  ) {}
 
   submit(): void {
     this.formError = '';
@@ -84,6 +88,10 @@ export class ContactComponent {
       .pipe(finalize(() => (this.sending = false)))
       .subscribe({
         next: () => {
+          this.analytics.trackEvent('generate_lead', {
+            lead_type: 'contact_form',
+            subject: payload.subject,
+          });
           this.success = true;
           this.form = {
             name: '',

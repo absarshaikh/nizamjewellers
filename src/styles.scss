@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap');
-
 @font-face {
   font-family: 'Motterdam';
   src: url('/assets/motterdam-font/Motterdam-K74zp.ttf') format('truetype');
@@ -34,11 +32,22 @@
   --leading-normal: 1.6;
   --leading-relaxed: 1.75;
 
-  --color-text: #e6f1ff;
-  --color-text-muted: rgba(230, 241, 255, 0.72);
-  --color-text-subtle: rgba(230, 241, 255, 0.55);
-  --color-gold: #d4af37;
-  --color-gold-soft: #c6a15b;
+  --color-text: #2b1f1a;
+  --color-text-muted: rgba(43, 31, 26, 0.72);
+  --color-text-subtle: rgba(43, 31, 26, 0.55);
+  /* Gold roles: fill (buttons), heading (large type), text (labels/links on ivory) */
+  --color-gold-fill: #d4af37;
+  --color-gold-heading: #8a6b28;
+  --color-gold-text: #7d5f1c;
+  --color-on-gold: #2b1f1a;
+  --color-gold: var(--color-gold-fill);
+  --color-gold-soft: var(--color-gold-heading);
+  --letter-spacing-caps: 0.12em;
+  --letter-spacing-eyebrow: 0.2em;
+
+  /* Champagne ivory theme — keep in sync with navy / navyLight in tailwind.config.js */
+  --color-bg: #f6f0e6;
+  --color-surface: #ffffff;
 }
 
 html {
@@ -49,7 +58,7 @@ html {
 body {
   margin: 0;
   padding-top: 90px;
-  background: #071a2f;
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -105,7 +114,7 @@ input,
 select,
 textarea {
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
 }
 
 /* Brand script (logo / major titles) */
@@ -119,11 +128,11 @@ textarea {
 /* Reusable type roles */
 .type-eyebrow {
   margin: 0;
-  color: var(--color-gold-soft);
+  color: var(--color-gold-text);
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
   line-height: 1.4;
 }
@@ -137,11 +146,11 @@ textarea {
 
 .type-page-title {
   margin: 0;
-  font-family: var(--font-brand);
+  font-family: var(--font-serif);
   font-size: var(--text-page-title);
-  font-weight: 400;
+  font-weight: 600;
   line-height: var(--leading-tight);
-  color: var(--color-gold);
+  color: var(--color-gold-heading);
 }
 
 .type-section-title {
@@ -177,4 +186,17 @@ textarea {
 .fade-section.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Primary actions on gold fill */
+.btn-gold {
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
+  border: 1px solid var(--color-gold-fill);
+  font-weight: 600;
+
+  &:hover {
+    background: #e4c04a;
+    border-color: #e4c04a;
+  }
 }
