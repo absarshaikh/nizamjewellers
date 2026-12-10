@@ -12,8 +12,11 @@ function ensureDataDir() {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
+/** Must match `whatsappNumber` in src/app/data/site-contact.ts */
+const DEFAULT_WHATSAPP_NUMBER = '918655431567';
+
 function shopWhatsappNumber() {
-  return String(process.env.WHATSAPP_NUMBER || '918655431567').replace(/\D/g, '');
+  return String(process.env.WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
 }
 
 function publicSiteOrigin(req) {
@@ -38,7 +41,7 @@ function appendInquiry(record) {
 
 function buildProductInquiryMessage(fields, imageUrl) {
   return [
-    '🟡 Nizam Jewellers Inquiry',
+    'Nizam Jewellers Inquiry',
     '',
     `Name: ${fields.productName || '—'}`,
     `SKU: ${fields.sku || fields.productId || '—'}`,
@@ -57,7 +60,7 @@ function buildProductInquiryMessage(fields, imageUrl) {
 
 function buildCustomDesignMessage(fields, imageUrl) {
   return [
-    '🟡 Custom design request — Nizam Jewellers',
+    'Custom design request — Nizam Jewellers',
     '',
     `Name: ${fields.name || '—'}`,
     fields.phone ? `Phone: +91 ${fields.phone}` : '',

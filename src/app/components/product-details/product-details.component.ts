@@ -266,7 +266,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     form.append('productUrl', window.location.href);
 
     const fallbackMessage = [
-      '🟡 Nizam Jewellers Inquiry',
+      'Nizam Jewellers Inquiry',
       '',
       `Name: ${this.selectedProduct.name}`,
       `SKU: ${this.productSku}`,

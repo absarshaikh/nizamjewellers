@@ -213,7 +213,7 @@ export class CustomDesignComponent implements OnDestroy {
     }
 
     const fallbackLines = [
-      '🟡 Custom design request — Nizam Jewellers',
+      'Custom design request — Nizam Jewellers',
       '',
       `Name: ${name}`,
       `Phone: +91 ${phone}`,
