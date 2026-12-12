@@ -14,16 +14,43 @@
     </p>
   </header>
 
-  <div class="filter-row" role="tablist" aria-label="Product categories">
-    <button
-      type="button"
-      *ngFor="let filter of filters"
-      class="filter-chip"
-      [class.active]="activeCategory === filter.id"
-      (click)="selectCategory(filter.id)"
-    >
-      {{ filter.label }}
-    </button>
+  <div class="catalog-toolbar">
+    <div class="filter-row" role="tablist" aria-label="Product categories">
+      <button
+        type="button"
+        *ngFor="let filter of filters"
+        class="filter-chip"
+        [class.active]="activeCategory === filter.id"
+        (click)="selectCategory(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    </div>
+
+    <div class="catalog-search">
+      <label class="search-label" for="catalog-search-input">Search designs</label>
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input
+          id="catalog-search-input"
+          type="search"
+          class="search-input"
+          placeholder="Search…"
+          autocomplete="off"
+          [ngModel]="searchTerm"
+          (ngModelChange)="onSearchChange($event)"
+        />
+        <button
+          *ngIf="searchTerm"
+          type="button"
+          class="search-clear"
+          aria-label="Clear search"
+          (click)="clearSearch()"
+        >
+          ×
+        </button>
+      </div>
+    </div>
   </div>
 
   <p class="results-meta">
@@ -37,7 +64,7 @@
       *ngFor="let item of filteredProducts; trackBy: trackProduct"
     >
       <a [routerLink]="['/product', item.id]" class="catalog-card-link">
-        <div class="catalog-image">
+        <div class="catalog-image" appJewelleryShine>
           <img
             [src]="catalog.assetUrl(item.image)"
             [alt]="item.name"
@@ -48,6 +75,17 @@
             height="480"
           />
           <span class="catalog-tag" *ngIf="item.tag">{{ item.tag }}</span>
+          @if (colorMetalKeys(item).length) {
+            <span
+              class="catalog-colors"
+              [attr.title]="colorDotsTitle(item)"
+              aria-label="Available gold colours"
+            >
+              @for (metal of colorMetalKeys(item); track metal) {
+                <i class="catalog-color-dot" [ngClass]="colorDotClass(metal)"></i>
+              }
+            </span>
+          }
         </div>
 
         <div class="catalog-body">
@@ -62,10 +100,17 @@
 
   <ng-template #emptyState>
     <div class="empty-state">
-      <p>No designs in this category yet.</p>
-      <button type="button" class="filter-chip active" (click)="selectCategory('all')">
-        View all products
-      </button>
+      @if (searchTerm.trim()) {
+        <p>No designs match “{{ searchTerm.trim() }}”.</p>
+        <button type="button" class="filter-chip active" (click)="clearSearch()">
+          Clear search
+        </button>
+      } @else {
+        <p>No designs in this category yet.</p>
+        <button type="button" class="filter-chip active" (click)="selectCategory('all')">
+          View all products
+        </button>
+      }
     </div>
   </ng-template>
 

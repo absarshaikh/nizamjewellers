@@ -1,0 +1,55 @@
+<section
+  class="ring-assembly"
+  id="ring-assembly"
+  aria-label="How a ring is made"
+  [class.ring-assembly--static]="staticLayout"
+  [class.ring-assembly--done]="isComplete"
+>
+  <div class="ring-assembly__scroll" #scrollTrack>
+    <div class="ring-assembly__stage">
+      <div class="ring-assembly__copy">
+        <p class="type-eyebrow ring-assembly__eyebrow">How a ring is made</p>
+        <h2 class="ring-assembly__title">From rough diamond to your ring</h2>
+
+        <ol class="ring-assembly__steps">
+          @for (step of steps; track step.title; let i = $index) {
+            <li
+              [class.is-active]="stepActive(i)"
+              [class.is-dimmed]="stepDimmed(i)"
+            >
+              <strong>{{ step.title }}</strong>
+              <span>{{ step.detail }}</span>
+            </li>
+          }
+        </ol>
+
+        <div class="ring-assembly__actions">
+          <a routerLink="/custom-design" class="ring-assembly__btn ring-assembly__btn--primary">
+            Design your own
+          </a>
+          <a routerLink="/products" class="ring-assembly__btn ring-assembly__btn--ghost">
+            Browse designs
+          </a>
+        </div>
+
+        <p class="ring-assembly__note">
+          Scroll to watch the ring take shape — a 3D illustration of our process.
+        </p>
+      </div>
+
+      <div class="ring-assembly__visual">
+        <canvas #filmCanvas class="ring-assembly__canvas" aria-hidden="true"></canvas>
+        @if (staticLayout && showReplay) {
+          <button type="button" class="ring-assembly__replay" (click)="replay()">
+            ▶
+            <span>{{ isComplete ? 'Watch it being made' : 'Watch again' }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="ring-assembly__bar" aria-hidden="true">
+        <i [style.transform]="'scaleX(' + displayProgress + ')'"></i>
+      </div>
+    </div>
+  </div>
+</section>

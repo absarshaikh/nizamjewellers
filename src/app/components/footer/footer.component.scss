@@ -179,6 +179,22 @@
   border-bottom: 1px solid rgba(198, 161, 91, 0.15);
 }
 
+.footer-link-btn {
+  width: 100%;
+  padding: 0.45rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  color: #e8ddd0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-gold-fill);
+  }
+}
+
 .footer-explore a {
   display: flex;
   align-items: center;
@@ -218,6 +234,15 @@
   font-size: var(--text-xs);
   color: rgba(232, 221, 208, 0.55);
   text-align: left;
+}
+
+.footer-legal {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.footer-col__title--policies {
+  margin-top: 1.25rem;
 }
 
 .footer-bottom-mark {

@@ -1,19 +1,38 @@
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  text-decoration: none;
+}
+
 .nav-logo {
   display: block;
-  height: 3.35rem;
+  flex-shrink: 0;
+  height: clamp(2.2rem, 10vw, 2.6rem);
   width: auto;
-  max-width: min(14rem, 52vw);
-  object-fit: contain;
-  object-position: left center;
-  filter: drop-shadow(0 1px 1px rgba(43, 31, 26, 0.12));
+}
+
+.nav-brand__name {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 4.4vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.03em, 0.8vw, 0.08em);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-gold-text);
 }
 
 @media (min-width: 1024px) {
   .nav-logo {
-    height: 4rem;
-    max-width: 15rem;
+    height: 3rem;
+  }
+
+  .nav-brand__name {
+    font-size: 1.35rem;
   }
 }
+
 
 // .mobile-link {
 //   display: block;

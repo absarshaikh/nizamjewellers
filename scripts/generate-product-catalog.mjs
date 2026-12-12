@@ -55,14 +55,18 @@ const METAL_SUFFIX = {
   gold: 'gold',
   wtgold: 'wtgold',
   rsgold: 'rsgold',
+  wygold: 'wygold',
+  wrgold: 'wrgold',
+  ttgold: 'ttgold',
 };
 
 /** Products removed from the live catalog (no regenerate / baseline merge). */
 const EXCLUDED_PRODUCT_IDS = new Set(['necklace-minimal', 'necklace-statement']);
 
 const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
-const METAL_PATTERN = /^(.+)-(gold|wtgold|rsgold)$/i;
-const VIEW_METAL_PATTERN = /^(.+)-(pres|side|top)-(gold|wtgold|rsgold)$/i;
+const METAL_PATTERN = /^(.+)-(gold|wtgold|rsgold|wygold|wrgold|ttgold)$/i;
+const VIEW_METAL_PATTERN =
+  /^(.+)-(pres|side|top)-(gold|wtgold|rsgold|wygold|wrgold|ttgold)$/i;
 
 function toPosix(p) {
   return p.split(path.sep).join('/');
@@ -175,7 +179,14 @@ function buildCatalog() {
   const list = [...products.values()].sort((a, b) => a.id.localeCompare(b.id));
 
   const DISPLAY_VIEW_ORDER = ['top', 'side', 'pres'];
-  const METAL_ORDER = ['gold', 'wtgold', 'rsgold'];
+  const METAL_ORDER = [
+    'gold',
+    'wygold',
+    'wtgold',
+    'wrgold',
+    'rsgold',
+    'ttgold',
+  ];
 
   const pickDisplayForMetal = (views, metals, metal) => {
     const layer = views?.[metal];

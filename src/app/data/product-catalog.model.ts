@@ -5,7 +5,13 @@ export interface ProductCategory {
   image: string;
 }
 
-export type ProductMetalKey = 'gold' | 'wtgold' | 'rsgold';
+export type ProductMetalKey =
+  | 'gold'
+  | 'wtgold'
+  | 'rsgold'
+  | 'wygold'
+  | 'wrgold'
+  | 'ttgold';
 
 export type ProductView = 'pres' | 'side' | 'top';
 
@@ -13,6 +19,9 @@ export interface ProductMetalImages {
   gold?: string;
   wtgold?: string;
   rsgold?: string;
+  wygold?: string;
+  wrgold?: string;
+  ttgold?: string;
 }
 
 /** Per metal: front (pres), side, top — same shape the API can return as `views`. */

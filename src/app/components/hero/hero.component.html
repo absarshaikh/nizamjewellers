@@ -1,81 +1,204 @@
-<section class="hero-banner" aria-label="Welcome">
+<section
+  class="hero-slider"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Highlights"
+  (mouseenter)="pauseAutoplay()"
+  (mouseleave)="resumeAutoplay()"
+  (focusin)="pauseAutoplay()"
+  (focusout)="resumeAutoplay()"
+  (keydown)="onKeydown($event)"
+  tabindex="0"
+>
+  <h1 class="hero-sr-title">Nizam Jewellers — diamond jewellery made in Mira Road, Mumbai</h1>
 
-  <div class="hero-media">
-    <img
-      class="hero-image"
-      src="assets/images/hero-timeless-golden-brilliance.jpg"
-      alt="Nizam Jewellers — fine diamond jewellery. Timeless legacy, modern glow."
-      width="1920"
-      height="640"
-      fetchpriority="high"
-      decoding="async"
-    />
-  </div>
-
-  <h1 class="hero-sr-title">Nizam Jewellers</h1>
-
-  <div class="hero-actions-bar">
-    <p class="hero-actions-eyebrow type-eyebrow">Mira Road · Workshop to you</p>
-    <div class="hero-actions">
-      <a routerLink="/products" class="hero-btn hero-btn--primary">
-        Browse collections
-      </a>
-      <a routerLink="/try-diamond" class="hero-btn hero-btn--ghost">
-        Try diamond size
-      </a>
-      <a routerLink="/custom-design" class="hero-btn hero-btn--ghost">
-        Design your own
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="hero-gallery">
-    <div class="hero-gallery-inner relative overflow-hidden">
-
-  <div class="flex transition-transform duration-700"
-       [style.transform]="'translateX(-' + currentIndex * (100 / itemsPerView) + '%)'">
-
-    @for (slide of gallerySlides; track slide.productId) {
+  @if (slides.length) {
+    <div class="hero-slider__viewport">
       <div
-        [style.minWidth.%]="100 / itemsPerView"
-        class="flex-shrink-0"
+        class="hero-slider__track"
+        [style.transform]="'translateX(-' + activeIndex * 100 + '%)'"
+        aria-live="off"
       >
-        <div class="px-3">
-          <a
-            class="gallery-slide-link"
-            [routerLink]="['/product', slide.productId]"
-            [attr.aria-label]="'View ' + slide.name"
+        @for (slide of slides; track slide.id; let i = $index) {
+          <div
+            class="hero-slide"
+            [class.hero-slide--warm]="slide.tone === 'warm'"
+            [class.hero-slide--navy]="slide.tone === 'navy'"
+            [class.hero-slide--flip]="slide.flipMedia"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="'Slide ' + (i + 1) + ' of ' + slides.length"
+            [attr.aria-hidden]="i !== activeIndex"
+            [attr.inert]="i !== activeIndex ? '' : null"
           >
-            <img
-              class="gallery-slide-img"
-              [src]="assetUrl(slide.image)"
-              [alt]="slide.name"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </div>
+            <div class="hero-slide__inner">
+              <div class="hero-slide__media">
+                @if (slide.isPromo) {
+                  <a class="hero-promo" routerLink="/products" [attr.aria-label]="slide.imageAlt">
+                    <img
+                      class="hero-promo__img"
+                      [src]="assetUrl(slide.imageUrl)"
+                      [alt]="slide.imageAlt"
+                      [attr.fetchpriority]="i === 0 ? 'high' : null"
+                      [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                      decoding="async"
+                      width="1024"
+                      height="1024"
+                    />
+                  </a>
+                } @else {
+                <div class="hero-arch">
+                  @if (slide.mediaLink) {
+                    <a
+                      class="hero-arch__link"
+                      [routerLink]="slide.mediaLink"
+                      [attr.aria-label]="
+                        slide.productName
+                          ? 'Featured design: ' + slide.productName
+                          : 'View design'
+                      "
+                    >
+                      <div class="hero-arch__frame">
+                        <img
+                          class="hero-arch__img"
+                          [src]="assetUrl(slide.imageUrl)"
+                          [alt]="slide.imageAlt"
+                          [attr.fetchpriority]="i === 0 ? 'high' : null"
+                          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                          decoding="async"
+                          width="400"
+                          height="400"
+                        />
+                      </div>
+                      @if (slide.productName) {
+                        <p class="hero-arch__cap">
+                          <strong>{{ slide.productName }}</strong>
+                          <span>{{ slide.productTag }} · tap to view</span>
+                        </p>
+                      }
+                    </a>
+                  } @else {
+                    <div class="hero-arch__still">
+                      <div class="hero-arch__frame">
+                        <img
+                          class="hero-arch__img"
+                          [src]="assetUrl(slide.imageUrl)"
+                          [alt]="slide.imageAlt"
+                          loading="lazy"
+                          decoding="async"
+                          width="400"
+                          height="400"
+                        />
+                      </div>
+                      @if (slide.workshopCaption) {
+                        <p class="hero-arch__cap hero-arch__cap--workshop">
+                          <strong>{{ slide.workshopCaption }}</strong>
+                          <span>In our workshop</span>
+                        </p>
+                      }
+                    </div>
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="hero-slide__text">
+                @if (slide.eyebrow) {
+                  <p class="type-eyebrow hero-slide__eyebrow">{{ slide.eyebrow }}</p>
+                }
+                <h2 class="hero-slide__title">
+                  {{ slide.headline }}
+                  <span class="hero-slide__accent">{{ slide.headlineAccent }}</span>
+                </h2>
+                <p class="hero-slide__lead type-lead">{{ slide.lead }}</p>
+                <div class="hero-slide__actions">
+                  @for (action of slide.actions; track action.label) {
+                    @if (action.routerLink) {
+                      <a
+                        class="hero-btn"
+                        [class.hero-btn--primary]="action.primary"
+                        [class.hero-btn--ghost]="!action.primary"
+                        [routerLink]="action.routerLink"
+                        [fragment]="action.fragment"
+                      >
+                        {{ action.label }}
+                      </a>
+                    } @else if (action.href) {
+                      <a
+                        class="hero-btn"
+                        [class.hero-btn--primary]="action.primary"
+                        [class.hero-btn--ghost]="!action.primary"
+                        [href]="action.href"
+                        [attr.target]="action.external ? '_blank' : null"
+                        [attr.rel]="action.external ? 'noopener noreferrer' : null"
+                      >
+                        {{ action.label }}
+                      </a>
+                    }
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
       </div>
-    }
 
-  </div>
+      <button
+        type="button"
+        class="hero-slider__side hero-slider__side--prev"
+        (click)="prev()"
+        aria-label="Previous slide"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="hero-slider__side hero-slider__side--next"
+        (click)="next()"
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+    </div>
 
-  <!-- Controls -->
-  <button (click)="prev()"
-    class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 px-3 py-2 rounded-full">
-    ‹
-  </button>
+    <div class="hero-slider__controls">
+      <button
+        type="button"
+        class="hero-slider__ctrl"
+        (click)="prev()"
+        aria-label="Previous slide"
+      >
+        ‹
+      </button>
+      <div class="hero-slider__dots" role="group" aria-label="Choose a slide">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Slide ' + (i + 1) + ' of ' + slides.length"
+            [attr.aria-current]="i === activeIndex ? 'true' : null"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+      <button
+        type="button"
+        class="hero-slider__ctrl"
+        (click)="next()"
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+    </div>
 
-  <button (click)="next()"
-    class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 px-3 py-2 rounded-full">
-    ›
-  </button>
-
-</div>
+    <ul class="hero-facts" aria-label="Highlights">
+      @for (fact of facts; track fact) {
+        <li>{{ fact }}</li>
+      }
+    </ul>
+  }
 </section>
-<section class="products-section bg-navy py-12 md:py-16 px-4 sm:px-6">
 
+<section class="products-section bg-navy py-12 md:py-16 px-4 sm:px-6">
   <div class="max-w-7xl mx-auto text-center mb-8 md:mb-10">
     <p class="type-eyebrow mb-2">Collections</p>
     <h2 class="type-page-title">Our Products</h2>
@@ -84,17 +207,15 @@
     </p>
     <a
       routerLink="/products"
-      class="inline-block mt-4 type-body-sm font-semibold text-gold hover:underline">
+      class="inline-block mt-4 type-body-sm font-semibold text-gold hover:underline"
+    >
       View full catalogue →
     </a>
   </div>
 
   <div class="collection-grid collection-grid--strip max-w-[90rem] mx-auto">
-
     @for (cat of products; track cat.id) {
       <app-collection-category-card [category]="cat" />
     }
-
   </div>
-
 </section>

@@ -200,3 +200,136 @@ textarea {
     border-color: #e4c04a;
   }
 }
+
+/* Product carousel jewellery motion (nizamjewellers.in-style glint) */
+@keyframes nj-carousel-shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+@keyframes nj-jewellery-glare {
+  0% {
+    opacity: 1;
+    background-position: 150% 0;
+  }
+
+  100% {
+    opacity: 1;
+    background-position: -50% 0;
+  }
+}
+
+@keyframes nj-carousel-reveal {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.form-consent {
+  margin: 0.75rem 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+
+  a {
+    color: var(--color-gold-text);
+  }
+}
+
+.jewellery-shine-stage.is-loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(100deg, #fbf8f1 30%, #efe3c6 50%, #fbf8f1 70%)
+    #fbf8f1;
+  background-size: 200% 100%;
+  animation: nj-carousel-shimmer 1.6s linear infinite;
+}
+
+.jewellery-shine-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.88) 50%,
+      transparent 62%
+    )
+    no-repeat;
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  mix-blend-mode: overlay;
+  opacity: 0;
+}
+
+.jewellery-shine-stage.is-shine::after {
+  animation: nj-jewellery-glare 1.45s ease-in-out both;
+}
+
+.carousel-spark {
+  position: absolute;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(201, 162, 74, 0.9));
+  animation: nj-carousel-spark 1s ease-out both;
+  animation-delay: 0.42s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #fff 30%, #f6e3a6 70%);
+    clip-path: polygon(
+      50% 0,
+      57% 43%,
+      100% 50%,
+      57% 57%,
+      50% 100%,
+      43% 57%,
+      0 50%,
+      43% 43%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jewellery-shine-stage::after,
+  .jewellery-shine-stage.is-loading::before,
+  .carousel-spark,
+  .carousel-img--reveal {
+    animation: none !important;
+  }
+}
+
+@keyframes nj-carousel-spark {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(110deg);
+  }
+}

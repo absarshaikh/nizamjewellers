@@ -3,7 +3,7 @@
   <nav class="detail-breadcrumb" aria-label="Breadcrumb">
     <a routerLink="/">Home</a>
     <span>/</span>
-    <a [routerLink]="['/products']" [queryParams]="{ category: categoryId }">{{ categoryLabel }}</a>
+    <a [routerLink]="['/products']" [queryParams]="productsReturnQuery">{{ categoryLabel }}</a>
     <span>/</span>
     <span>{{ selectedProduct.name }}</span>
   </nav>
@@ -24,7 +24,13 @@
           </button>
         }
 
-        <div class="carousel-stage" [class.is-loading]="imageLoading">
+        <div
+          class="carousel-stage jewellery-shine-stage"
+          [class.is-loading]="imageLoading"
+          [class.is-shine]="carouselShine"
+          (mouseenter)="onCarouselHover()"
+          (animationend)="onShineAnimationEnd($event)"
+        >
           @if (imageLoading && displayedImageUrl) {
             <img
               class="carousel-img carousel-img--previous"
@@ -35,11 +41,20 @@
           }
           <img
             class="carousel-img"
+            [class.carousel-img--reveal]="carouselReveal && !imageLoading"
             [src]="displayedImageUrl || currentSlideUrl"
             [alt]="selectedProduct.name + ' — ' + currentSlideLabel"
             decoding="async"
             fetchpriority="high"
           />
+          @if (sparkleVisible) {
+            <i
+              class="carousel-spark"
+              [style.left]="sparkleLeft"
+              [style.top]="sparkleTop"
+              aria-hidden="true"
+            ></i>
+          }
           @if (imageLoading) {
             <span class="carousel-loading" aria-live="polite">Loading…</span>
           }
@@ -89,18 +104,25 @@
       }
 
       <!-- COLOR -->
-      <div class="option">
-        <label>Color</label>
+      @if (colors.length) {
+        <div class="option">
+          <label>Color</label>
 
-        <div class="options">
-          <button
-            *ngFor="let c of colors"
-            (click)="selectColor(c)"
-            [class.selected]="selectedColor === c">
-            {{ c }}
-          </button>
+          @if (colors.length > 1) {
+            <div class="options">
+              <button
+                type="button"
+                *ngFor="let c of colors"
+                (click)="selectColor(c)"
+                [class.selected]="selectedColor === c">
+                {{ c }}
+              </button>
+            </div>
+          } @else {
+            <p class="color-single-line">{{ selectedColor }}</p>
+          }
         </div>
-      </div>
+      }
 
       @if (isRingProduct) {
         <div class="option ring-size-option">

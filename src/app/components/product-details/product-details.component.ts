@@ -8,6 +8,7 @@ import { SITE_SEO, whatsAppUrl } from '../../data/site-contact';
 import { SiteSchemaService } from '../../services/site-schema.service';
 import { ProductGallerySlide } from '../../data/product-views';
 import { ProductCatalogService } from '../../services/product-catalog.service';
+import { ProductsListScrollService } from '../../services/products-list-scroll.service';
 import { WhatsappRequestService } from '../../services/whatsapp-request.service';
 import { SeoService } from '../../services/seo.service';
 import { AnalyticsService } from '../../services/analytics.service';
@@ -22,6 +23,7 @@ import { finalize } from 'rxjs';
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   private readonly catalog = inject(ProductCatalogService);
+  private readonly productsListScroll = inject(ProductsListScrollService);
   private readonly whatsappRequest = inject(WhatsappRequestService);
   private readonly seo = inject(SeoService);
   private readonly siteSchema = inject(SiteSchemaService);
@@ -50,6 +52,16 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     return this.catalogItem?.tag;
   }
 
+  /** Breadcrumb back to listing — keeps category + search from before opening this product. */
+  get productsReturnQuery(): Record<string, string> {
+    const saved = this.productsListScroll.peekReturnQuery();
+    const out: Record<string, string> = {};
+    const cat = saved.category ?? this.categoryId;
+    if (cat && cat !== 'all') out['category'] = cat;
+    if (saved.q) out['q'] = saved.q;
+    return out;
+  }
+
   /** Catalogue SKU for WhatsApp (tag when set, otherwise route id). */
   get productSku(): string {
     return (this.productTag ?? this.catalogId).trim();
@@ -58,9 +70,13 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit() {
+    if (typeof window !== 'undefined') {
+      this.prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+    }
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     this.catalog.getProduct(id).subscribe((product) => {
-      this.selectedColor = 'Yellow Gold';
       this.loadProduct(id, product);
     });
   }
@@ -68,7 +84,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   categories = ['Ring', 'Pendant', 'Earring', 'Bracelet'];
   selectedCategory = 'Ring';
 
-  colors = ['Yellow Gold', 'White Gold', 'Rose Gold'];
+  colors: string[] = ['Yellow Gold', 'White Gold', 'Rose Gold'];
   purity = ['9K', '14K', '18K'];
 
   selectedColor = 'Yellow Gold';
@@ -84,6 +100,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   /** Shown only after preload succeeds (avoids blank flashes on large PNGs). */
   displayedImageUrl = '';
   imageLoading = false;
+  carouselShine = false;
+  carouselReveal = false;
+  sparkleVisible = false;
+  sparkleLeft = '42%';
+  sparkleTop = '38%';
+
+  private prefersReducedMotion = false;
+  private lastShineAt = 0;
 
   get currentSlideUrl(): string {
     return (
@@ -166,11 +190,44 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     }
 
     this.imageLoading = true;
+    this.carouselReveal = false;
     const loaded = await this.waitForImage(url);
     const finalUrl = loaded ? url : this.slideFallbackUrl();
     this.displayedImageUrl = finalUrl;
     this.selectedProduct.image = finalUrl;
     this.imageLoading = false;
+    this.carouselReveal = true;
+    this.triggerJewelleryShine();
+  }
+
+  onCarouselHover(): void {
+    if (this.prefersReducedMotion || this.imageLoading) return;
+    if (Date.now() - this.lastShineAt < 2800) return;
+    this.triggerJewelleryShine();
+  }
+
+  onShineAnimationEnd(event: AnimationEvent): void {
+    if (event.animationName === 'nj-jewellery-glare') {
+      this.carouselShine = false;
+    }
+  }
+
+  private triggerJewelleryShine(): void {
+    if (this.prefersReducedMotion || this.imageLoading) return;
+    this.lastShineAt = Date.now();
+    this.carouselShine = false;
+    this.sparkleVisible = false;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        this.carouselShine = true;
+        this.sparkleLeft = `${34 + Math.random() * 32}%`;
+        this.sparkleTop = `${32 + Math.random() * 30}%`;
+        this.sparkleVisible = true;
+        window.setTimeout(() => {
+          this.sparkleVisible = false;
+        }, 1600);
+      });
+    });
   }
 
   private waitForImage(url: string): Promise<boolean> {
@@ -315,6 +372,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.categoryLabel = this.catalog.getCategoryLabel(this.categoryId);
 
     if (catalogItem) {
+      this.colors = this.catalog.colorLabels(catalogItem);
+      this.selectedColor = this.colors[0] ?? 'Yellow Gold';
       this.selectedProduct = {
         name: catalogItem.name,
         image: catalogItem.image,

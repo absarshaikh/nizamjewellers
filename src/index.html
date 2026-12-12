@@ -9,6 +9,18 @@
       dataLayer.push(arguments);
     }
     window.gtag = gtag;
+    var njConsent = null;
+    try { njConsent = localStorage.getItem('nj-cookie-consent'); } catch (e) {}
+    var njAnalytics = njConsent === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      analytics_storage: njAnalytics,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
     gtag('js', new Date());
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   </script>
@@ -18,7 +30,8 @@
   <title>Nizam Jewellers | Diamond &amp; Gold Jewellery in Mira Road</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BIS-registered jeweller in Mira Road, Thane — custom 14K gold and GIA-certified diamond jewellery. In-house workshop, WhatsApp quotes and secure delivery.">
+  <meta name="description" content="Merry Christmas — 20% off on all products. Welcome to Nizam Jewellers, Mira Road, Thane, Maharashtra: fine diamond rings, necklaces, earrings and pendants in 14K gold. BIS hallmark, GIA-certified diamonds, in-house workshop, WhatsApp quotes.">
+  <meta name="keywords" content="Nizam Jewellers, jewellery Mira Road, diamond jewellery Thane, Christmas jewellery offer, Merry Christmas jewellery, 20% off diamond jewellery, festive jewellery Mira Road, Welcome to Nizam Jewellers, fine diamond jewellery, diamond necklace, diamond rings, diamond earrings, BIS hallmark gold, GIA certified diamonds, custom diamond jewellery, 14K gold jewellery">
   <meta name="robots" content="index, follow">
   <meta name="geo.region" content="IN-MH">
   <meta name="geo.placename" content="Mira Road">
@@ -27,7 +40,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nizam Jewellers">
   <meta property="og:title" content="Nizam Jewellers | Diamond &amp; Gold Jewellery in Mira Road">
-  <meta property="og:description" content="Custom gold and diamond jewellery from our Mira Road workshop. Browse designs, try diamond sizes online, and enquire on WhatsApp.">
+  <meta property="og:description" content="Merry Christmas — 20% off on all products. Fine diamond jewellery from our Mira Road workshop. Browse designs, try diamond sizes online, and enquire on WhatsApp.">
   <meta property="og:url" content="https://nizamjewellers.vercel.app/">
   <meta property="og:image" content="https://nizamjewellers.vercel.app/assets/images/og-image.jpg">
   <meta property="og:locale" content="en_IN">

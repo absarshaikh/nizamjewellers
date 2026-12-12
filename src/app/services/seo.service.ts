@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { homeSeoDescription, homeSeoKeywords } from '../data/hero-slides';
 import { absoluteUrl, SITE_CONTACT, SITE_SEO } from '../data/site-contact';
 
 export type PageSeo = {
   title: string;
   description: string;
+  keywords?: string;
   /** App path without leading slash, e.g. `products` or `product/nnb35` */
   path?: string;
   imagePath?: string;
@@ -37,6 +39,9 @@ export class SeoService {
     this.title.setTitle(merged.title);
 
     this.meta.updateTag({ name: 'description', content: merged.description });
+    if (merged.keywords?.trim()) {
+      this.meta.updateTag({ name: 'keywords', content: merged.keywords.trim() });
+    }
     this.meta.updateTag({
       name: 'robots',
       content: merged.noIndex ? 'noindex, nofollow' : 'index, follow',
@@ -82,7 +87,11 @@ export class SeoService {
     if (meta) {
       this.apply({ ...meta, path });
     } else if (path === '') {
-      this.apply(DEFAULT_SEO);
+      this.apply({
+        ...DEFAULT_SEO,
+        description: homeSeoDescription(),
+        keywords: homeSeoKeywords(),
+      });
     } else {
       this.apply({ ...DEFAULT_SEO, path, noIndex: true });
     }

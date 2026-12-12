@@ -7,6 +7,10 @@
   <url><loc>https://nizamjewellers.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/returns-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/shipping-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nae77</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nap78</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar142</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -39,7 +43,7 @@
   <url><loc>https://nizamjewellers.vercel.app/product/nar365</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar366</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar369</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nizamjewellers.vercel.app/product/nar369-pear</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nar369p</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar370</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar371</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nar372</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -61,7 +65,12 @@
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk31</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk39</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk41</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnbk42</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nnbk55</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnbk57</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnbk59</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnbk66</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nizamjewellers.vercel.app/product/nnbk78</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nne107</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nne108</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://nizamjewellers.vercel.app/product/nne109</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

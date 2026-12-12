@@ -13,6 +13,11 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/products.data';
 import {
+  colorLabelsForProduct,
+  colorLabelToMetalKey,
+  labelForMetalKey,
+} from '../data/product-metals';
+import {
   ProductGallerySlide,
   gallerySlidesForColor,
   normalizeProductViews,
@@ -104,19 +109,21 @@ export class ProductCatalogService {
     return product?.id ?? catalogId;
   }
 
+  colorLabels(product: CatalogProduct): string[] {
+    const labels = colorLabelsForProduct(product);
+    return labels.length
+      ? labels
+      : ['Yellow Gold', 'White Gold', 'Rose Gold'];
+  }
+
   metalImage(
     product: CatalogProduct,
     color: string,
     fallbackBaseId: string,
   ): string {
-    const key =
-      color === 'Yellow Gold'
-        ? 'gold'
-        : color === 'Rose Gold'
-          ? 'rsgold'
-          : 'wtgold';
+    const key = colorLabelToMetalKey(color) ?? 'gold';
 
-    const fromCatalog = product.metals?.[key as keyof typeof product.metals];
+    const fromCatalog = product.metals?.[key];
     if (fromCatalog) {
       return catalogAssetUrl(fromCatalog);
     }
@@ -130,13 +137,11 @@ export class ProductCatalogService {
     fallbackBaseId: string,
   ): ProductGallerySlide[] {
     const slides = gallerySlidesForColor(product, color, (metal) => {
-      const legacyColor =
-        metal === 'gold'
-          ? 'Yellow Gold'
-          : metal === 'rsgold'
-            ? 'Rose Gold'
-            : 'White Gold';
-      return this.metalImage(product, legacyColor, fallbackBaseId);
+      return this.metalImage(
+        product,
+        labelForMetalKey(metal),
+        fallbackBaseId,
+      );
     });
     return slides.map((slide) => ({
       ...slide,
@@ -279,7 +284,10 @@ export class ProductCatalogService {
   ): CatalogProduct['views'] | undefined {
     if (!a && !b) return undefined;
 
-    const metalKeys: ProductMetalKey[] = ['gold', 'wtgold', 'rsgold'];
+    const metalKeys = new Set<ProductMetalKey>([
+      ...Object.keys(a ?? {}),
+      ...Object.keys(b ?? {}),
+    ] as ProductMetalKey[]);
     const merged: NonNullable<CatalogProduct['views']> = {};
 
     for (const metal of metalKeys) {

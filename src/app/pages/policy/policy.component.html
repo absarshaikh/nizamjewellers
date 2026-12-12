@@ -1,0 +1,43 @@
+@if (page) {
+  <section class="policy-page">
+    <nav class="policy-breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.title }}</span>
+    </nav>
+
+    <header class="policy-hero">
+      <p class="type-eyebrow">Policies</p>
+      <h1 class="type-page-title">{{ page.title }}</h1>
+      <p class="policy-updated">Last updated: {{ lastUpdated }}</p>
+    </header>
+
+    <article class="policy-body">
+      <p class="policy-intro">{{ page.intro }}</p>
+
+      @for (section of page.sections; track section.heading) {
+        <section class="policy-section">
+          <h2>{{ section.heading }}</h2>
+          @for (p of section.paragraphs ?? []; track p) {
+            <p>{{ p }}</p>
+          }
+          @if (section.bullets?.length) {
+            <ul>
+              @for (b of section.bullets; track b) {
+                <li>{{ b }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </article>
+
+    <nav class="policy-links" aria-label="Other policies">
+      @for (p of otherPolicies; track p.slug) {
+        @if (p.slug !== page.slug) {
+          <a [routerLink]="['/', p.slug]">{{ p.title }}</a>
+        }
+      }
+    </nav>
+  </section>
+}

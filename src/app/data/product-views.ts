@@ -5,6 +5,10 @@ import {
   ProductView,
   ProductViewsByMetal,
 } from './product-catalog.model';
+import {
+  colorLabelToMetalKey,
+  metalKeysForProduct,
+} from './product-metals';
 
 /** Carousel order: first slide is the listing-style hero (top), then side, then front. */
 export const PRODUCT_VIEW_ORDER: ProductView[] = ['top', 'side', 'pres'];
@@ -18,6 +22,8 @@ export const PRODUCT_VIEW_LABELS: Record<ProductView, string> = {
 const DISPLAY_VIEW_FALLBACK: ProductView[] = ['top', 'side', 'pres'];
 
 export function colorToMetalKey(color: string): ProductMetalKey {
+  const fromLabel = colorLabelToMetalKey(color);
+  if (fromLabel) return fromLabel;
   if (color === 'Rose Gold') return 'rsgold';
   if (color === 'White Gold') return 'wtgold';
   return 'gold';
@@ -111,8 +117,10 @@ export function gallerySlidesForColor(
   if (primary.length > 0) {
     return primary;
   }
-  if (metal !== 'gold') {
-    return slidesForMetal(product, 'gold', fallbackMetalUrl);
+  for (const alt of metalKeysForProduct(product)) {
+    if (alt === metal) continue;
+    const slides = slidesForMetal(product, alt, fallbackMetalUrl);
+    if (slides.length > 0) return slides;
   }
   return primary;
 }

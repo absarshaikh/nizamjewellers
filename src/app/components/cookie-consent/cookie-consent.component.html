@@ -1,0 +1,12 @@
+@if (visible) {
+  <div class="cookie-bar" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <p class="cookie-bar__text">
+      We use cookies to understand how visitors use our site.
+      <a routerLink="/privacy-policy">Privacy Policy</a>
+    </p>
+    <div class="cookie-bar__actions">
+      <button type="button" class="cookie-btn cookie-btn--ghost" (click)="decline()">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--primary" (click)="accept()">Accept</button>
+    </div>
+  </div>
+}

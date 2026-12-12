@@ -43,6 +43,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/contact/contact.component').then((m) => m.ContactComponent),
   },
+  ...['privacy-policy', 'terms', 'returns-policy', 'shipping-policy'].map(
+    (slug) => ({
+      path: slug,
+      data: { policy: slug },
+      loadComponent: () =>
+        import('./pages/policy/policy.component').then((m) => m.PolicyComponent),
+    }),
+  ),
   {
     path: 'admin/login',
     loadComponent: () =>

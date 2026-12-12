@@ -86,11 +86,13 @@
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 
   &.is-loading {
-    background: #f7f7f7;
+    background: #fbf8f1;
   }
 }
 
 .carousel-img {
+  position: relative;
+  z-index: 2;
   display: block;
   max-width: 100%;
   max-height: clamp(14rem, 42vw, 22rem);
@@ -100,6 +102,10 @@
   object-position: center;
   border-radius: 0;
   transition: opacity 0.2s ease;
+
+  &--reveal {
+    animation: nj-carousel-reveal 0.32s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
 
   &--previous {
     position: absolute;
@@ -118,6 +124,7 @@
   position: absolute;
   bottom: 0.65rem;
   left: 50%;
+  z-index: 5;
   transform: translateX(-50%);
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
@@ -237,6 +244,12 @@
       color: var(--color-gold-text);
     }
   }
+}
+
+.color-single-line {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
 }
 
 /* INPUT */

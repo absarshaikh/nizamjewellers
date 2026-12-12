@@ -18,6 +18,10 @@ export class FooterComponent {
   readonly instagramHref = SITE_CONTACT.social.instagram;
   readonly facebookHref = SITE_CONTACT.social.facebook;
 
+  openCookieSettings(): void {
+    window.dispatchEvent(new Event('nj-cookie-settings'));
+  }
+
   constructor(sanitizer: DomSanitizer) {
     this.mapsEmbedUrl = sanitizer.bypassSecurityTrustResourceUrl(
       SITE_CONTACT.mapsEmbedUrl,

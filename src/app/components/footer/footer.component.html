@@ -118,13 +118,28 @@
         <li><a routerLink="/faq">FAQ</a></li>
         <li><a routerLink="/contact">Contact Us</a></li>
       </ul>
+      <h3 class="footer-col__title footer-col__title--policies">Policies</h3>
+      <ul class="footer-explore">
+        <li><a routerLink="/terms">Terms &amp; Conditions</a></li>
+        <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+        <li><a routerLink="/returns-policy">Returns &amp; Buyback</a></li>
+        <li><a routerLink="/shipping-policy">Shipping &amp; Delivery</a></li>
+        <li>
+          <button type="button" class="footer-link-btn" (click)="openCookieSettings()">
+            Cookie settings
+          </button>
+        </li>
+      </ul>
     </nav>
   </div>
 
   <hr class="footer-rule footer-rule--wide" aria-hidden="true" />
 
   <div class="footer-bottom">
-    <p class="footer-copy">© 2026 Nizam Jewellers. All rights reserved.</p>
+    <p class="footer-copy">
+      © 2026 Nizam Jewellers &amp; Co. All rights reserved.
+      <span class="footer-legal">GSTIN 27FKMPS2241L1ZL · BIS {{ contact.bisHallmarkLicense }}</span>
+    </p>
     <div class="footer-bottom-mark" aria-hidden="true">
       <span class="footer-bottom-mark__line"></span>
       <i class="fa-solid fa-gem footer-bottom-mark__gem"></i>

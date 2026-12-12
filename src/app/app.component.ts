@@ -5,14 +5,23 @@ import { filter } from 'rxjs';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ContactFloatComponent } from './components/contact-float/contact-float.component';
+import { CookieConsentComponent } from './components/cookie-consent/cookie-consent.component';
 import { SiteSchemaService } from './services/site-schema.service';
 import { SeoService } from './services/seo.service';
 import { AnalyticsService } from './services/analytics.service';
+import { ProductsListScrollService } from './services/products-list-scroll.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, NavbarComponent, FooterComponent, ContactFloatComponent],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    NavbarComponent,
+    FooterComponent,
+    ContactFloatComponent,
+    CookieConsentComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
@@ -24,7 +33,9 @@ export class AppComponent implements OnInit {
     private seo: SeoService,
     private analytics: AnalyticsService,
     private router: Router,
+    productsListScroll: ProductsListScrollService,
   ) {
+    productsListScroll.init();
     this.analytics.init();
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
