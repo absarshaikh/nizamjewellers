@@ -14,7 +14,6 @@ export interface PolicyPage {
   sections: PolicySection[];
 }
 
-/** Client must confirm these before go-live. */
 export const POLICY_BUSINESS = {
   legalName: 'Nizam Jewellers & Co',
   address: 'Shanti Nagar, Mira Road East, Thane, Maharashtra 401107, India',
@@ -22,19 +21,18 @@ export const POLICY_BUSINESS = {
   udyam: 'UDYAM-MH-33-0845724',
   bis: SITE_CONTACT.bisHallmarkLicense,
   phone: SITE_CONTACT.phoneDisplay,
-  email: '[email to be confirmed]',
-  grievanceOfficer: '[Name to be confirmed]',
+  email: SITE_CONTACT.email,
   lastUpdated: '12 December 2026',
 };
 
 const B = POLICY_BUSINESS;
 
 const contactBlock: PolicySection = {
-  heading: 'Contact and grievances',
+  heading: 'Contact us and complaints',
   paragraphs: [
     `${B.legalName}, ${B.address}.`,
-    `Grievance Officer: ${B.grievanceOfficer} · WhatsApp / phone: ${B.phone} · Email: ${B.email}.`,
-    'We acknowledge complaints within 48 hours and aim to resolve them within 30 days.',
+    `For questions, complaints or grievances about orders, hallmark, delivery, returns or privacy, contact us on WhatsApp or phone ${B.phone}, or email ${B.email}. There is no separate grievance officer — our workshop team handles enquiries directly.`,
+    'We aim to acknowledge complaints within 48 hours and resolve them within 30 days where possible.',
   ],
 };
 

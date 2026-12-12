@@ -94,6 +94,12 @@
         <i class="fa-solid fa-phone" aria-hidden="true"></i>
         <a [href]="contact.telHref">{{ contact.phoneDisplay }}</a>
       </p>
+      @if (contact.emailDisplay) {
+        <p class="aside-line">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <a [href]="contact.mailtoHref">{{ contact.emailDisplay }}</a>
+        </p>
+      }
       <p class="aside-line">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         <a [href]="whatsAppHref" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>

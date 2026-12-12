@@ -18,8 +18,9 @@ export const SITE_CONTACT = {
 
   /** Display format */
   phoneDisplay: '+91 86554 31567',
-  /** Shown in footer as plain text (not a mailto link) */
-  emailDisplay: '',
+  email: 'nizamshaikh@nizamjewellers.in',
+  emailDisplay: 'nizamshaikh@nizamjewellers.in',
+  mailtoHref: 'mailto:nizamshaikh@nizamjewellers.in',
   /** E.164 without + for wa.me */
   whatsappNumber: '918655431567',
   telHref: 'tel:+918655431567',
@@ -75,8 +76,8 @@ export const SITE_CONTACT = {
 
   /** Full profile URLs — replace `#` with your Instagram / Facebook page links */
   social: {
-    instagram: '#',
-    facebook: '#',
+    instagram: 'https://www.instagram.com/nizam.jewellers/',
+    facebook: 'https://www.facebook.com/people/Nizam-Jewellers/61597364586238/',
   },
 } as const;
 

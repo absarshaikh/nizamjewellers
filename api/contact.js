@@ -3,7 +3,7 @@
  *
  * Set in Vercel → Project → Settings → Environment Variables:
  *   RESEND_API_KEY   — from https://resend.com/api-keys
- *   CONTACT_TO_EMAIL — inbox that receives messages (e.g. shop@gmail.com)
+ *   CONTACT_TO_EMAIL — inbox that receives messages (e.g. nizamshaikh@nizamjewellers.in)
  *   CONTACT_FROM_EMAIL (optional) — verified sender, e.g. "Nizam Jewellers <noreply@yourdomain.com>"
  *     If omitted, uses Resend onboarding address (fine for testing).
  */

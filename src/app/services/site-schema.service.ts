@@ -38,6 +38,7 @@ export class SiteSchemaService {
           name: SITE_CONTACT.brandName,
           url: SITE_CONTACT.siteUrl,
           telephone: SITE_CONTACT.phoneDisplay.replace(/\s/g, ''),
+          email: SITE_CONTACT.email,
           image: absoluteUrl(SITE_CONTACT.ogImagePath),
           description: SITE_SEO.defaultDescription,
           priceRange: '₹₹₹',
