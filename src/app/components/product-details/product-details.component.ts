@@ -3,6 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogProduct } from '../../data/product-catalog.model';
+import {
+  displaySpecRows,
+  parseProductDesc,
+  ProductPurity,
+  ProductSpecRow,
+} from '../../data/product-spec-purity';
 import { RING_SIZE_CHART, RING_SIZE_GUIDE } from '../../data/ring-size.data';
 import { SITE_SEO, whatsAppUrl } from '../../data/site-contact';
 import { SiteSchemaService } from '../../services/site-schema.service';
@@ -44,8 +50,33 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     return this.categoryId === 'ring';
   }
 
-  get productDescription(): string {
-    return this.catalogItem?.desc?.trim() ?? '';
+  /** Weights in the catalogue are for a standard ring size (same as nizamjewellers.in). */
+  get ringWeightNote(): string {
+    const mens = /men's band/i.test(this.catalogItem?.desc ?? '');
+    return mens
+      ? 'The weights shown are for US 10.5 (Indian 23). Another size changes the gold weight and price slightly.'
+      : 'The weights shown are for US 7 (Indian 14). Another size changes the gold weight and price slightly.';
+  }
+
+  get productNarrative(): string {
+    const desc = this.catalogItem?.desc?.trim() ?? '';
+    return desc ? parseProductDesc(desc).narrative : '';
+  }
+
+  get productSpecRows(): ProductSpecRow[] {
+    const desc = this.catalogItem?.desc?.trim() ?? '';
+    if (!desc) {
+      return [];
+    }
+    const { specs } = parseProductDesc(desc);
+    if (!specs.length) {
+      return [];
+    }
+    return displaySpecRows(
+      specs,
+      this.selectedPurity as ProductPurity,
+      this.selectedColor,
+    );
   }
 
   get productTag(): string | undefined {
@@ -108,6 +139,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   private prefersReducedMotion = false;
   private lastShineAt = 0;
+  /** Min ms between glare sweeps on the detail carousel. */
+  private readonly shineCooldownMs = 7000;
 
   get currentSlideUrl(): string {
     return (
@@ -202,7 +235,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   onCarouselHover(): void {
     if (this.prefersReducedMotion || this.imageLoading) return;
-    if (Date.now() - this.lastShineAt < 2800) return;
+    if (Date.now() - this.lastShineAt < this.shineCooldownMs) return;
     this.triggerJewelleryShine();
   }
 
@@ -214,7 +247,9 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   private triggerJewelleryShine(): void {
     if (this.prefersReducedMotion || this.imageLoading) return;
-    this.lastShineAt = Date.now();
+    const now = Date.now();
+    if (now - this.lastShineAt < this.shineCooldownMs) return;
+    this.lastShineAt = now;
     this.carouselShine = false;
     this.sparkleVisible = false;
     requestAnimationFrame(() => {
@@ -225,7 +260,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
         this.sparkleVisible = true;
         window.setTimeout(() => {
           this.sparkleVisible = false;
-        }, 1600);
+        }, 2400);
       });
     });
   }
@@ -316,8 +351,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     if (this.isRingProduct && this.size) {
       form.append('ringSize', this.size);
     }
-    if (this.productDescription) {
-      form.append('description', this.productDescription);
+    const descForForm = [this.productNarrative, ...this.productSpecRows.map((r) => `${r.label}: ${r.value}`)]
+      .filter(Boolean)
+      .join('\n');
+    if (descForForm) {
+      form.append('description', descForForm);
     }
     form.append('imageUrl', imageUrl);
     form.append('productUrl', window.location.href);
@@ -332,7 +370,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       `Purity: ${this.selectedPurity}`,
       `Diamond: ${this.selectedDiamondType}`,
       this.isRingProduct && this.size ? `Ring size: ${this.size}` : '',
-      this.productDescription ? `Details: ${this.productDescription}` : '',
+      descForForm ? `Details: ${descForForm}` : '',
       `Image: ${imageUrl}`,
       `Product link: ${window.location.href}`,
     ]

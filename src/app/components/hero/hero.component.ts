@@ -163,7 +163,9 @@ export class HeroComponent implements OnInit, OnDestroy {
       }
 
       if (def.kind === 'workshop' && def.workshopKey) {
-        const imagePath = `assets/images/hero/workshop/${def.workshopKey}.jpg`;
+        const imagePath =
+          def.workshopImage ??
+          `assets/images/hero/workshop/${def.workshopKey}.jpg`;
         return {
           id: def.id,
           tone: def.tone,

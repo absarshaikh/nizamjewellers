@@ -13,17 +13,6 @@
     <!-- IMAGE CAROUSEL -->
     <div class="image-box">
       <div class="product-carousel">
-        @if (hasMultipleSlides) {
-          <button
-            type="button"
-            class="carousel-nav carousel-nav--prev"
-            aria-label="Previous view"
-            (click)="prevSlide()"
-          >
-            ‹
-          </button>
-        }
-
         <div
           class="carousel-stage jewellery-shine-stage"
           [class.is-loading]="imageLoading"
@@ -31,6 +20,16 @@
           (mouseenter)="onCarouselHover()"
           (animationend)="onShineAnimationEnd($event)"
         >
+          @if (hasMultipleSlides) {
+            <button
+              type="button"
+              class="carousel-nav carousel-nav--prev"
+              aria-label="Previous view"
+              (click)="prevSlide()"
+            >
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+          }
           @if (imageLoading && displayedImageUrl) {
             <img
               class="carousel-img carousel-img--previous"
@@ -58,18 +57,17 @@
           @if (imageLoading) {
             <span class="carousel-loading" aria-live="polite">Loading…</span>
           }
+          @if (hasMultipleSlides) {
+            <button
+              type="button"
+              class="carousel-nav carousel-nav--next"
+              aria-label="Next view"
+              (click)="nextSlide()"
+            >
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          }
         </div>
-
-        @if (hasMultipleSlides) {
-          <button
-            type="button"
-            class="carousel-nav carousel-nav--next"
-            aria-label="Next view"
-            (click)="nextSlide()"
-          >
-            ›
-          </button>
-        }
       </div>
 
       @if (hasMultipleSlides) {
@@ -99,8 +97,21 @@
         <p class="product-reference">Ref. {{ productTag }}</p>
       }
 
-      @if (productDescription) {
-        <div class="product-description">{{ productDescription }}</div>
+      @if (productSpecRows.length) {
+        <dl class="product-specs">
+          @for (row of productSpecRows; track row.label) {
+            <div class="product-specs__row">
+              <dt>{{ row.label }}</dt>
+              <dd>{{ row.value }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="product-specs-note">
+          Weights are approximate. Each piece is finished by hand, so the exact gold and diamond weights are measured when it is ready and shown on your invoice.
+        </p>
+      }
+      @if (productNarrative) {
+        <div class="product-description">{{ productNarrative }}</div>
       }
 
       <!-- COLOR -->
@@ -145,6 +156,7 @@
               </option>
             </select>
           </div>
+          <p class="product-specs-note">{{ ringWeightNote }}</p>
         </div>
       }
 
@@ -157,20 +169,20 @@
 
   <div class="options diamond-options">
 
-    <!-- LAB GROWN -->
+    <!-- Laboratory grown -->
     <div class="diamond-option-item">
 
       <button
         type="button"
         class="diamond-type-btn"
-        (click)="selectedDiamondType = 'Lab Grown'"
-        [class.selected]="selectedDiamondType === 'Lab Grown'">
-        Lab Grown
+        (click)="selectedDiamondType = 'Laboratory grown'"
+        [class.selected]="selectedDiamondType === 'Laboratory grown'">
+        Laboratory grown
       </button>
 
       <span
         class="info-icon"
-        title="Lab Grown Diamond"
+        title="Laboratory grown diamond"
         (mouseenter)="showDiamondInfo('lab')"
         (mouseleave)="hideDiamondInfo()">
         <i class="fa-solid fa-circle-info"></i>
@@ -210,7 +222,7 @@
 
     <strong>
       {{ activeDiamondInfo === 'lab'
-        ? 'Lab Grown Diamond'
+        ? 'Laboratory grown diamond'
         : 'Natural Diamond'
       }}
     </strong>
@@ -243,6 +255,10 @@
           </button>
         </div>
       </div>
+
+      <p class="product-specs-note product-price-note">
+        Price is quoted on WhatsApp at the day's gold rate. A 50% advance locks it for your order.
+      </p>
 
       <!-- CTA -->
       <button class="cta" (click)="getQuote()" [disabled]="quoteSending">

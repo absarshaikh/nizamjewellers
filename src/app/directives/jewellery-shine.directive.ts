@@ -3,6 +3,7 @@ import {
   Directive,
   ElementRef,
   HostListener,
+  Input,
   OnDestroy,
   inject,
 } from '@angular/core';
@@ -13,6 +14,14 @@ import {
   standalone: true,
 })
 export class JewelleryShineDirective implements AfterViewInit, OnDestroy {
+  /** Min ms between hover-triggered shines on this element. */
+  @Input() shineHoverCooldownMs = 6500;
+
+  /** Min ms between scroll-into-view shines across all cards on the page. */
+  @Input() shineScrollCooldownMs = 5500;
+
+  private static lastScrollShineAt = 0;
+
   private readonly host = inject(ElementRef<HTMLElement>);
   private observer?: IntersectionObserver;
   private prefersReducedMotion = false;
@@ -30,7 +39,13 @@ export class JewelleryShineDirective implements AfterViewInit, OnDestroy {
 
     const img = el.querySelector('img');
     const onVisible = () => {
-      if (!this.destroyed) this.triggerShine();
+      if (this.destroyed) return;
+      const now = Date.now();
+      if (now - JewelleryShineDirective.lastScrollShineAt < this.shineScrollCooldownMs) {
+        return;
+      }
+      JewelleryShineDirective.lastScrollShineAt = now;
+      this.triggerShine();
     };
 
     if (img && !img.complete) {
@@ -55,7 +70,7 @@ export class JewelleryShineDirective implements AfterViewInit, OnDestroy {
   @HostListener('mouseenter')
   onMouseEnter(): void {
     if (this.prefersReducedMotion) return;
-    if (Date.now() - this.lastShineAt < 2800) return;
+    if (Date.now() - this.lastShineAt < this.shineHoverCooldownMs) return;
     this.triggerShine();
   }
 

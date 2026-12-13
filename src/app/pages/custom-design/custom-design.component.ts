@@ -60,7 +60,7 @@ export class CustomDesignComponent implements OnDestroy {
   readonly purities = ['9K', '14K', '18K'];
   readonly diamondTypes = [
     'Natural diamond',
-    'Lab-grown diamond',
+    'Laboratory-grown diamond',
     'Gemstone / other',
   ];
   readonly budgets = [

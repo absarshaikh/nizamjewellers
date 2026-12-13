@@ -21,6 +21,8 @@ export interface HeroSlideDefinition {
   /** Workshop still under assets/images/hero/workshop/ */
   workshopKey?: 'design' | 'filing' | 'polish' | 'inspect';
   workshopCaption?: string;
+  /** Workshop still path override (defaults to assets/images/hero/workshop/{workshopKey}.jpg). */
+  workshopImage?: string;
   /** Full poster image when kind is promo (shown uncropped). */
   promoImage?: string;
   promoAlt?: string;
@@ -203,6 +205,7 @@ export const HERO_SLIDE_DEFINITIONS: HeroSlideDefinition[] = [
     kind: 'workshop',
     tone: 'navy',
     workshopKey: 'inspect',
+    workshopImage: 'assets/images/hero/workshop/inspect-ring.jpg',
     workshopCaption: 'Final inspection',
     headline: 'Checked stone by stone,',
     headlineAccent: 'before it reaches you.',

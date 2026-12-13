@@ -244,6 +244,39 @@ textarea {
   }
 }
 
+.product-specs {
+  margin: 0 0 0.65rem;
+  max-width: 34rem;
+  font-size: var(--text-sm);
+}
+
+.product-specs__row {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(43, 31, 26, 0.08);
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-text-subtle);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+}
+
+.product-specs-note {
+  margin: 0 0 1rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
 .jewellery-shine-stage.is-loading::before {
   content: '';
   position: absolute;
@@ -276,7 +309,7 @@ textarea {
 }
 
 .jewellery-shine-stage.is-shine::after {
-  animation: nj-jewellery-glare 1.45s ease-in-out both;
+  animation: nj-jewellery-glare 1.85s ease-in-out both;
 }
 
 .carousel-spark {
