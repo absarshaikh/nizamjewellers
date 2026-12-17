@@ -49,7 +49,11 @@ function buildProductInquiryMessage(fields, imageUrl) {
     `Color: ${fields.color || '—'}`,
     `Purity: ${fields.purity || '—'}`,
     `Diamond: ${fields.diamondType || '—'}`,
-    fields.ringSize ? `Ring size: ${fields.ringSize}` : '',
+    fields.sizeNote
+      ? `Size: ${fields.sizeNote}`
+      : fields.ringSize
+        ? `Ring size: ${fields.ringSize}`
+        : '',
     fields.description ? `Details: ${fields.description}` : '',
     imageUrl ? `Image: ${imageUrl}` : '',
     fields.productUrl ? `Product link: ${fields.productUrl}` : '',

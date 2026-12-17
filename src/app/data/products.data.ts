@@ -25,7 +25,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     id: 'bracelet',
     name: 'Bracelet',
     desc: 'Diamond bracelets in 14K gold — articulated brilliance from the Nizam workshop collection.',
-    image: 'assets/catalog/images/bracelets/nnb35.jpg',
+    image: 'assets/catalog/images/bracelets/nnb35-pres-gold.jpg',
   },
   {
     id: 'pendent',
@@ -37,7 +37,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     id: 'bangle',
     name: 'Bangle',
     desc: 'Hinged kadas and bangles — channel-set stones, jaali galleries, and royal silhouettes.',
-    image: 'assets/catalog/images/bangles/nnbk31.jpg',
+    image: 'assets/catalog/images/bangles/nnbk31-pres-gold.jpg',
   },
   {
     id: 'necklace',

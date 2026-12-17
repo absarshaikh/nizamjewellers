@@ -103,6 +103,25 @@
   margin: 0 auto;
 }
 
+.hero-slide__inner--banner {
+  display: block;
+  max-width: 90rem;
+}
+
+.hero-slide__inner--banner .hero-slide__media {
+  width: 100%;
+}
+
+.hero-slide__text--banner {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .hero-slide--flip .hero-slide__inner {
   @media (min-width: 48rem) {
     .hero-slide__media {
@@ -139,12 +158,30 @@
   }
 }
 
+.hero-promo--wide {
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+
+  &:hover {
+    transform: none;
+  }
+}
+
 .hero-promo__img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   border-radius: 11px;
+  object-fit: cover;
+}
+
+.hero-promo__img--wide {
+  aspect-ratio: 1024 / 314;
+  border-radius: 0;
   object-fit: cover;
 }
 

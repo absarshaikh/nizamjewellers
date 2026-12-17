@@ -31,19 +31,28 @@
             [attr.aria-hidden]="i !== activeIndex"
             [attr.inert]="i !== activeIndex ? '' : null"
           >
-            <div class="hero-slide__inner">
+            <div
+              class="hero-slide__inner"
+              [class.hero-slide__inner--banner]="slide.id === 'brand-banner'"
+            >
               <div class="hero-slide__media">
                 @if (slide.isPromo) {
-                  <a class="hero-promo" routerLink="/products" [attr.aria-label]="slide.imageAlt">
+                  <a
+                    class="hero-promo"
+                    [class.hero-promo--wide]="slide.id === 'brand-banner'"
+                    routerLink="/products"
+                    [attr.aria-label]="slide.imageAlt"
+                  >
                     <img
                       class="hero-promo__img"
+                      [class.hero-promo__img--wide]="slide.id === 'brand-banner'"
                       [src]="assetUrl(slide.imageUrl)"
                       [alt]="slide.imageAlt"
                       [attr.fetchpriority]="i === 0 ? 'high' : null"
                       [attr.loading]="i === 0 ? 'eager' : 'lazy'"
                       decoding="async"
                       width="1024"
-                      height="1024"
+                      [attr.height]="slide.id === 'brand-banner' ? 314 : 1024"
                     />
                   </a>
                 } @else {
@@ -102,7 +111,10 @@
                 }
               </div>
 
-              <div class="hero-slide__text">
+              <div
+                class="hero-slide__text"
+                [class.hero-slide__text--banner]="slide.id === 'brand-banner'"
+              >
                 @if (slide.eyebrow) {
                   <p class="type-eyebrow hero-slide__eyebrow">{{ slide.eyebrow }}</p>
                 }

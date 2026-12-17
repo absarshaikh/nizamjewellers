@@ -135,28 +135,56 @@
         </div>
       }
 
-      @if (isRingProduct) {
-        <div class="option ring-size-option">
+      @if (sizeKind === 'necklace') {
+        <div class="option product-size-option">
+          <label>{{ sizeLabel }}</label>
+          @if (sizeWeightNote) {
+            <p class="product-specs-note product-size-static">{{ sizeWeightNote }}</p>
+          }
+        </div>
+      } @else if (sizeKind) {
+        <div class="option product-size-option ring-size-option">
           <div class="label-row">
-            <label>Ring Size</label>
-            <button
-              type="button"
-              class="info-icon"
-              aria-label="View ring size guide"
-              (click)="openSizeGuide()"
-            >
-              <i class="fa-solid fa-circle-info"></i>
-            </button>
+            <label>{{ sizeLabel }}</label>
+            @if (sizeKind === 'ring') {
+              <button
+                type="button"
+                class="info-icon"
+                aria-label="View ring size guide"
+                (click)="openSizeGuide('ring')"
+              >
+                <i class="fa-solid fa-circle-info"></i>
+              </button>
+            }
+            @if (sizeKind === 'bangle') {
+              <button
+                type="button"
+                class="size-guide-link"
+                (click)="openSizeGuide('bangle')"
+              >
+                How do I find my bangle size?
+              </button>
+            }
+            @if (sizeKind === 'bracelet') {
+              <button
+                type="button"
+                class="size-guide-link"
+                (click)="openSizeGuide('bracelet')"
+              >
+                How do I find my bracelet size?
+              </button>
+            }
           </div>
           <div class="size-select-wrapper">
-            <select [(ngModel)]="size">
-              <option value="">Select Ring Size</option>
-              <option *ngFor="let row of ringSizeChart" [value]="row.indianSize">
-                {{ row.indianSize }}
-              </option>
+            <select [(ngModel)]="productSize">
+              @for (opt of sizeSelectOptions; track opt.value) {
+                <option [value]="opt.value">{{ opt.label }}</option>
+              }
             </select>
           </div>
-          <p class="product-specs-note">{{ ringWeightNote }}</p>
+          @if (sizeWeightNote) {
+            <p class="product-specs-note">{{ sizeWeightNote }}</p>
+          }
         </div>
       }
 
@@ -281,10 +309,9 @@
   </div>
 }
 
-@if (isRingProduct) {
+@if (showSizeGuide) {
 <div
   class="size-guide-modal"
-  *ngIf="showSizeGuide"
   (click)="closeSizeGuide()">
 
   <div
@@ -299,38 +326,108 @@
       ×
     </button>
 
-    <div class="size-guide-panel" role="document">
-      <h2 class="size-guide-title">{{ ringSizeGuide.title }}</h2>
+    @if (sizeGuideKind === 'ring') {
+      <div class="size-guide-panel" role="document">
+        <h2 class="size-guide-title">{{ ringSizeGuide.title }}</h2>
 
-      <h3 class="size-guide-method">{{ ringSizeGuide.measureRingTitle }}</h3>
+        <figure class="size-guide-media" aria-label="Ring sizing demo">
+          <img
+            [src]="ringGuideMedia.image"
+            width="720"
+            height="720"
+            alt="Animated Nizam Jewellers guide showing how to measure ring size"
+            loading="eager"
+          />
+        </figure>
 
-      <h3 class="size-guide-subtitle">Instructions</h3>
-      <ol class="size-guide-steps">
-        <li *ngFor="let step of ringSizeGuide.instructions">{{ step }}</li>
-      </ol>
+        <h3 class="size-guide-method">{{ ringSizeGuide.way1Title }}</h3>
+        <ol class="size-guide-steps">
+          @for (step of ringSizeGuide.way1Steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
 
-      <h3 class="size-guide-subtitle">Ring Size Guide</h3>
-      <div class="size-guide-table-wrap">
-        <table class="size-guide-table">
-          <thead>
-            <tr>
-              <th scope="col">Indian Size</th>
-              <th scope="col">Diameter (mm)</th>
-              <th scope="col">Circumference (mm)</th>
-              <th scope="col">US Size</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of ringSizeChart" [class.is-selected]="size === '' + row.indianSize">
-              <td>{{ row.indianSize }}</td>
-              <td>{{ row.diameterMm }}</td>
-              <td>{{ row.circumferenceMm }}</td>
-              <td>{{ row.usSize }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <h3 class="size-guide-method">{{ ringSizeGuide.way2Title }}</h3>
+        <ol class="size-guide-steps">
+          @for (step of ringSizeGuide.way2Steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+
+        <h3 class="size-guide-subtitle">{{ ringSizeGuide.tipsTitle }}</h3>
+        <ul class="size-guide-tips">
+          @for (tip of ringSizeGuide.tips; track $index) {
+            <li>{{ tip }}</li>
+          }
+        </ul>
+
+        <h3 class="size-guide-subtitle">Size chart</h3>
+        <div class="size-guide-table-wrap">
+          <table class="size-guide-table">
+            <thead>
+              <tr>
+                <th scope="col">Indian</th>
+                <th scope="col">Inside (mm)</th>
+                <th scope="col">Around (mm)</th>
+                <th scope="col">US</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of ringSizeChart; track row.indianSize) {
+                <tr [class.is-selected]="productSize === '' + row.indianSize">
+                  <td>{{ row.indianSize }}</td>
+                  <td>{{ row.diameterMm }}</td>
+                  <td>{{ row.circumferenceMm }}</td>
+                  <td>{{ row.usSize }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    }
+
+    @if (sizeGuideKind === 'bangle') {
+      <div class="size-guide-panel size-guide-panel--bangle" role="document">
+        <h2 class="size-guide-title">How do I find my bangle size?</h2>
+
+        <figure class="size-guide-media" aria-label="Bangle sizing demo">
+          <img
+            class="size-guide-gif"
+            [src]="bangleGuideMedia.poster"
+            width="600"
+            height="600"
+            alt="Nizam Jewellers guide showing how to measure your bangle size"
+            loading="eager"
+          />
+        </figure>
+
+        <p class="size-guide-lead">{{ bangleSizeGuideIntro }}</p>
+        <ol class="size-guide-steps">
+          @for (step of bangleSizeGuideSteps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </div>
+    }
+
+    @if (sizeGuideKind === 'bracelet') {
+      <div class="size-guide-panel" role="document">
+        <h2 class="size-guide-title">How do I find my bracelet size?</h2>
+        <figure class="size-guide-media" aria-label="Bracelet sizing guide">
+          <img
+            [src]="braceletGuideMedia.image"
+            width="600"
+            height="600"
+            alt="Animated Nizam Jewellers guide showing how to measure bracelet size"
+            loading="eager"
+          />
+        </figure>
+        <p class="size-guide-lead">
+          Wrap a soft tape around your wrist, then add about half an inch for a comfortable fit.
+        </p>
+      </div>
+    }
 
   </div>
 

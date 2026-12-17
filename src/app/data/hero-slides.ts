@@ -52,6 +52,23 @@ const waChristmasOffer = whatsAppUrl(
 /** Banner carousel copy aligned with nizamjewellers.in (image-only; no video). */
 export const HERO_SLIDE_DEFINITIONS: HeroSlideDefinition[] = [
   {
+    id: 'brand-banner',
+    kind: 'promo',
+    tone: 'navy',
+    promoImage: 'assets/images/hero/promo/brand-banner.webp',
+    promoAlt:
+      'Nizam Jewellers — timeless legacy, modern glow, diamond necklaces and rings',
+    eyebrow: 'Nizam Jewellers',
+    headline: 'Timeless legacy.',
+    headlineAccent: 'Modern glow.',
+    lead:
+      'Diamond jewellery crafted for modern life—necklaces, rings and statement pieces made in our own workshop.',
+    actions: [
+      { label: 'Explore the collection', routerLink: '/products', primary: true },
+      { label: 'Design your own', routerLink: '/custom-design' },
+    ],
+  },
+  {
     id: 'christmas-2026',
     kind: 'promo',
     tone: 'navy',
@@ -74,35 +91,6 @@ export const HERO_SLIDE_DEFINITIONS: HeroSlideDefinition[] = [
       '20% off diamond jewellery',
       'festive jewellery Mira Road',
       'Christmas gold jewellery Thane',
-    ],
-  },
-  {
-    id: 'welcome',
-    kind: 'promo',
-    tone: 'ivory',
-    promoImage: 'assets/images/hero/promo/welcome.webp',
-    promoAlt:
-      'Welcome to Nizam Jewellers — diamond necklace, rings, earrings and bracelets',
-    eyebrow: 'Welcome to Nizam Jewellers',
-    headline: 'Fine diamond jewellery,',
-    headlineAccent: 'made in our own workshop.',
-    lead:
-      'Necklaces, rings, earrings, pendants and bracelets in yellow, white and rose gold, set with natural or laboratory-grown diamonds by our artisans in Mira Road.',
-    actions: [
-      { label: 'Explore the collection', routerLink: '/products', primary: true },
-      { label: 'Design your own', routerLink: '/custom-design' },
-    ],
-    seoKeywords: [
-      'Welcome to Nizam Jewellers',
-      'fine diamond jewellery',
-      'diamond necklace',
-      'diamond rings',
-      'diamond earrings',
-      'diamond pendants',
-      'diamond bracelets',
-      'yellow white rose gold jewellery',
-      'laboratory-grown diamonds',
-      'in-house jewellery workshop',
     ],
   },
   {
@@ -151,53 +139,6 @@ export const HERO_SLIDE_DEFINITIONS: HeroSlideDefinition[] = [
     actions: [
       { label: 'Design your own', routerLink: '/custom-design', primary: true },
       { label: 'See how a ring is made', routerLink: '/', fragment: 'ring-assembly' },
-    ],
-  },
-  {
-    id: 'workshop-cad',
-    kind: 'workshop',
-    tone: 'ivory',
-    workshopKey: 'design',
-    workshopCaption: 'Designed on CAD',
-    flipMedia: true,
-    headline: 'Designed on CAD,',
-    headlineAccent: 'made to your size.',
-    lead:
-      'Every piece starts as a precise 3D model in our own workshop, drawn to your size and your choice of gold and diamonds.',
-    actions: [
-      { label: 'Design your own', routerLink: '/custom-design', primary: true },
-      { label: 'Browse designs', routerLink: '/products' },
-    ],
-  },
-  {
-    id: 'workshop-filing',
-    kind: 'workshop',
-    tone: 'navy',
-    workshopKey: 'filing',
-    workshopCaption: 'Sawing and filing',
-    headline: 'Shaped by hand,',
-    headlineAccent: 'the patient way.',
-    lead:
-      'No factory line. Our artisans saw, file and refine every piece by hand — hours of patient work go into each design.',
-    actions: [
-      { label: 'Browse designs', routerLink: '/products', primary: true },
-      { label: 'Design your own', routerLink: '/custom-design' },
-    ],
-  },
-  {
-    id: 'workshop-polish',
-    kind: 'workshop',
-    tone: 'warm',
-    workshopKey: 'polish',
-    workshopCaption: 'Setting and polishing',
-    flipMedia: true,
-    headline: 'Set and polished,',
-    headlineAccent: 'to a mirror shine.',
-    lead:
-      'Every stone is secured and every surface polished by hand, at our own bench.',
-    actions: [
-      { label: 'Design your own', routerLink: '/custom-design', primary: true },
-      { label: 'Browse designs', routerLink: '/products' },
     ],
   },
   {

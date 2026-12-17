@@ -9,7 +9,23 @@ import {
   ProductPurity,
   ProductSpecRow,
 } from '../../data/product-spec-purity';
-import { RING_SIZE_CHART, RING_SIZE_GUIDE } from '../../data/ring-size.data';
+import {
+  RING_SIZE_CHART,
+  RING_SIZE_GUIDE,
+  RING_SIZE_GUIDE_MEDIA,
+} from '../../data/ring-size.data';
+import {
+  BANGLE_SIZE_GUIDE_INTRO,
+  BANGLE_SIZE_GUIDE_MEDIA,
+  BANGLE_SIZE_GUIDE_STEPS,
+  BRACELET_SIZE_GUIDE_MEDIA,
+  ProductSizeKind,
+  sizeFieldLabel,
+  sizeKindForCategory,
+  sizeOptionsForKind,
+  sizeTextForOrder,
+  weightNoteForKind,
+} from '../../data/product-sizes.data';
 import { SITE_SEO, whatsAppUrl } from '../../data/site-contact';
 import { SiteSchemaService } from '../../services/site-schema.service';
 import { ProductGallerySlide } from '../../data/product-views';
@@ -44,18 +60,36 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   catalogItem?: CatalogProduct;
   readonly ringSizeChart = RING_SIZE_CHART;
   readonly ringSizeGuide = RING_SIZE_GUIDE;
-  size = '';
+  readonly ringGuideMedia = RING_SIZE_GUIDE_MEDIA;
+  readonly bangleGuideMedia = BANGLE_SIZE_GUIDE_MEDIA;
+  readonly braceletGuideMedia = BRACELET_SIZE_GUIDE_MEDIA;
+  readonly bangleSizeGuideIntro = BANGLE_SIZE_GUIDE_INTRO;
+  readonly bangleSizeGuideSteps = BANGLE_SIZE_GUIDE_STEPS;
+
+  productSize = '';
+
+  get sizeKind(): ProductSizeKind | null {
+    return sizeKindForCategory(this.categoryId);
+  }
+
+  get sizeSelectOptions() {
+    return this.sizeKind ? sizeOptionsForKind(this.sizeKind) : [];
+  }
+
+  get sizeLabel(): string {
+    return this.sizeKind ? sizeFieldLabel(this.sizeKind) : '';
+  }
+
+  get sizeWeightNote(): string | null {
+    return weightNoteForKind(this.sizeKind, this.catalogItem?.desc ?? '');
+  }
+
+  get sizeOrderLine(): string | null {
+    return sizeTextForOrder(this.sizeKind, this.productSize);
+  }
 
   get isRingProduct(): boolean {
     return this.categoryId === 'ring';
-  }
-
-  /** Weights in the catalogue are for a standard ring size (same as nizamjewellers.in). */
-  get ringWeightNote(): string {
-    const mens = /men's band/i.test(this.catalogItem?.desc ?? '');
-    return mens
-      ? 'The weights shown are for US 10.5 (Indian 23). Another size changes the gold weight and price slightly.'
-      : 'The weights shown are for US 7 (Indian 14). Another size changes the gold weight and price slightly.';
   }
 
   get productNarrative(): string {
@@ -122,8 +156,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   selectedPurity = '18K';
 
   selectedProduct = {
-    name: 'Elegant Ring',
-    image: 'assets/products/ring.jpg',
+    name: '',
+    image: '',
   };
 
   gallerySlides: ProductGallerySlide[] = [];
@@ -348,8 +382,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     form.append('color', this.selectedColor);
     form.append('purity', this.selectedPurity);
     form.append('diamondType', this.selectedDiamondType);
-    if (this.isRingProduct && this.size) {
-      form.append('ringSize', this.size);
+    if (this.sizeOrderLine) {
+      form.append('sizeNote', this.sizeOrderLine);
+      if (this.sizeKind === 'ring' && this.productSize) {
+        form.append('ringSize', this.productSize);
+      }
     }
     const descForForm = [this.productNarrative, ...this.productSpecRows.map((r) => `${r.label}: ${r.value}`)]
       .filter(Boolean)
@@ -369,7 +406,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       `Color: ${this.selectedColor}`,
       `Purity: ${this.selectedPurity}`,
       `Diamond: ${this.selectedDiamondType}`,
-      this.isRingProduct && this.size ? `Ring size: ${this.size}` : '',
+      this.sizeOrderLine ?? '',
       descForForm ? `Details: ${descForForm}` : '',
       `Image: ${imageUrl}`,
       `Product link: ${window.location.href}`,
@@ -403,6 +440,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   loadProduct(id: string, catalogItem?: CatalogProduct) {
+    this.productSize = '';
     this.catalogId = id;
     this.catalogItem = catalogItem;
     this.productId = this.catalog.getBaseProductId(id, catalogItem);
@@ -463,14 +501,17 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   showSizeGuide = false;
+  sizeGuideKind: 'ring' | 'bangle' | 'bracelet' | null = null;
 
-  openSizeGuide(): void {
+  openSizeGuide(kind: 'ring' | 'bangle' | 'bracelet'): void {
+    this.sizeGuideKind = kind;
     this.showSizeGuide = true;
     document.body.style.overflow = 'hidden';
   }
 
   closeSizeGuide(): void {
     this.showSizeGuide = false;
+    this.sizeGuideKind = null;
     document.body.style.overflow = '';
   }
 

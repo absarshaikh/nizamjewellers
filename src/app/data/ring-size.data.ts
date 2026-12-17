@@ -5,7 +5,7 @@ export interface RingSizeRow {
   usSize: string;
 }
 
-/** Indian ring sizes with diameter, circumference, and US equivalent */
+/** Indian ring sizes with inside diameter and finger circumference (mm). */
 export const RING_SIZE_CHART: RingSizeRow[] = [
   { indianSize: 7, diameterMm: 15.1, circumferenceMm: 47.4, usSize: '4.25' },
   { indianSize: 8, diameterMm: 15.3, circumferenceMm: 48.0, usSize: '4.50' },
@@ -29,12 +29,31 @@ export const RING_SIZE_CHART: RingSizeRow[] = [
   { indianSize: 26, diameterMm: 21.0, circumferenceMm: 65.9, usSize: '11.50' },
 ];
 
+export const RING_SIZE_GUIDE_MEDIA = {
+  image: 'assets/images/guide/ring-size-guide.gif',
+} as const;
+
 export const RING_SIZE_GUIDE = {
-  title: 'Ring Size Guide',
-  measureRingTitle: '(A) Measure My Ring Size',
-  instructions: [
-    'Make sure the ring fits the intended finger.',
-    'Calculate the ring’s internal diameter (in mm). Make sure the 0 mm point is where the ruler begins.',
-    'Use the size chart to determine your ring size.',
+  title: 'Find your ring size in 2 minutes',
+  way1Title: 'Way 1: Use a ring that already fits',
+  way1Steps: [
+    'Take a ring that fits the finger you want to wear the new ring on.',
+    'Put it on a ruler and measure straight across the inside, from inner edge to inner edge, in mm. Do not include the metal.',
+    'Find that number in the Inside column of the chart below.',
+  ],
+  way2Title: 'Way 2: Measure your finger',
+  way2Steps: [
+    'Wrap a thin strip of paper or a thread around the base of your finger. It should be snug, not tight.',
+    'Mark the spot where it meets itself.',
+    'Lay it flat on a ruler and measure from the end to the mark, in mm.',
+    'Find that number in the Around column of the chart below.',
+  ],
+  tipsTitle: 'Tips for the right fit',
+  tips: [
+    'Measure in the evening, when fingers are at their largest.',
+    'Make sure the ring will slide over your knuckle.',
+    "If you are between two sizes, choose the bigger one.",
+    'Buying a gift? Borrow a ring they wear on that finger and use Way 1.',
+    "Not sure? WhatsApp us a photo of your ring on a ruler, and we will tell you your size.",
   ],
 } as const;

@@ -366,3 +366,254 @@ textarea {
     transform: scale(0.2) rotate(110deg);
   }
 }
+
+/* Product detail — size guide modal (global to stay within component style budget) */
+.size-guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  animation: nj-size-guide-fade 0.25s ease;
+  overflow: auto;
+}
+
+.size-guide-content {
+  position: relative;
+  width: min(92vw, 640px);
+  max-height: calc(100vh - 5rem);
+  margin: auto;
+  padding: 2.75rem 1.35rem 1.35rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 35px rgba(212, 175, 55, 0.12);
+  animation: nj-size-guide-scale 0.25s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.size-guide-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+  color: #0f172a;
+}
+
+.size-guide-title {
+  margin: 0 2.25rem 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.size-guide-method {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.size-guide-subtitle {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.size-guide-steps,
+.size-guide-tips {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #334155;
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+}
+
+.size-guide-lead {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.size-guide-media {
+  margin: 0 0 1rem;
+
+  video,
+  img {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #fbf8f1;
+  }
+}
+
+.size-guide-video {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.size-guide-hand {
+  margin: 1rem 0 0;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  figcaption {
+    margin-top: 0.45rem;
+    font-size: var(--text-xs);
+    color: var(--color-muted, #64748b);
+  }
+}
+
+.size-guide-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent, #b8860b);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.product-size-static {
+  margin-top: 0.35rem;
+}
+
+.size-guide-table-wrap {
+  margin-top: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: min(42vh, 360px);
+}
+
+.size-guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+
+  th,
+  td {
+    padding: 0.45rem 0.55rem;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    background: #f1f5f9;
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr.is-selected td {
+    background: rgba(212, 175, 55, 0.18);
+    font-weight: 600;
+  }
+}
+
+.size-guide-modal .modal-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  background: var(--color-bg);
+  color: var(--color-gold-text);
+  font-size: 25px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.25s ease;
+}
+
+.size-guide-modal .modal-close:hover {
+  background: var(--color-gold-fill);
+  color: var(--color-on-gold);
+  transform: rotate(90deg);
+}
+
+@keyframes nj-size-guide-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nj-size-guide-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .size-guide-modal {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .size-guide-content {
+    width: 95vw;
+    padding: 2.5rem 0.85rem 1rem;
+  }
+
+  .size-guide-modal .modal-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+}

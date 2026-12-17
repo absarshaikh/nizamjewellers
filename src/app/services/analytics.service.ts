@@ -96,7 +96,12 @@ export class AnalyticsService {
         )
       : {};
 
-    window.gtag?.('event', eventName, cleaned);
+    if (this.gtmContainerId) {
+      // GTM custom-event triggers only see object pushes with an `event` key.
+      window.dataLayer.push({ event: eventName, ...cleaned });
+    } else {
+      window.gtag?.('event', eventName, cleaned);
+    }
 
     if (isDevMode() && ANALYTICS_CONFIG.debugInDev) {
       // eslint-disable-next-line no-console
